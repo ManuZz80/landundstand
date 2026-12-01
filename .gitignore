@@ -24,3 +24,12 @@
 /testing/qa-runtime-*/
 /testing/qa-seo-audit-*/
 
+# Lokale Agenten-, Cloud- und Entwicklungsdaten
+/.aws/
+/.codex/
+/.claude/
+/.agents/
+/output/
+/Mailing/
+
+
