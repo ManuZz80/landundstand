@@ -1,0 +1,15 @@
+{
+  "ssh_target": "web000@example.invalid",
+  "ssh_port": 22,
+  "web_root": "/home/www/landundstand.de",
+  "remote_cnf": "/home/.landstand-backup.cnf",
+  "database": "BEISPIEL",
+  "sql_client": "mysql",
+  "sql_dump": "mysqldump",
+  "database_events": false,
+  "local": "/repository",
+  "cloud": "rclone:landstand-drive:landstand-gfs",
+  "local_id": "NACH_INIT_EINTRAGEN",
+  "cloud_id": "NACH_INIT_EINTRAGEN",
+  "command_seconds": 10800
+}

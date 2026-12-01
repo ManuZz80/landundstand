@@ -1,0 +1,1 @@
+<section class="content-shell"><p class="eyebrow">Land &amp; Stand Newsletter</p><h1><?= e($title) ?></h1><div class="panel"><p><?= e($message) ?></p><div class="button-row"><a class="button primary" href="/">Zur Startseite</a></div></div></section>

@@ -1,0 +1,130 @@
+.stand-detail {
+    padding-block: 1rem 2rem;
+    overflow-wrap: anywhere;
+}
+
+.stand-detail .stand-name-row h1 {
+    flex: 1 1 auto;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    line-height: 1.15;
+}
+
+.stand-detail > .stand-name-row {
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--content-gap);
+}
+
+.stand-detail > .stand-name-row .favorite-toggle {
+    display: inline-grid;
+    flex: 0 0 max(44px, 1em);
+    place-items: center;
+    width: max(44px, 1em);
+    height: max(44px, 1em);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+}
+
+.stand-detail > .stand-name-row .favorite-toggle:hover,
+.stand-detail > .stand-name-row .favorite-toggle[aria-pressed="true"] {
+    background: transparent;
+    color: var(--rust);
+}
+
+.stand-detail > .stand-name-row .favorite-toggle[hidden] {
+    display: none;
+}
+
+.stand-detail .stand-heading-meta {
+    margin-block: var(--content-gap);
+}
+
+.stand-detail .intro {
+    font-size: 1rem;
+}
+
+.stand-meta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--content-gap);
+    margin-block: var(--content-gap) var(--box-gap);
+}
+
+.stand-meta-actions .detail-meta,
+.stand-meta-actions .stand-links {
+    margin: 0;
+}
+
+.stand-meta-actions .stand-links {
+    justify-content: flex-start;
+}
+
+.stand-categories {
+    display: block;
+    color: var(--green-700);
+    font-size: .9rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.stand-detail .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--content-gap);
+    margin-block: var(--box-gap);
+}
+
+.stand-detail .photo-grid img {
+    max-height: 180px;
+    object-fit: contain;
+    background: var(--cream);
+}
+
+.stand-detail .stand-news article img {
+    max-height: 320px;
+}
+
+.stand-entry-note {
+    font-size: .9rem;
+    margin-block: var(--box-gap);
+}
+
+.stand-detail :is(#angebot, #neuigkeiten, #verkaufszeiten, #standort, #erfahrungen) {
+    scroll-margin-top: 8.5rem;
+}
+
+.stand-detail :is(#kontakt, #bewertung-melden, #melden) > summary > h2 {
+    font: 800 1rem/1.35 Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (min-width: 701px) {
+    .stand-detail {
+        padding-top: 1.5rem;
+    }
+
+    .stand-detail .photo-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .stand-detail .photo-grid img {
+        max-height: 220px;
+    }
+
+    .stand-detail .stand-news article img {
+        max-height: 420px;
+    }
+}
+
+.stand-detail .detail-meta { gap: .4rem; }
+.stand-detail .detail-meta span { padding: .3rem .65rem; font-size: .9rem; }
+
+.stand-detail .stand-fact-card .button-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--action-gap); }
+.stand-detail .stand-fact-card .button { min-width:0; width:100%; padding:.5rem; font-size:.8125rem; line-height:1.35; }
+@media(max-width:360px){.stand-detail .stand-fact-card .button-row{grid-template-columns:1fr}}
+
+.stand-heading-badges :is(a.stand-rating-badge,a.stand-follower-count){min-height:44px}

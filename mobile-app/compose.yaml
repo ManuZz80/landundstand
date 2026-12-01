@@ -1,0 +1,28 @@
+name: landundstand-mobile
+services:
+  node:
+    image: node@sha256:6449e19d8184d84062525b6a7524def03146c2cb04a7f08b076680d0e8e4240a
+    working_dir: /workspace/mobile-app
+    volumes:
+      - ../:/workspace
+      - mobile-node-modules:/workspace/mobile-app/node_modules
+    environment:
+      CI: "1"
+      EXPO_NO_TELEMETRY: "1"
+    ports:
+      - "127.0.0.1:8081:8081"
+  android:
+    image: reactnativecommunity/react-native-android@sha256:e817ea1959719c97c05adbc55348ebe21d286cec2caed1f18ad3c4b88c08cbf7
+    working_dir: /workspace/mobile-app
+    volumes:
+      - ../:/workspace
+      - mobile-node-modules:/workspace/mobile-app/node_modules
+      - mobile-gradle:/opt/gradle-home
+      - mobile-android-sdk:/opt/android
+    environment:
+      CI: "1"
+      EXPO_NO_TELEMETRY: "1"
+volumes:
+  mobile-android-sdk:
+  mobile-gradle:
+  mobile-node-modules:

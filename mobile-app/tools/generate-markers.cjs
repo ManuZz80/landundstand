@@ -1,0 +1,7 @@
+// Rasterize the website's 44px round markers at 3x, without external dependencies.
+const fs=require('node:fs'),zlib=require('node:zlib');
+const {presentation}=require('../../public/assets/js/map-presentation.js');
+function crc(b){let c=0xffffffff;for(const n of b){c^=n;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
+function chunk(t,b){const h=Buffer.from(t),n=Buffer.alloc(4),c=Buffer.alloc(4);n.writeUInt32BE(b.length);c.writeUInt32BE(crc(Buffer.concat([h,b])));return Buffer.concat([n,h,b,c]);}
+fs.mkdirSync('assets/markers',{recursive:true});
+for(const name of ['regular','closed','mixed'])for(const scale of [1,2,3]){const size=44*scale,data=Buffer.alloc(size*(size*4+1));for(let y=0;y<size;y++)for(let x=0;x<size;x++){let p=y*(size*4+1)+1+x*4,d=Math.hypot(x+.5-size/2,y+.5-size/2);const color=d>19*scale?'#ffffff':presentation[name==='mixed'?(x<size/2?'regular':'closed'):name].color;data[p]=parseInt(color.slice(1,3),16);data[p+1]=parseInt(color.slice(3,5),16);data[p+2]=parseInt(color.slice(5,7),16);data[p+3]=Math.round(Math.max(0,Math.min(1,size/2-d))*255);}const h=Buffer.alloc(13);h.writeUInt32BE(size);h.writeUInt32BE(size,4);h[8]=8;h[9]=6;fs.writeFileSync('assets/markers/'+name+(scale===1?'':'@'+scale+'x')+'.png',Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',h),chunk('IDAT',zlib.deflateSync(data)),chunk('IEND',Buffer.alloc(0))]));}

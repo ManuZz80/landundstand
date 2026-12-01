@@ -1,0 +1,2 @@
+<section class="content-shell"><p class="eyebrow">Vor Produktivstart zu vervollständigen</p><h1><?= e($heading) ?></h1><div class="notice"><strong>Redaktioneller Platzhalter</strong><p>Die endgültigen Angaben hängen vom Plattformbetreiber und der tatsächlichen Produktionsumgebung ab. Es wurden bewusst keine Betreiber-, Rechts- oder Kontaktdaten erfunden.</p></div><p>Diese Seite muss vor Veröffentlichung fachlich und, soweit erforderlich, juristisch geprüft werden.</p></section>
+

@@ -1,0 +1,6 @@
+services:
+  worker:
+    volumes:
+      - type: bind
+        source: ${RESTORE_AUDIT_DIR:?privates Restore-Pruefverzeichnis setzen}
+        target: /restore

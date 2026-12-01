@@ -1,0 +1,1 @@
+<section class="content-shell"><div class="success-box"><p class="eyebrow">Nachweis eingegangen</p><h1>Danke!</h1><p>Der Nachweis für <?= e($stand['name']) ?> wurde gespeichert und wartet auf die administrative Prüfung. Das Foto ist nicht öffentlich zugänglich.</p><a class="button primary" href="/stand/<?= e($stand['slug']) ?>">Zur Standseite</a></div></section>

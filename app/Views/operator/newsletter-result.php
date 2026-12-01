@@ -1,0 +1,1 @@
+<section class="content-shell narrow-shell"><p class="eyebrow">Betreiber-Newsletter</p><h1><?= $ok ? 'Newsletter abbestellt' : 'Abmeldung nicht möglich' ?></h1><div class="panel"><p><?= $ok ? 'Du erhältst künftig keine Feature-Neuigkeiten und Tipps mehr.' : 'Dieser Link ist ungültig oder abgelaufen.' ?></p><a class="button secondary" href="/">Zur Startseite</a></div></section>

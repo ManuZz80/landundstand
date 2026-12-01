@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS operator_news_drafts (
+    stand_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+    body VARCHAR(1000) NULL,
+    image_file_name VARCHAR(190) NULL,
+    image_mime_type VARCHAR(60) NULL,
+    image_width INT UNSIGNED NULL,
+    image_height INT UNSIGNED NULL,
+    is_fixed TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_operator_news_draft_stand FOREIGN KEY (stand_id) REFERENCES stands(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

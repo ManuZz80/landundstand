@@ -1,0 +1,1 @@
+<section class="content-shell"><div class="panel"><p class="eyebrow">Land &amp; Stand</p><h1><?= e($title) ?></h1><p><?= e($message) ?></p><?php if ($slug): ?><a class="button primary" href="/stand/<?= rawurlencode($slug) ?>">Zur Standseite</a><?php else: ?><a class="button primary" href="/">Zur Startseite</a><?php endif; ?></div></section>

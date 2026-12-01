@@ -1,0 +1,33 @@
+<article class="content-shell editorial-page faq-page">
+    <p class="eyebrow">Gut zu wissen</p>
+    <h1>Häufige Fragen und Antworten</h1>
+    <p class="intro">Land &amp; Stand soll den Weg zu kleinen Verkaufsstellen einfacher machen. Hier findest du Antworten zur Karte, zu privaten und gewerblichen Ständen, zur kostenlosen Eintragung und zur Veröffentlichung.</p>
+
+    <h2>Fragen zur Suche</h2>
+    <h3>Wie finde ich Verkaufsstände in meiner Nähe?</h3><p>Gib in der Suche einen Standnamen, deinen Ort oder eine Postleitzahl ein. Die Namenssuche erkennt auch ähnliche Schreibweisen bei kleinen Tippfehlern. Wähle anschließend auf Wunsch einen Suchradius, eine Produktkategorie oder weitere Filter. Karte und Ergebnisliste zeigen die veröffentlichten Stände, die zu deinen Einstellungen passen.</p>
+    <h3>Kann ich nach bestimmten Produkten suchen?</h3><p>Ja. Die Produktfilter helfen dir beispielsweise bei der Suche nach Eiern, Kartoffeln, Gemüse, Honig oder Blumen. Da manche Sortimente wechseln, ist ein Produktfilter keine Zusage, dass die Ware im Moment verfügbar ist.</p>
+    <h3>Warum finde ich für meine Postleitzahl keinen Stand?</h3><p>Vielleicht wurde in diesem Umkreis noch kein Stand eingetragen oder ein Eintrag wartet auf die Freigabe. Vergrößere den Suchradius oder entferne einzelne Produktfilter. Land &amp; Stand erhebt keinen Anspruch darauf, jeden existierenden Stand vollständig zu erfassen.</p>
+    <h3>Kann ich auch ohne Standortfreigabe suchen?</h3><p>Ja. Die freiwillige Standortfreigabe erleichtert lediglich die Suche vom aktuellen Aufenthaltsort aus. Du kannst jederzeit manuell nach Ort oder Postleitzahl suchen.</p>
+    <h3>Sind Öffnungszeiten und Preise aktuell?</h3><p>Die Angaben stammen vom Betreiber oder aus einer freigegebenen Aktualisierung. Gerade bei saisonalen Angeboten können sie sich kurzfristig ändern. Eine ständig aktuelle Waren- oder Preisübersicht können wir nicht garantieren.</p>
+
+    <h2>Fragen zum Eintragen</h2>
+    <h3>Wer darf einen Verkaufsstand eintragen?</h3><p>Private Anbieter, landwirtschaftliche Betriebe und gewerbliche Betreiber können ihre Verkaufsstelle zur Aufnahme vorschlagen. Erfasst werden insbesondere kleine Stände, Selbstbedienungsangebote, Automaten und Direktverkaufsstellen.</p>
+    <h3>Was kostet die Eintragung?</h3><p><?= e(platform_free_statement()) ?> <?= e(platform_cost_statement()) ?> Kosten entstehen nur, wenn du freiwillig physische Produkte oder Leistungen bei einem externen Anbieter bestellst. Auch mögliche Gebühren von PayPal, Wero oder anderen Zahlungsanbietern sind keine Gebühren von Land &amp; Stand.</p>
+    <h3>Brauche ich ein Benutzerkonto?</h3><p>Für eine einfache Standmeldung ist kein Benutzerkonto erforderlich. Bei einem eigenen Stand bestätigen wir die angegebene E-Mail-Adresse.</p>
+    <h3>Muss mein Verkaufsstand einen Namen haben?</h3><p>Nein. Land &amp; Stand schlägt aus den tatsächlich angebotenen Produkten und dem Ort eine verständliche Bezeichnung vor. Hat dein Stand bereits einen Namen, kannst du diesen angeben.</p>
+    <h3>Was mache ich, wenn mein Stand keine offizielle Hausnummer hat?</h3><p>Straße und Hausnummer sind grundsätzlich Pflichtangaben. Nur wenn am tatsächlichen Standort keine offizielle Straßenadresse existiert, kennzeichnest du diesen Sonderfall im Formular, ergänzt eine genaue Standortbeschreibung und markierst die Position direkt auf der Karte. Niemand muss GPS-Koordinaten kennen oder eintippen.</p>
+    <h3>Kann ich den Stand einer anderen Person melden?</h3><p>Ja, sofern du uns eine verlässliche Kontaktmöglichkeit des Betreibers nennst. Ohne Betreiberkontakt oder Zustimmung veröffentlichen wir einen solchen Eintrag nicht.</p>
+    <h3>Kann ich einen Eintrag später ändern oder entfernen?</h3><p>Ja. Betreiber können Änderungen oder die Entfernung ihres Eintrags anfragen. Auch Besucher dürfen sachliche Fehler melden. Anliegen werden vor einer Änderung geprüft.</p>
+    <h3>Wie stellt Land &amp; Stand die Qualität der Einträge sicher?</h3><p>Neue Einträge werden vor der Veröffentlichung administrativ geprüft. Eigene Stände benötigen eine bestätigte E-Mail-Adresse; bei fremd gemeldeten Ständen holen wir die Zustimmung des Betreibers ein. Betreiber können Angaben selbst verwalten und aktuelle Neuigkeiten oder Auffüllmeldungen veröffentlichen. Trotzdem garantieren wir weder vollständige Angaben noch die laufende Verfügbarkeit einzelner Waren.</p>
+
+    <h2>Schilder und Bestätigung</h2>
+    <h3>Muss ich ein Schild aufstellen, um eingetragen zu werden?</h3><p>Nein. Ein normaler Eintrag ist ohne Schild möglich. Sichtbar angebrachtes offizielles Land-&amp;-Stand-Werbematerial ist nur Voraussetzung für die zusätzliche Kennzeichnung „Land &amp; Stand – verifiziert“.</p>
+    <h3>Was bedeutet „Land &amp; Stand – verifiziert“?</h3><p>Der Betreiber hat nachgewiesen, dass offizielles Land-&amp;-Stand-Werbematerial am gemeldeten Verkaufsstand sichtbar angebracht ist. Die Kennzeichnung ist keine Prüfung oder Garantie für Lebensmittelsicherheit, Produktqualität, Preise, behördliche Zulassung oder fortlaufende Öffnungszeiten.</p>
+
+    <h2>Waren und Verantwortung</h2>
+    <h3>Sind private Verkaufsstände in Brandenburg erlaubt?</h3><p>Ein kleiner Verkaufsstand ist nicht allein deshalb unzulässig, weil er privat betrieben wird. Ob eine Gewerbeanmeldung, Genehmigung oder weitere Pflicht besteht, hängt insbesondere von Erzeugung, Verarbeitung, Umfang und Standort ab. Unsere Seite <a href="/rechtliches/private-verkaufsstaende-brandenburg">Private Verkaufsstände in Brandenburg</a> gibt eine erste Orientierung.</p>
+    <h3>Was ist bei einem Verkaufsstand auf einem Privatgrundstück zu beachten?</h3><p>Ob ein Stand auf dem eigenen oder einem fremden Grundstück steht, ist nur ein Teil der Einordnung. Örtliche Vorgaben, Kundenverkehr, Beschilderung und die angebotenen Waren können ebenfalls eine Rolle spielen. Unsere Seite <a href="/rechtliches/verkaufsstand-standort">Wo darf ein Verkaufsstand stehen?</a> ordnet die verschiedenen Standortarten ein und nennt zuständige Anlaufstellen.</p>
+    <h3>Darf ich als Privatperson Eier anbieten?</h3><p>Der Direktverkauf eigener Hühnereier ist unter bestimmten Voraussetzungen zulässig. Einzelheiten findest du auf unserer Seite <a href="/rechtliches/eier-brandenburg">Eier privat verkaufen in Brandenburg</a>.</p>
+    <h3>Prüft Land &amp; Stand Lebensmittel oder Genehmigungen?</h3><p>Nein. Land &amp; Stand ist ein Informationsverzeichnis und keine Lebensmittelkontrolle oder Genehmigungsbehörde.</p>
+    <p class="callout-card"><span>Noch eine Frage?</span> <a class="button primary" href="/kontakt">Land &amp; Stand kontaktieren</a></p>
+</article>

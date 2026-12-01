@@ -1,0 +1,2 @@
+<section class="content-shell"><div class="success-box"><p class="success-icon" aria-hidden="true">✓</p><h1>E-Mail-Adresse bestätigt</h1><?php if ($alreadyConfirmed): ?><p>Diese E-Mail-Adresse wurde bereits erfolgreich bestätigt.</p><?php else: ?><p>Die Bestätigung wurde beim Öffnen dieses Links automatisch abgeschlossen.</p><?php endif; ?><p><strong>Du musst nichts weiter anklicken.</strong> Der Verkaufsstand bleibt unveröffentlicht, bis Land &amp; Stand die Angaben geprüft und freigegeben hat.</p><p><a href="/">Zur Startseite</a></p></div></section>
+

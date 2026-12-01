@@ -1,0 +1,8 @@
+/storage/cache/
+/storage/logs/
+/storage/tmp/
+/storage/backups/
+/.git/
+/releases/
+/tmp/
+

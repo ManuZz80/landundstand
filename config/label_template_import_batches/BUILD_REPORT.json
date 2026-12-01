@@ -1,0 +1,23 @@
+{
+    "source_commit": "37901c153cf7f3abffe4e9355e00755d2b152b5b",
+    "generated_at": "2026-10-29T11:40:53+00:00",
+    "templates": 72,
+    "aliases": 135,
+    "manufacturers": {
+        "APLI": 4,
+        "Avery Zweckform": 42,
+        "HERMA": 22,
+        "SIGEL": 4
+    },
+    "files": {
+        "glabels-apli.json": 4,
+        "glabels-avery.json": 42,
+        "glabels-herma.json": 22,
+        "glabels-sigel.json": 4
+    },
+    "excluded": {
+        "invalid_geometry": 6,
+        "unsupported_shape": 8,
+        "orphan_alias": 30
+    }
+}

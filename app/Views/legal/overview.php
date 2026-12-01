@@ -1,0 +1,10 @@
+<section class="content-shell editorial-page"><p class="eyebrow">Gut informiert</p><h1>Rechtliches &amp; Hinweise</h1><p class="intro">Wer am Wegesrand verkauft, sollte die passenden Regeln kennen. Welche Anforderungen gelten, hängt unter anderem von den angebotenen Waren, der Verkaufsform und dem Standort ab.</p>
+<h2>Informationen für Standbetreiber</h2><div class="content-card-grid">
+<article class="panel"><h3><a href="/rechtliches/private-verkaufsstaende-brandenburg">Sind private Verkaufsstände erlaubt?</a></h3><p>Orientierung zu eigenen Gartenerzeugnissen, Urproduktion, Hygiene sowie privaten und öffentlichen Standorten.</p></article>
+<article class="panel"><h3><a href="/rechtliches/eier-brandenburg">Eier privat verkaufen in Brandenburg</a></h3><p>Was beim Direktverkauf eigener Hühnereier zu Meldepflichten, Lagerung, Kennzeichnung und Haltbarkeit zu beachten ist.</p></article>
+<article class="panel"><h3><a href="/rechtliches/lebensmittel-hygiene">Lebensmittel &amp; Hygiene</a></h3><p>Worauf du bei Lebensmittelangeboten achten solltest und warum für selbst hergestellte Produkte zusätzliche Anforderungen bestehen können.</p></article>
+<article class="panel"><h3><a href="/rechtliches/hinweise-fuer-betreiber">Hinweise für Standbetreiber</a></h3><p>Was du bei Standortwahl, Angaben zum Angebot, Fotos und Aktualisierungen berücksichtigen solltest.</p></article>
+<article class="panel"><h3><a href="/rechtliches/verkaufsstand-standort">Wo darf ein Verkaufsstand stehen?</a></h3><p>Grundlegende Hinweise zu privaten Grundstücken, öffentlichen Flächen und zuständigen Stellen.</p></article>
+</div><h2>Regeln für Land &amp; Stand</h2><ul><li><a href="/rechtliches/nutzungsbedingungen">Nutzungsbedingungen</a></li><li><a href="/rechtliches/datenschutz">Datenschutz</a></li><li><a href="/rechtliches/impressum">Impressum</a></li></ul>
+<div class="notice"><strong>Keine Rechtsberatung</strong><p>Die Informationen dienen der allgemeinen Orientierung. Sie ersetzen keine individuelle rechtliche Beratung oder die Auskunft der zuständigen Behörde.</p></div></section>
+

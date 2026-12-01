@@ -1,0 +1,1406 @@
+{
+  "version": "2026-11-01",
+  "campaign": "stand-entdecken-2026",
+  "templates": [
+    {
+      "id": "facebook_groups-01",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Auf der Karte",
+      "body": "Manchmal ist der nächste gute Einkaufsstopp näher, als man denkt. Unser Stand [STAND_REFERENZ] in [ORT] ist jetzt auf einer Karte zu finden – mit den Informationen, die dir bei der Planung helfen. Wenn du lieber direkt vor Ort einkaufst, kannst du dich hier schon vor dem Losfahren orientieren.\nHier geht’s zu unserem Eintrag: [STANDLINK]\nWenn dir unser Stand gefällt, teile den Beitrag gern weiter."
+    },
+    {
+      "id": "facebook_groups-02",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Kleiner Umweg",
+      "body": "Nicht jeder Einkauf muss über einen großen Parkplatz und durch lange Regalreihen führen. Vielleicht passt [STAND_REFERENZ] ja zu deinem nächsten Weg durch [ORT]. Schau dir unseren Eintrag an und entscheide selbst, ob du einen kleinen Abstecher einplanst.\nDen Standort findest du hier: [STANDLINK]\nKennst du jemanden, für den unser Stand interessant wäre? Wir freuen uns, wenn du den Beitrag teilst."
+    },
+    {
+      "id": "facebook_groups-03",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Bekannter Ort, neuer Link",
+      "body": "Vielleicht kennst du [STAND_REFERENZ] schon vom Vorbeifahren. Vielleicht hörst du heute zum ersten Mal von uns. In beiden Fällen gibt es eine Neuerung: Unser Stand hat jetzt einen eigenen Eintrag bei Land & Stand. So kannst du den Standort weitergeben, ohne lange erklären zu müssen, wo wir zu finden sind.\nHier ist der direkte Link: [STANDLINK]\nVielleicht kennt jemand aus deiner Gegend unseren Stand noch nicht – sag es gern weiter."
+    },
+    {
+      "id": "facebook_groups-04",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Weiterempfehlen",
+      "body": "Vielleicht warst du schon bei uns am Stand [STAND_REFERENZ] oder hast von uns gehört. Wenn du unsere Verkaufsstelle weiterempfehlen möchtest, geht das jetzt ganz einfach: Wir haben einen eigenen Standlink, über den du uns in [ORT] findest.\nZum Weitergeben: [STANDLINK]\nMit einem Teilen hilfst du uns, noch mehr Menschen auf unseren Stand aufmerksam zu machen."
+    },
+    {
+      "id": "facebook_groups-05",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Regional entdecken",
+      "body": "Wer in Brandenburg regional einkaufen möchte, braucht vor allem eines: zu wissen, wo die passenden Verkaufsstellen sind. Deshalb sind wir mit unserem Stand [STAND_REFERENZ] in [ORT] jetzt bei Land & Stand vertreten. Unser Eintrag macht uns auf der Karte sichtbar und erleichtert dir den Weg zu uns.\nSchau vorbei: [STANDLINK]\nWenn du unseren Stand weiterempfehlen möchtest, teile gern diesen Beitrag."
+    },
+    {
+      "id": "facebook_groups-06",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Für Neugierige",
+      "body": "Du fährst gern neue Strecken oder schaust dich in deiner Umgebung bewusst um? Dann merk dir [STAND_REFERENZ]. Unser Stand in [ORT] ist nun digital auffindbar und lässt sich unkompliziert in die nächste Tour einbauen. Ob du uns bereits kennst oder zum ersten Mal entdeckst: Der Link führt dich direkt zu unserem Eintrag.\n[STANDLINK]\nWenn dir unser Angebot zusagt, schick unseren Beitrag gern an jemanden weiter."
+    },
+    {
+      "id": "facebook_groups-07",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Vorbeifahren war gestern",
+      "body": "Bisher musste man [STAND_REFERENZ] vielleicht zufällig entdecken oder sich den Standort erklären lassen. Jetzt geht es einfacher: Unser Stand in [ORT] hat einen eigenen Link mit Kartenansicht. Den kannst du speichern, versenden oder beim nächsten Ausflug öffnen.\nHier entlang: [STANDLINK]\nDu möchtest unseren kleinen Stand unterstützen? Dann teile den Beitrag gern."
+    },
+    {
+      "id": "facebook_groups-08",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Ausflugsidee",
+      "body": "Manchmal macht gerade ein kleiner Zwischenstopp eine Tour abwechslungsreicher. Wenn du demnächst in [ORT] unterwegs bist, kannst du unseren Stand [STAND_REFERENZ] auf deiner Karte vormerken. Unser Eintrag zeigt dir, wo du uns findest, und hilft beim Planen.\nHier kannst du nachsehen: [STANDLINK]\nVielleicht freut sich jemand aus deinem Umfeld über unseren Standtipp – gern weiterleiten."
+    },
+    {
+      "id": "facebook_groups-09",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Einfach zu finden",
+      "body": "Eine gute Wegbeschreibung sollte keine Rätsel aufgeben. Deshalb freuen wir uns, dass [STAND_REFERENZ] in [ORT] jetzt bei Land & Stand eingetragen ist. Statt Ortsbeschreibungen über mehrere Nachrichten zu verschicken, reicht künftig ein Link zu unserem Stand.\nHier findest du ihn: [STANDLINK]\nEin persönlicher Tipp hilft uns sehr: Teile unseren Eintrag gern weiter."
+    },
+    {
+      "id": "facebook_groups-10",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Ein Ort mit Gesicht",
+      "body": "Hinter einem Verkaufsstand steckt mehr als ein Punkt auf der Landkarte. Mit unserem Eintrag möchten wir [STAND_REFERENZ] in [ORT] ein bisschen sichtbarer machen. Schau dir an, wie wir unseren Stand dort vorstellen, und finde heraus, ob unser Stand zu deinem nächsten Einkauf passt.\nUnser Profil: [STANDLINK]\nWenn dich unser Stand anspricht, erzähl gern anderen davon."
+    },
+    {
+      "id": "facebook_groups-11",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Einfach merken",
+      "body": "Du möchtest unseren Stand [STAND_REFERENZ] für später merken? Das geht jetzt ganz einfach. Öffne unseren Eintrag bei Land & Stand und speichere dir den Link. So findest du uns in [ORT] wieder, wenn es für dich passt.\n[STANDLINK]\nGefällt dir unser Stand? Dann freuen wir uns, wenn du den Beitrag weitergibst."
+    },
+    {
+      "id": "facebook_groups-12",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Erzähle es weiter",
+      "body": "Vielleicht gibt es in deinem Freundes- oder Familienkreis jemanden, der gern bei kleineren Verkaufsstellen einkauft. Dann erzähl doch von [STAND_REFERENZ] in [ORT]. Mit unserem neuen Eintrag muss niemand nach dem genauen Standort fragen – der Link führt direkt zu unserer Seite bei Land & Stand.\n[STANDLINK]\nUnser Stand könnte auch für deine Freunde interessant sein – gern weitersagen."
+    },
+    {
+      "id": "facebook_groups-13",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Nicht nur die großen Läden",
+      "body": "Beim Einkaufen sieht man oft zuerst die großen Namen. Kleinere Verkaufsstellen geraten dagegen leicht aus dem Blick. Deshalb freuen wir uns, dass unser Stand [STAND_REFERENZ] in [ORT] jetzt auf einer gemeinsamen Brandenburg-Karte vertreten ist. Vielleicht entdeckst du uns dort genau zum richtigen Zeitpunkt.\nUnser Eintrag: [STANDLINK]\nJemand aus deiner Gegend sucht so einen Stand? Dann teile unseren Link gern."
+    },
+    {
+      "id": "facebook_groups-14",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Neue digitale Adresse",
+      "body": "Unser Stand steht weiterhin dort, wo er steht – neu ist nur, wie du ihn online findest. [STAND_REFERENZ] in [ORT] hat jetzt eine eigene Profilseite bei Land & Stand. Wir freuen uns, wenn du den Link nutzt, speicherst oder weitergibst.\nUnsere digitale Adresse: [STANDLINK]\nWenn du magst, mach mit einem Teilen auf unseren Stand aufmerksam."
+    },
+    {
+      "id": "facebook_groups-15",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Für die Nachbarschaft",
+      "body": "Oft wissen Menschen von weiter weg mehr über bekannte Ausflugsziele als über die kleinen Verkaufsstellen in ihrer Nähe. Darum möchten wir [STAND_REFERENZ] in [ORT] auch digital zeigen. Vielleicht wohnen wir sogar näher beieinander, als du denkst.\nHier findest du unseren Stand: [STANDLINK]\nWir freuen uns über jede Weiterempfehlung unseres Standes."
+    },
+    {
+      "id": "facebook_groups-16",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Die nächste Tour",
+      "body": "Du planst eine Fahrradrunde, einen Spaziergang oder eine Fahrt übers Land? Mit dem Eintrag unseres Standes [STAND_REFERENZ] in [ORT] kannst du prüfen, ob ein Halt bei uns zu deiner Strecke passt.\nHier geht’s zur Karte: [STANDLINK]\nWenn dir unser Stand gefällt, teile den Beitrag gern weiter."
+    },
+    {
+      "id": "facebook_groups-17",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Aus der Region",
+      "body": "Brandenburg hat nicht nur bekannte Sehenswürdigkeiten, sondern auch viele kleine Verkaufsorte. Mit unserem Stand [STAND_REFERENZ] in [ORT] sind wir jetzt ebenfalls online zu finden. Wir freuen uns, wenn dadurch mehr Menschen auf uns aufmerksam werden.\nUnser Standort und Profil: [STANDLINK]\nKennst du jemanden, für den unser Stand interessant wäre? Wir freuen uns, wenn du den Beitrag teilst."
+    },
+    {
+      "id": "facebook_groups-18",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Mit einem Klick",
+      "body": "Wo ist [STAND_REFERENZ] eigentlich genau? Diese Frage lässt sich jetzt unkompliziert beantworten. Unser Verkaufsstand in [ORT] hat eine eigene Seite, auf der du den Standort ansehen kannst. Ein Klick, und du bist beim richtigen Eintrag.\n[STANDLINK]\nVielleicht kennt jemand aus deiner Gegend unseren Stand noch nicht – sag es gern weiter."
+    },
+    {
+      "id": "facebook_groups-19",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Ohne Umwege suchen",
+      "body": "Wer einen bestimmten Stand sucht, möchte nicht erst durch mehrere Suchergebnisse klicken. Deshalb haben wir einen direkten Link für [STAND_REFERENZ] in [ORT]. Damit gelangst du unmittelbar zu unserem Eintrag – ohne langes Rätselraten, welcher Stand gemeint ist.\n[STANDLINK]\nMit einem Teilen hilfst du uns, noch mehr Menschen auf unseren Stand aufmerksam zu machen."
+    },
+    {
+      "id": "facebook_groups-20",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Gemeinsam sichtbar",
+      "body": "Ein einzelner kleiner Stand geht online leicht unter. Auf einer Karte mit weiteren Verkaufsstellen aus Brandenburg können wir leichter entdeckt werden. Unser Stand [STAND_REFERENZ] aus [ORT] ist jetzt dabei. Wir freuen uns, wenn du unseren Eintrag ansiehst und weitergibst.\n[STANDLINK]\nWenn du unseren Stand weiterempfehlen möchtest, teile gern diesen Beitrag."
+    },
+    {
+      "id": "facebook_groups-21",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Persönlicher Tipp",
+      "body": "Es gibt Orte, die man nicht über eine große Werbekampagne entdeckt, sondern über einen guten Tipp. Wenn du [STAND_REFERENZ] in [ORT] weiterempfehlen möchtest, haben wir jetzt etwas Praktisches für dich: unseren eigenen Standlink. Er lässt sich direkt an Freunde und Bekannte schicken.\n[STANDLINK]\nWenn dir unser Angebot zusagt, schick unseren Beitrag gern an jemanden weiter."
+    },
+    {
+      "id": "facebook_groups-22",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Aufmerksam unterwegs",
+      "body": "Wer mit offenen Augen durchs Land fährt, entdeckt immer wieder kleine Verkaufsstellen. Aber nicht jede lässt sich später leicht wiederfinden. Deshalb findest du unseren Stand [STAND_REFERENZ] in [ORT] jetzt auch online. Vielleicht sehen wir uns erst auf der Karte – und irgendwann vor Ort.\n[STANDLINK]\nDu möchtest unseren kleinen Stand unterstützen? Dann teile den Beitrag gern."
+    },
+    {
+      "id": "facebook_groups-23",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Lokale Vielfalt",
+      "body": "Jede Region lebt auch von ihren kleineren Angeboten und Verkaufsorten. Mit [STAND_REFERENZ] in [ORT] möchten wir einen solchen Ort sichtbarer machen. Unser Eintrag bei Land & Stand zeigt, wo wir zu finden sind, damit du selbst entscheiden kannst, wann ein Besuch für dich passt.\n[STANDLINK]\nVielleicht freut sich jemand aus deinem Umfeld über unseren Standtipp – gern weiterleiten."
+    },
+    {
+      "id": "facebook_groups-24",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Ein Link für alle",
+      "body": "Du möchtest wissen, wo du uns findest? Ab jetzt lässt sich diese Information ganz einfach teilen. Der Eintrag von [STAND_REFERENZ] in [ORT] hat einen eigenen Link, den du öffnen und weiterleiten kannst – egal, ob im Chat oder als Nachricht an Freunde.\nHier ist er: [STANDLINK]\nEin persönlicher Tipp hilft uns sehr: Teile unseren Eintrag gern weiter."
+    },
+    {
+      "id": "facebook_groups-25",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Abseits der Hauptstraße",
+      "body": "Nicht alle interessanten Verkaufsorte liegen dort, wo täglich viele Menschen vorbeikommen. Deshalb haben wir unseren Stand [STAND_REFERENZ] in [ORT] auf einer Karte eingetragen. Vielleicht entdeckst du uns so auch dann, wenn du sonst an uns vorbeigefahren wärst.\n[STANDLINK]\nWenn dich unser Stand anspricht, erzähl gern anderen davon."
+    },
+    {
+      "id": "facebook_groups-26",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Praktisch für Gäste",
+      "body": "Du bekommst Besuch und möchtest zeigen, was es in der Umgebung zu entdecken gibt? Vielleicht ist [STAND_REFERENZ] in [ORT] ein passender Tipp. Unser Eintrag lässt sich einfach verschicken, damit sich deine Gäste selbst ansehen können, wo wir sind.\n[STANDLINK]\nGefällt dir unser Stand? Dann freuen wir uns, wenn du den Beitrag weitergibst."
+    },
+    {
+      "id": "facebook_groups-27",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Stand statt Suchmaschine",
+      "body": "Manchmal möchte man einfach wissen, wo ein Verkaufsstand liegt, ohne lange zu recherchieren. Unser Stand [STAND_REFERENZ] in [ORT] hat jetzt eine eigene Standseite. Die kannst du dir merken und beim nächsten Mal direkt öffnen.\nHier findest du uns: [STANDLINK]\nUnser Stand könnte auch für deine Freunde interessant sein – gern weitersagen."
+    },
+    {
+      "id": "facebook_groups-28",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Kleine Entdeckung",
+      "body": "Nicht jede schöne Entdeckung kündigt sich groß an. Vielleicht hast du unseren Stand [STAND_REFERENZ] in [ORT] bisher noch nicht auf dem Schirm gehabt. Unser neues Profil verrät dir, wo du uns findest.\n[STANDLINK]\nJemand aus deiner Gegend sucht so einen Stand? Dann teile unseren Link gern."
+    },
+    {
+      "id": "facebook_groups-29",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Der direkte Weg",
+      "body": "Wir möchten es dir möglichst leicht machen, [STAND_REFERENZ] zu finden. Deshalb sind wir jetzt mit einem eigenen Profil bei Land & Stand vertreten. Dort kannst du den Standort in [ORT] nachsehen, bevor du losfährst.\nDer direkte Weg zum Profil: [STANDLINK]\nWenn du magst, mach mit einem Teilen auf unseren Stand aufmerksam."
+    },
+    {
+      "id": "facebook_groups-30",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Brandenburg entdecken",
+      "body": "Wer Brandenburg erkundet, entdeckt neben Landschaften und Orten auch viele kleine Verkaufsstellen. Wir freuen uns, dass [STAND_REFERENZ] in [ORT] jetzt auf Land & Stand zu finden ist. Vielleicht wird unser Stand beim nächsten Ausflug ein Zwischenziel auf deiner Route.\n[STANDLINK]\nWir freuen uns über jede Weiterempfehlung unseres Standes."
+    },
+    {
+      "id": "facebook_groups-31",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Gespeichert für später",
+      "body": "Nicht immer passt ein Besuch genau dann, wenn du von einem Stand hörst. Deshalb kannst du dir unseren Stand [STAND_REFERENZ] in [ORT] jetzt einfach vormerken. Link speichern, bei Gelegenheit öffnen und den Weg selbst planen – ganz ohne Zettel mit Wegbeschreibung.\n[STANDLINK]\nWenn dir unser Stand gefällt, teile den Beitrag gern weiter."
+    },
+    {
+      "id": "facebook_groups-32",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Stand im Mittelpunkt",
+      "body": "Heute geht es mal nicht um eine Plattform oder eine neue App, sondern um einen ganz konkreten Ort: [STAND_REFERENZ] in [ORT]. Damit du unseren Stand leichter findest, haben wir ihn bei Land & Stand eingetragen. Wir freuen uns, wenn du einen Blick auf unseren Eintrag wirfst.\n[STANDLINK]\nKennst du jemanden, für den unser Stand interessant wäre? Wir freuen uns, wenn du den Beitrag teilst."
+    },
+    {
+      "id": "facebook_groups-33",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Jemand fragt nach dem Weg",
+      "body": "Wenn dich demnächst jemand fragt, wo [STAND_REFERENZ] zu finden ist, brauchst du keine lange Wegbeschreibung mehr. Schick einfach unseren Link. Er führt direkt zu unserem Standprofil in [ORT] und macht die Suche leichter.\n[STANDLINK]\nVielleicht kennt jemand aus deiner Gegend unseren Stand noch nicht – sag es gern weiter."
+    },
+    {
+      "id": "facebook_groups-34",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Regional statt anonym",
+      "body": "Manchmal möchte man bewusst bei einem kleinen Verkaufsstand einkaufen und nicht nur zwischen großen Angeboten wählen. [STAND_REFERENZ] in [ORT] lässt sich jetzt über Land & Stand entdecken. Wir zeigen dir dort, wo unser Standort ist – und du kannst entscheiden, ob du vorbeischauen möchtest.\n[STANDLINK]\nMit einem Teilen hilfst du uns, noch mehr Menschen auf unseren Stand aufmerksam zu machen."
+    },
+    {
+      "id": "facebook_groups-35",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Für Ortskundige und Neue",
+      "body": "Wer in [ORT] wohnt, kennt vielleicht schon viele Ecken. Wer neu in der Gegend ist, muss sie erst entdecken. Unser Stand [STAND_REFERENZ] ist jetzt für beide Gruppen leichter auffindbar: mit einem eigenen Eintrag und einer Karte.\nHier kannst du uns ansehen: [STANDLINK]\nWenn du unseren Stand weiterempfehlen möchtest, teile gern diesen Beitrag."
+    },
+    {
+      "id": "facebook_groups-36",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Ein Tipp für die Gruppe",
+      "body": "Vielleicht kennen deine Familie oder deine Freunde unseren Stand [STAND_REFERENZ] noch nicht. Wenn du uns in [ORT] weiterempfehlen möchtest, reicht jetzt eine Nachricht mit unserem Standlink. So kann jeder selbst nachsehen, wo wir sind.\n[STANDLINK]\nWenn dir unser Angebot zusagt, schick unseren Beitrag gern an jemanden weiter."
+    },
+    {
+      "id": "facebook_groups-37",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Zwischenstopp merken",
+      "body": "Auf längeren Fahrten plant man oft nur Start und Ziel. Die kleinen Zwischenstopps gehen dabei leicht unter. Vielleicht möchtest du [STAND_REFERENZ] in [ORT] für die nächste Strecke vormerken. Mit unserem neuen Kartenlink ist das unkompliziert möglich.\n[STANDLINK]\nDu möchtest unseren kleinen Stand unterstützen? Dann teile den Beitrag gern."
+    },
+    {
+      "id": "facebook_groups-38",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Ein Platz auf der Karte",
+      "body": "Auf einer großen Karte ist unser Eintrag nur ein kleiner Punkt – für uns aber eine schöne Möglichkeit, sichtbar zu sein. Unser Stand [STAND_REFERENZ] in [ORT] ist jetzt bei Land & Stand zu finden. Kennst du uns schon, freuen wir uns, wenn du unseren Link teilst. Und wenn nicht: Schau gern rein.\n[STANDLINK]\nVielleicht freut sich jemand aus deinem Umfeld über unseren Standtipp – gern weiterleiten."
+    },
+    {
+      "id": "facebook_groups-39",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Nicht vergessen",
+      "body": "Du hast schon einmal von [STAND_REFERENZ] gehört, aber der genaue Standort ist dir entfallen? Dafür gibt es jetzt unseren Eintrag. Dort findest du uns in [ORT] wieder und kannst den Link für später speichern.\n[STANDLINK]\nEin persönlicher Tipp hilft uns sehr: Teile unseren Eintrag gern weiter."
+    },
+    {
+      "id": "facebook_groups-40",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Eine Empfehlung ohne Werbung",
+      "body": "Wir glauben, dass ein guter Standort nicht durch laute Versprechen bekannt werden muss. Es hilft schon, wenn Menschen ihn überhaupt finden können. Deshalb ist [STAND_REFERENZ] in [ORT] jetzt auf Land & Stand eingetragen. Schau einfach selbst, ob unser Stand für dich interessant ist.\n[STANDLINK]\nWenn dich unser Stand anspricht, erzähl gern anderen davon."
+    },
+    {
+      "id": "facebook_groups-41",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Die Karte wächst",
+      "body": "Auf Land & Stand kommen nach und nach weitere Verkaufsstellen aus Brandenburg zusammen. Auch wir sind mit unserem Stand [STAND_REFERENZ] in [ORT] dabei. Du kannst unseren Standort jetzt auf der Karte ansehen und unseren Eintrag unkompliziert weiterschicken.\n[STANDLINK]\nGefällt dir unser Stand? Dann freuen wir uns, wenn du den Beitrag weitergibst."
+    },
+    {
+      "id": "facebook_groups-42",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Lokal einkaufen planen",
+      "body": "Wer kleinere Verkaufsstände in seinen Alltag einbauen möchte, muss sie zunächst kennen. Mit unserem Eintrag möchten wir dir genau das erleichtern. [STAND_REFERENZ] in [ORT] ist jetzt auf einer Karte zu finden – zum Anschauen, Vormerken und Weitergeben.\n[STANDLINK]\nUnser Stand könnte auch für deine Freunde interessant sein – gern weitersagen."
+    },
+    {
+      "id": "facebook_groups-43",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Der Tipp für unterwegs",
+      "body": "Manchmal fragt unterwegs jemand: „Kennst du hier in der Gegend einen kleinen Verkaufsstand?“ Wenn unser Stand [STAND_REFERENZ] in [ORT] zu dieser Person passen könnte, kannst du ihr jetzt direkt unseren Link schicken. So lässt sich unser Standort in Ruhe ansehen.\n[STANDLINK]\nJemand aus deiner Gegend sucht so einen Stand? Dann teile unseren Link gern."
+    },
+    {
+      "id": "facebook_groups-44",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Nah statt weit",
+      "body": "Bevor man für einen kleinen Einkauf weit fährt, lohnt manchmal ein Blick auf die Umgebung. Vielleicht liegt [STAND_REFERENZ] in [ORT] passend zu deiner Strecke. Unser Eintrag zeigt dir den Standort; ob sich ein Besuch anbietet, kannst du selbst entscheiden.\n[STANDLINK]\nWenn du magst, mach mit einem Teilen auf unseren Stand aufmerksam."
+    },
+    {
+      "id": "facebook_groups-45",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Eine Adresse zum Teilen",
+      "body": "Empfehlungen funktionieren besonders gut, wenn man den Ort auch leicht findet. Deshalb gibt es für unseren Stand [STAND_REFERENZ] in [ORT] jetzt einen direkten Link. Vielleicht wird so aus einem Tipp ein Besuch bei uns.\n[STANDLINK]\nWir freuen uns über jede Weiterempfehlung unseres Standes."
+    },
+    {
+      "id": "facebook_groups-46",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Einladung zum Entdecken",
+      "body": "Wir möchten dich nicht mit großen Worten überzeugen. Vielleicht schaust du dir einfach selbst an, wo [STAND_REFERENZ] in [ORT] liegt und was in unserem Eintrag steht. Wenn dich unser Stand anspricht, freuen wir uns über deinen Besuch.\nHier geht’s zu unserem Profil: [STANDLINK]\nWenn dir unser Stand gefällt, teile den Beitrag gern weiter."
+    },
+    {
+      "id": "facebook_groups-47",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Regionale Empfehlungskette",
+      "body": "Ein kleiner Tipp kann viel bewirken: Eine Person besucht uns, erzählt einer zweiten von unserem Stand, und schon entdecken uns vielleicht Menschen aus dem Nachbarort. Für unseren Stand [STAND_REFERENZ] in [ORT] gibt es jetzt einen direkten Link, der das Weiterempfehlen erleichtert.\n[STANDLINK]\nKennst du jemanden, für den unser Stand interessant wäre? Wir freuen uns, wenn du den Beitrag teilst."
+    },
+    {
+      "id": "facebook_groups-48",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Eintrag statt Flyer",
+      "body": "Nicht immer hat man einen Flyer oder eine Visitenkarte zur Hand. Unser digitaler Eintrag ist dagegen schnell verschickt. Wer nach [STAND_REFERENZ] in [ORT] fragt, bekommt mit dem Link eine direkte Möglichkeit, unseren Standort anzusehen.\n[STANDLINK]\nVielleicht kennt jemand aus deiner Gegend unseren Stand noch nicht – sag es gern weiter."
+    },
+    {
+      "id": "facebook_groups-49",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Der Weg zur Entdeckung",
+      "body": "Zwischen „Davon habe ich gehört“ und „Da schaue ich mal vorbei“ fehlt häufig nur der richtige Standort. Diese Lücke möchten wir bei [STAND_REFERENZ] schließen. Unser Stand in [ORT] ist jetzt online verzeichnet – für alle, die einen Besuch erwägen.\n[STANDLINK]\nMit einem Teilen hilfst du uns, noch mehr Menschen auf unseren Stand aufmerksam zu machen."
+    },
+    {
+      "id": "facebook_groups-50",
+      "channel": "facebook_groups",
+      "active": true,
+      "title": "Einfacher Kontaktpunkt",
+      "body": "Du musst nicht erst persönlich bei uns vorbeikommen, um zu erfahren, wo [STAND_REFERENZ] liegt. Mit dem Land-&-Stand-Eintrag gibt es einen zentralen Punkt, an dem du unseren Standort in [ORT] ansehen kannst. Wir hoffen, dass das die Orientierung erleichtert.\n[STANDLINK]\nWenn du unseren Stand weiterempfehlen möchtest, teile gern diesen Beitrag."
+    },
+    {
+      "id": "facebook_personal-01",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Kleine Neuigkeit",
+      "body": "Ein kleines Update aus meinem Alltag: [STAND_REFERENZ] ist jetzt auch auf Land & Stand zu finden. Wer wissen möchte, wo genau unser Stand steht, findet dort den Standort auf einen Blick.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-02",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Für alle, die gefragt haben",
+      "body": "Einige von euch haben mich schon gefragt, wo sie unseren Stand finden. Jetzt gibt es dafür einen direkten Link mit Karte und Infos. Vielleicht ist das ja praktischer als meine Wegbeschreibung am Telefon. 😊\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-03",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Ganz ohne große Ankündigung",
+      "body": "Ich wollte euch einfach kurz zeigen, woran wir uns freuen: Unser Verkaufsstand hat jetzt eine eigene Seite. Da könnt ihr in Ruhe nachschauen, wo ihr uns findet.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-04",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Schon mal vorbeigekommen?",
+      "body": "Vielleicht seid ihr schon einmal an unserem Stand vorbeigekommen und habt gar nicht gewusst, dass er zu uns gehört. Ab jetzt könnt ihr [STAND_REFERENZ] auch online entdecken.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-05",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Eine Sache, die ich teilen wollte",
+      "body": "Manche von euch kennen unseren Stand längst. Für alle anderen gibt es jetzt eine einfache Möglichkeit, ihn zu finden: Wir sind bei Land & Stand dabei.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-06",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Beim nächsten Vorbeifahren",
+      "body": "Falls ihr demnächst wieder in [ORT] unterwegs seid: Vielleicht führt euer Weg ja an unserem Stand vorbei. Den genauen Standort habe ich euch hier verlinkt.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-07",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Endlich ein direkter Link",
+      "body": "Bisher habe ich meistens erklärt, wo unser Stand steht. Jetzt kann ich euch einfach unseren Eintrag schicken. Ein kleiner Schritt, der vieles leichter macht.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-08",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Nicht nur Mundpropaganda",
+      "body": "Ihr wisst ja, wie das ist: Man erzählt Freunden vom Stand, und später fehlt die genaue Adresse. Genau dafür gibt es jetzt einen Eintrag von [STAND_REFERENZ].\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-09",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Für die Neugierigen",
+      "body": "Für alle, die schon länger neugierig sind, was wir mit unserem Stand machen: Schaut euch gern unseren Eintrag an. Dort seht ihr, wo ihr uns findet und was wir über den Stand hinterlegt haben.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-10",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Kleines Lebenszeichen",
+      "body": "Ein kleines Lebenszeichen von unserem Stand! Wir sind jetzt auch auf einer Karte für regionale Verkaufsstellen in Brandenburg zu finden. Vielleicht sehen wir uns ja mal dort.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-11",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "An unsere Nachbarn",
+      "body": "Ein Gruß an alle aus der Nachbarschaft: [STAND_REFERENZ] ist jetzt online auffindbar. Falls ihr Besuch bekommt, der nach regionalen Verkaufsstellen fragt, könnt ihr unseren Link einfach weitergeben.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-12",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Für Freunde aus der Ferne",
+      "body": "An alle, die nicht direkt um die Ecke wohnen: Ihr müsst euch nicht merken, wo genau unser Stand ist. Auf Land & Stand findet ihr ihn jetzt auf der Karte.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-13",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Das wollte ich euch zeigen",
+      "body": "Ich finde es schön, wenn kleine Verkaufsstände nicht nur zufällig entdeckt werden. Deshalb sind wir mit [STAND_REFERENZ] jetzt bei Land & Stand vertreten.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-14",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Einfach mal anschauen",
+      "body": "Keine große Werberede heute – ich lasse einfach mal unseren Standlink hier. Wer neugierig ist, kann sich [STAND_REFERENZ] ansehen.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-15",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Vielleicht passt es einmal",
+      "body": "Vielleicht passt ein Besuch an unserem Stand irgendwann zu eurem Weg. Und wenn nicht, ist das auch völlig okay. Ich wollte euch nur zeigen, dass ihr uns jetzt leichter findet.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-16",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Wenn ihr danach gefragt werdet",
+      "body": "Ihr kennt sicher jemanden, der gern direkt vor Ort einkauft. Wenn dabei unser Stand zur Sprache kommt, habt ihr jetzt einen Link, den ihr unkompliziert weiterleiten könnt.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-17",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Neues auf der Karte",
+      "body": "Wir haben nichts an unserem Stand verändert, aber daran, wie ihr ihn findet: [STAND_REFERENZ] ist jetzt bei Land & Stand eingetragen.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-18",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Ein schöner kleiner Schritt",
+      "body": "Für uns ist das eine kleine schöne Neuerung: Unser Stand hat jetzt seinen eigenen Eintrag. Wer ihn noch nicht kennt, bekommt hier einen ersten Eindruck.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-19",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Aus einem Gespräch heraus",
+      "body": "Neulich kam wieder die Frage auf, wo unser Stand eigentlich zu finden ist. Das lässt sich jetzt mit einem Link beantworten. Vielleicht hilft euch das auch.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-20",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Für die nächste Tour",
+      "body": "Wenn ihr beim nächsten Ausflug durch [ORT] unterwegs seid, könnt ihr gern einen Blick auf unseren Stand werfen. Wo ihr ihn findet, steht im Eintrag.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-21",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Nicht weitersuchen müssen",
+      "body": "Manche von euch wissen den Weg zu uns schon auswendig. Allen anderen ersparen wir jetzt das Suchen: Hier kommt unser Standlink.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-22",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Ein bisschen Sichtbarkeit",
+      "body": "Kleine Verkaufsstände leben oft davon, dass jemand sie weiterempfiehlt. Wir freuen uns deshalb, jetzt mit [STAND_REFERENZ] auf Land & Stand sichtbar zu sein.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-23",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Wo wir zu finden sind",
+      "body": "Ich werde öfter gefragt, wo genau unser Stand steht. Deshalb hier einmal ganz offiziell: Unser Standort ist auf Land & Stand hinterlegt.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-24",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Falls ihr mal Zeit habt",
+      "body": "Wenn ihr irgendwann in der Nähe seid und Lust habt, schaut gern bei unserem Stand vorbei. Ich freue mich, dass ich euch den Standort jetzt unkompliziert zeigen kann.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-25",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Etwas Neues zum Teilen",
+      "body": "Ich habe heute mal etwas anderes zum Teilen: keinen Urlaubsgruß, sondern unseren Stand. 😊 Den findet ihr ab sofort auf einer eigenen Seite.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-26",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Von uns für euch",
+      "body": "Ein kleiner Hinweis für Freunde und Bekannte: Wer unseren Verkaufsstand sucht, muss nicht länger nachfragen. Der Eintrag führt euch direkt hin.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-27",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Was wir nebenbei machen",
+      "body": "Einige kennen unseren Stand schon, andere wissen vielleicht gar nichts davon. Wer sehen möchte, wo wir stehen, kann hier einmal reinschauen.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-28",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Auch digital gefunden",
+      "body": "Unser Stand ist weiterhin ganz real am Wegesrand – aber jetzt auch digital zu finden. Das wollte ich euch nicht vorenthalten.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-29",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Ein Link statt langer Erklärung",
+      "body": "Ich habe schon manche Wegbeschreibung verschickt. Jetzt gibt es zum Glück eine einfachere Variante: Hier ist die Karte zu unserem Stand.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-30",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Für euren nächsten Besuch",
+      "body": "Falls ihr mal wieder bei uns vorbeischauen wollt: Ich habe den Stand jetzt auf Land & Stand eingetragen. Hier ist der direkte Weg zum Eintrag.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-31",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Euer Tipp hilft",
+      "body": "Es freut mich immer, wenn jemand unseren Stand weiterempfiehlt. Wenn euch unser Angebot gefällt, könnt ihr dafür ab jetzt einfach diesen Link nutzen.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-32",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Vielleicht kennt ihr jemanden",
+      "body": "Vielleicht kennt ihr jemanden aus der Gegend, der unseren Stand noch nicht kennt. Dann dürft ihr den Link gern weiterreichen – das würde uns freuen.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-33",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Kleiner Hinweis am Wochenende",
+      "body": "Ein kleiner Hinweis für eure nächste Runde durch die Gegend: Auch unser Verkaufsstand lässt sich jetzt auf Land & Stand finden.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-34",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Eintrag ist online",
+      "body": "Unser Eintrag ist online! Es ist schön, einen festen Ort zu haben, an dem wir unseren Stand zeigen können. Schaut gern mal rein.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-35",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Aus dem Alltag",
+      "body": "Zwischen den vielen Dingen, die hier so anfallen, habe ich auch unseren Stand auf Land & Stand sichtbar gemacht. Für euch heißt das: Standort und Infos an einer Stelle.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-36",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Wer weiß, wo wir stehen?",
+      "body": "Kleine Frage an euch: Wer von euch weiß eigentlich schon, wo unser Stand steht? Für alle, die es nicht wissen, habe ich jetzt einen praktischen Link.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-37",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Ein Gruß aus [ORT]",
+      "body": "Ein kleiner Gruß aus [ORT]! Hier findet ihr ab sofort unseren Verkaufsstand auf einer Karte. Vielleicht passt ein Zwischenstopp ja irgendwann.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-38",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Was für die Familie",
+      "body": "Falls jemand aus der Familie oder dem Freundeskreis nach unserem Stand fragt, könnt ihr jetzt einfach diesen Link verschicken. Ich finde das ziemlich praktisch.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-39",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Mehr als ein Straßenschild",
+      "body": "Unser Stand ist nicht immer auf den ersten Blick zu entdecken. Deshalb finde ich es gut, dass er jetzt auch über Land & Stand gefunden werden kann.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-40",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Mal etwas anderes im Feed",
+      "body": "Heute gibt es bei mir kein großes Update, sondern einfach den Hinweis auf unseren Stand. Für alle, die ihn noch nicht kennen: Hier geht’s entlang.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-41",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Ein schöner Anlass",
+      "body": "Es gibt einen kleinen Anlass zum Teilen: [STAND_REFERENZ] hat jetzt einen eigenen Eintrag. Wenn ihr uns weiterempfehlen möchtet, freut uns das sehr.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-42",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Wer auf Regionales achtet",
+      "body": "Ich weiß, dass einige von euch gern regional einkaufen. Vielleicht ist deshalb auch unser Stand etwas für euch. Den Standort findet ihr jetzt online.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-43",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Eine kurze Info für euch",
+      "body": "Nur damit ihr es wisst: Unseren Stand findet ihr jetzt auch über Land & Stand. Ihr könnt den Eintrag speichern oder bei Bedarf weiterleiten.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-44",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Ganz ohne Umweg",
+      "body": "Wenn ihr unseren Stand besuchen möchtet, müsst ihr euch die Adresse nicht merken. Der Eintrag zeigt euch, wo ihr hinmüsst.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-45",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Erst erzählen, dann zeigen",
+      "body": "Ich habe schon öfter von unserem Stand erzählt. Heute kann ich ihn euch endlich auch mit einem direkten Link zeigen.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-46",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Falls ihr uns sucht",
+      "body": "Falls ihr mal in [ORT] seid und euch fragt, wo wir genau stehen: Schaut auf unseren Eintrag. Dort haben wir die Angaben zum Stand gesammelt.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-47",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Ein kleiner Gefallen",
+      "body": "Ich habe eine kleine Bitte: Wenn euch unser Stand gefällt, erzählt gern jemandem davon. Den Link zum Weitergeben habe ich hier drunter gesetzt.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-48",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Die schnelle Antwort",
+      "body": "„Wo findet man euren Stand?“ – auf diese Frage gibt es jetzt eine schnelle Antwort. Hier kommt unser Eintrag bei Land & Stand.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-49",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Nicht nur für Stammgäste",
+      "body": "Diejenigen unter euch, die unseren Stand schon kennen, brauchen den Link vielleicht nicht. Für alle anderen ist er eine gute Gelegenheit, uns zu entdecken.\n[STANDLINK]"
+    },
+    {
+      "id": "facebook_personal-50",
+      "channel": "facebook_personal",
+      "active": true,
+      "title": "Zum Abschluss noch das",
+      "body": "Ich wollte euch noch etwas mitgeben: Unser Verkaufsstand ist jetzt bei Land & Stand zu finden. Schön, wenn ihr mal reinschaut oder den Link an Interessierte weitergebt.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-01",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Kleines Update",
+      "body": "Hallo! Ich wollte dir kurz etwas zeigen: Unser Verkaufsstand ist jetzt auch auf Land & Stand zu finden. Vielleicht magst du mal reinschauen.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-02",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Für dich, die gefragt haben",
+      "body": "Hey, ich habe jetzt einen direkten Link zu unserem Stand. Falls du wissen möchtest, wo du uns findest, kannst du ihn hier öffnen.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-03",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Ganz kurz",
+      "body": "Ich dachte, das könnte dich interessieren: Unser Stand ist jetzt auf einer Brandenburg-Karte eingetragen. Schau gern mal vorbei.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-04",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Schaut mal",
+      "body": "Kleine Neuigkeit von mir: Du kannst unseren Verkaufsstand jetzt auch online finden. Ich schicke dir einfach mal den Link.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-05",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Wer es noch nicht wusste",
+      "body": "Hallo! Falls du demnächst in [ORT] unterwegs bist, kannst du gern mal bei unserem Stand vorbeischauen. Hier siehst du, wo er liegt.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-06",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Ein Gruß",
+      "body": "Ich wollte dir unseren Stand zeigen. Auf Land & Stand gibt es jetzt eine eigene Seite dafür, inklusive Standort.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-07",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Nicht vergessen",
+      "body": "Vielleicht ist [STAND_REFERENZ] ja etwas für dich. Hier findest du unseren Eintrag mit den Informationen zum Stand.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-08",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Praktisch",
+      "body": "Ich habe etwas Praktisches für dich: Statt einer langen Wegbeschreibung kann ich dir jetzt einfach den Link zu unserem Stand schicken.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-09",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Unser Platz auf der Karte",
+      "body": "Du kaufst doch gern mal regional ein – vielleicht passt unser Stand ja zu dir. Den Standort findest du hier.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-10",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Für einen Freund",
+      "body": "Hallo, ich wollte dich auf unseren Verkaufsstand aufmerksam machen. Falls du neugierig bist, kannst du ihn dir hier anschauen.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-11",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Kleine Freude",
+      "body": "Unser Stand hat jetzt einen eigenen Eintrag bei Land & Stand. Ich dachte, ich schicke dir den Link direkt, statt ihn nur irgendwo zu posten.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-12",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Nebenbei",
+      "body": "Wenn du mal in unserer Gegend bist, schau gern bei uns vorbei. Hier kannst du dir den Standort unseres Standes ansehen.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-13",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Aus der Nachbarschaft",
+      "body": "Ein kleiner Gruß von unserem Stand! Falls du wissen möchtest, was dahintersteckt und wo du uns findest: Hier ist unser Eintrag.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-14",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Weitersagen",
+      "body": "Vielleicht kennst du unseren Stand schon vom Vorbeifahren. Jetzt kannst du ihn auch ganz einfach auf der Karte finden.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-15",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Kurz verlinkt",
+      "body": "Ich habe unseren Stand jetzt online verlinkt. Falls du ihn einmal besuchen möchtest, musst du nicht lange nach der Adresse suchen.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-16",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Für unterwegs",
+      "body": "Hey! Ich dachte, ich schicke dir mal etwas aus unserem Alltag: unseren Verkaufsstand. Hier findest du ihn auf der Karte.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-17",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Etwas Persönliches",
+      "body": "Falls du jemandem von unserem Stand erzählen möchtest, habe ich jetzt einen praktischen Link für dich. Natürlich kannst du auch selbst mal vorbeischauen.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-18",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Einfach finden",
+      "body": "Ich freue mich, dass unser kleiner Stand jetzt leichter zu finden ist. Vielleicht schaust du dir den Eintrag bei Gelegenheit mal an.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-19",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Wer neugierig ist",
+      "body": "Hallo! Ich möchte dir kurz [STAND_REFERENZ] zeigen. Über diesen Link kommst du direkt zu unserem Standprofil.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-20",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Schon gesehen?",
+      "body": "Vielleicht ist unser Stand ein guter Zwischenstopp für deine nächste Fahrt durch [ORT]. Ich schicke dir mal den Kartenlink.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-21",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Mini-News",
+      "body": "Du musst dir unseren Standort nicht merken: Hier ist der Link zu unserem Stand. Den kannst du bei Bedarf einfach wieder öffnen.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-22",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Die Abkürzung",
+      "body": "Ich wollte dir eine kleine Neuerung zeigen: Unser Stand hat jetzt eine eigene Seite auf Land & Stand. Vielleicht interessiert dich das.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-23",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Aus dem Alltag",
+      "body": "Falls du regional einkaufen möchtest, denk gern auch an unseren Stand. Hier siehst du, wo du uns findest.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-24",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Für deinen Weg",
+      "body": "Hey, unser Verkaufsstand ist jetzt auch digital zu finden. Ich lasse dir den Link da, falls du mal reinschauen möchtest.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-25",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Ohne viele Worte",
+      "body": "Ich schicke dir heute ausnahmsweise keine lange Nachricht, sondern einfach unseren Standlink. Vielleicht sehen wir uns ja mal dort!\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-26",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Etwas Neues",
+      "body": "Wenn du gern kleine Verkaufsstände entdeckst, schau dir unseren doch einmal an. Über den Link kommst du direkt zu unserem Eintrag.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-27",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Für Neugierige persönlich",
+      "body": "Hallo! Ich wollte dir zeigen, wo unser Stand in [ORT] zu finden ist. Das geht jetzt ganz bequem über die Karte von Land & Stand.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-28",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Ein kleiner Tipp",
+      "body": "Vielleicht liegt unser Stand ja auf einer deiner nächsten Strecken. Falls du vorbeikommen möchtest, findest du hier den genauen Ort.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-29",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Leicht zu teilen",
+      "body": "Ich habe einen direkten Link für unseren Stand bekommen. Den möchte ich dir gern schicken, damit du uns bei Interesse leichter findest.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-30",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Nicht weit weg",
+      "body": "Du kennst vielleicht schon [STAND_REFERENZ]. Falls nicht, kannst du dir hier unseren Verkaufsstand ansehen und den Standort finden.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-31",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Freu mich",
+      "body": "Ein kurzer persönlicher Tipp von mir: Wenn du mal etwas direkt bei einem Verkaufsstand holen möchtest, schau gern bei uns vorbei.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-32",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Unser Eintrag",
+      "body": "Hallo! Unseren Stand kannst du jetzt auch online entdecken. Vielleicht möchtest du dir den Eintrag einfach mal ansehen.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-33",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Kleine Entdeckung",
+      "body": "Ich wollte dir mal unseren Verkaufsstand vorstellen – ganz ohne große Werbung. Der Link zeigt dir direkt, wo wir zu finden sind.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-34",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Einmal kurz teilen",
+      "body": "Falls du einmal nach einem kleinen regionalen Verkaufsstand in [ORT] suchst, kannst du dir unseren hier vormerken.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-35",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Für einen Bekannten",
+      "body": "Hey, vielleicht hast du Lust, unseren Stand bei Gelegenheit zu besuchen. Ich habe dir den direkten Link mit Standort herausgesucht.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-36",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Neuer Link",
+      "body": "Ich finde es schön, dass unser Stand inzwischen auf einer Karte zu sehen ist. Vielleicht interessiert dich diese kleine Neuigkeit ebenfalls.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-37",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Ein Gedanke",
+      "body": "Du kannst unseren Stand jetzt ganz unkompliziert weiterempfehlen. Wenn dir jemand einfällt, für den er interessant wäre, schick den Link gern weiter.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-38",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Schöne Sache",
+      "body": "Hallo! Hier ist etwas, das ich dir schon länger einmal zeigen wollte: unser Stand. Jetzt gibt es endlich einen einfachen Link dazu.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-39",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Kein Rätsel mehr",
+      "body": "Wenn du bei deiner nächsten Tour durch Brandenburg einen Zwischenstopp suchst, kannst du unseren Stand im Hinterkopf behalten. Hier ist der Standort.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-40",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Mal was anderes",
+      "body": "Ich schicke dir mal unseren neuen Standlink. So kannst du ganz in Ruhe schauen, ob unser Angebot für dich interessant ist.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-41",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Vielleicht für euch",
+      "body": "Vielleicht passt unser Verkaufsstand ja zu einem deiner nächsten Einkäufe. Über den Link findest du die Angaben, die wir dazu hinterlegt haben.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-42",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Aus [ORT]",
+      "body": "Hallo! Ich wollte dir eine kleine Freude aus unserem Stand-Alltag zeigen: Wir sind jetzt bei Land & Stand eingetragen. Schau gern mal rein.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-43",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Bei Gelegenheit",
+      "body": "Du hast Lust, kleine Verkaufsstellen in der Region zu unterstützen? Dann freue ich mich, wenn du auch unseren Stand einmal anschaust.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-44",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Persönlicher Gruß",
+      "body": "Hier kommt ein kleiner Tipp direkt von mir: Unser Stand ist jetzt auf Land & Stand verzeichnet. Vielleicht kennst du ihn noch gar nicht.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-45",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Ein kurzer Gruß",
+      "body": "Ich wollte dir unseren Stand nicht einfach nur beschreiben, sondern ihn dir zeigen. Über diesen Link findest du die Standseite.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-46",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Unser kleines Update",
+      "body": "Wenn du irgendwann in [ORT] vorbeikommst, denk gern an uns. Unseren Stand findest du jetzt über diesen Kartenlink.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-47",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Dein Weg zu uns",
+      "body": "Ich freue mich immer, wenn jemand von unserem Stand erfährt. Deshalb schicke ich dir heute mal den direkten Link – vielleicht ist das etwas für dich.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-48",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Wollte ich zeigen",
+      "body": "Hey! Hier kannst du dir [STAND_REFERENZ] anschauen. Vielleicht bekommst du ja Lust, uns bei Gelegenheit zu besuchen.\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-49",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Falls jemand fragt",
+      "body": "Eine kleine Bitte habe ich: Falls du jemanden kennst, der sich für unseren Stand interessieren könnte, leite ihm diesen Link gern weiter. Danke dir!\n[STANDLINK]"
+    },
+    {
+      "id": "whatsapp_status-50",
+      "channel": "whatsapp_status",
+      "active": true,
+      "title": "Zum Schluss",
+      "body": "Zum Schluss noch eine kleine Nachricht von mir: Unser Verkaufsstand ist auf Land & Stand zu finden. Vielleicht schaust du ja mal vorbei.\n[STANDLINK]"
+    },
+    {
+      "id": "instagram-01",
+      "channel": "instagram",
+      "active": true,
+      "title": "Hier sind wir",
+      "body": "Ein kleines Stück unseres Alltags. 🌻 [STAND_REFERENZ] hat jetzt einen eigenen Eintrag bei Land & Stand. Den Weg zu uns findet ihr über unseren Stand-Eintrag.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-02",
+      "channel": "instagram",
+      "active": true,
+      "title": "Gesichter hinter dem Stand",
+      "body": "Hinter unserem Stand stecken Menschen, Ideen und viele kleine Handgriffe. Schön, dass ihr hier mitlest. 💚 Unser Standort ist jetzt auch online zu finden.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-03",
+      "channel": "instagram",
+      "active": true,
+      "title": "Ein Foto, ein Ort",
+      "body": "Dieses Foto zeigt unseren Stand, wie wir ihn kennen. Wer ihn einmal selbst besuchen möchte, findet die Standortinfos auf Land & Stand.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-04",
+      "channel": "instagram",
+      "active": true,
+      "title": "Von hier",
+      "body": "Aus [ORT], direkt zu euch in den Feed. 🌿 Das ist unser Verkaufsstand – und ab jetzt ist er auch auf einer Karte zu entdecken.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-05",
+      "channel": "instagram",
+      "active": true,
+      "title": "Neuer Eintrag",
+      "body": "Kleine Neuigkeit: Unser Stand hat jetzt eine eigene Seite. Vielleicht sehen wir uns ja irgendwann auch jenseits des Bildschirms. 🌻\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-06",
+      "channel": "instagram",
+      "active": true,
+      "title": "Nicht nur ein Bild",
+      "body": "Auf Fotos sieht man nur einen Ausschnitt. Wer wissen möchte, wo unser Stand steht, findet den Standort über unseren Land-&-Stand-Eintrag.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-07",
+      "channel": "instagram",
+      "active": true,
+      "title": "Unser Platz",
+      "body": "Hier stehen wir, hier gehören wir hin. 💚 [STAND_REFERENZ] ist jetzt auch digital auf der Karte vertreten.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-08",
+      "channel": "instagram",
+      "active": true,
+      "title": "Vom Feed zum Weg",
+      "body": "Aus einem Foto wird vielleicht irgendwann ein Besuch. Den Weg zu unserem Stand findet ihr über Land & Stand.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-09",
+      "channel": "instagram",
+      "active": true,
+      "title": "Kleiner Einblick",
+      "body": "Ein kleiner Einblick in unseren Stand-Alltag. Danke an alle, die uns schon kennen – und willkommen an alle Neugierigen. 🌻\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-10",
+      "channel": "instagram",
+      "active": true,
+      "title": "Wiedererkennen",
+      "body": "Habt ihr unseren Stand schon einmal im Vorbeifahren gesehen? Dann erkennt ihr ihn vielleicht auf dem Foto wieder. 😊\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-11",
+      "channel": "instagram",
+      "active": true,
+      "title": "Was Neues",
+      "body": "Wir haben etwas Neues, auch wenn der Stand derselbe bleibt: einen eigenen Online-Eintrag. Schaut gern mal hinein.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-12",
+      "channel": "instagram",
+      "active": true,
+      "title": "Nah dran",
+      "body": "Regional beginnt manchmal direkt am Wegesrand. Wir zeigen euch heute unseren Stand in [ORT]. 🌿\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-13",
+      "channel": "instagram",
+      "active": true,
+      "title": "Für euch festgehalten",
+      "body": "Ein kleines Foto von unserem Stand – und ein Hinweis für alle, die den Ort gern selbst entdecken möchten: Ihr findet uns jetzt auf Land & Stand.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-14",
+      "channel": "instagram",
+      "active": true,
+      "title": "Schön, dass ihr da seid",
+      "body": "Schön, dass ihr hier vorbeischaut! 💚 Wenn ihr uns einmal vor Ort besuchen möchtet, findet ihr die Informationen zu unserem Stand online.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-15",
+      "channel": "instagram",
+      "active": true,
+      "title": "Einfach wir",
+      "body": "Keine große Inszenierung. Einfach unser Stand, so wie er ist. 🌻\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-16",
+      "channel": "instagram",
+      "active": true,
+      "title": "Auf der Karte",
+      "body": "Wir freuen uns über unseren kleinen Punkt auf der Land-&-Stand-Karte. Hinter diesem Punkt steckt unser echter Verkaufsstand.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-17",
+      "channel": "instagram",
+      "active": true,
+      "title": "Unterwegs in [ORT]",
+      "body": "Seid ihr manchmal in [ORT] unterwegs? Vielleicht führt euer Weg dann auch an unserem Stand vorbei. Den Standort findet ihr über unseren Eintrag.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-18",
+      "channel": "instagram",
+      "active": true,
+      "title": "Kleines Detail",
+      "body": "Manchmal sind es die kleinen Orte, an denen man gern anhält. Unser Stand ist einer davon – und jetzt leichter zu finden.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-19",
+      "channel": "instagram",
+      "active": true,
+      "title": "Gern weitersagen",
+      "body": "Wenn ihr jemanden kennt, für den unser Stand interessant sein könnte, zeigt ihm gern dieses Foto oder unseren Eintrag. 💚\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-20",
+      "channel": "instagram",
+      "active": true,
+      "title": "Unser Alltag",
+      "body": "Für uns gehört unser Stand einfach zum Alltag. Hier zeigen wir ihn euch einmal aus einer anderen Perspektive.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-21",
+      "channel": "instagram",
+      "active": true,
+      "title": "Heute im Bild",
+      "body": "Heute im Bild: [STAND_REFERENZ]. Schön, wenn ihr ihn bei Gelegenheit einmal selbst besucht.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-22",
+      "channel": "instagram",
+      "active": true,
+      "title": "Zuhause in Brandenburg",
+      "body": "Unser Stand ist in Brandenburg zuhause. 🌻 Wo genau, zeigt euch der Eintrag auf Land & Stand.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-23",
+      "channel": "instagram",
+      "active": true,
+      "title": "Ein Grund zum Freuen",
+      "body": "Wir freuen uns über jeden, der unseren kleinen Stand entdeckt. Jetzt ist er auch online zu finden. 😊\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-24",
+      "channel": "instagram",
+      "active": true,
+      "title": "Nicht lange suchen",
+      "body": "Ihr müsst unseren Stand nicht zufällig entdecken: Die Karte zeigt euch, wo er steht.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-25",
+      "channel": "instagram",
+      "active": true,
+      "title": "Was uns ausmacht",
+      "body": "Unser Stand gehört zu dem, was wir hier vor Ort machen. Heute möchten wir ihn einfach mal mit euch teilen.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-26",
+      "channel": "instagram",
+      "active": true,
+      "title": "Ein Punkt mit Geschichte",
+      "body": "Auf der Karte ist es nur ein Punkt. Für uns ist es unser Verkaufsstand, um den wir uns kümmern. 💚\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-27",
+      "channel": "instagram",
+      "active": true,
+      "title": "Der nächste Besuch",
+      "body": "Vielleicht wird aus diesem Foto ja euer nächster kleiner Zwischenstopp. Den Standort findet ihr bei Land & Stand.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-28",
+      "channel": "instagram",
+      "active": true,
+      "title": "Zum Anschauen",
+      "body": "Für alle, die neugierig sind: So sieht unser Stand aus. 🌿\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-29",
+      "channel": "instagram",
+      "active": true,
+      "title": "Hallo aus [ORT]",
+      "body": "Hallo aus [ORT]! 👋 Heute zeigen wir euch unseren Verkaufsstand. Weitere Infos findet ihr über unseren Eintrag.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-30",
+      "channel": "instagram",
+      "active": true,
+      "title": "Einfach vorbeikommen",
+      "body": "Wer gern persönlich vorbeischauen möchte, findet unsere Standinformationen jetzt gesammelt online. 🌻\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-31",
+      "channel": "instagram",
+      "active": true,
+      "title": "Kleiner Stolz",
+      "body": "Ein bisschen stolz sind wir schon, unseren Stand hier zu zeigen. Danke, dass ihr uns begleitet. 💚\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-32",
+      "channel": "instagram",
+      "active": true,
+      "title": "Ganz in eurer Nähe?",
+      "body": "Vielleicht liegt unser Stand ja ganz in eurer Nähe. Mit der Karte könnt ihr es herausfinden.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-33",
+      "channel": "instagram",
+      "active": true,
+      "title": "Ein Bild für euch",
+      "body": "Ein Bild von unserem Stand für euch. Wer mehr wissen möchte, schaut gern bei unserem Land-&-Stand-Eintrag vorbei.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-34",
+      "channel": "instagram",
+      "active": true,
+      "title": "Was hinter dem Foto steckt",
+      "body": "Hinter diesem Foto steckt unser kleiner Verkaufsort in [ORT]. Mehr braucht es manchmal gar nicht für eine schöne Entdeckung.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-35",
+      "channel": "instagram",
+      "active": true,
+      "title": "Unsere Ecke",
+      "body": "Das ist unsere Ecke von Brandenburg. 🌿 Und das hier ist unser Stand.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-36",
+      "channel": "instagram",
+      "active": true,
+      "title": "Ein kleiner Gruß",
+      "body": "Ein kleiner Gruß von uns und unserem Verkaufsstand. Habt einen schönen Tag! 🌻\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-37",
+      "channel": "instagram",
+      "active": true,
+      "title": "Euer Feedback",
+      "body": "Kennt ihr unseren Stand schon? Wir freuen uns, wenn ihr uns von eurem Besuch erzählt. 😊\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-38",
+      "channel": "instagram",
+      "active": true,
+      "title": "Mitten im Alltag",
+      "body": "Zwischen Alltag und Erledigungen gibt es bei uns auch diesen Ort: unseren Stand. Heute bekommt er hier ein bisschen Platz.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-39",
+      "channel": "instagram",
+      "active": true,
+      "title": "Für alle, die uns folgen",
+      "body": "Danke an alle, die hier schon länger mitlesen. Falls ihr unseren Stand noch nicht kennt: Hier ist er. 💚\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-40",
+      "channel": "instagram",
+      "active": true,
+      "title": "Jetzt auffindbar",
+      "body": "Unser Standort ist jetzt auf Land & Stand eingetragen. Das Foto dazu kommt natürlich direkt von unserem Stand.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-41",
+      "channel": "instagram",
+      "active": true,
+      "title": "Ein Ort, den wir mögen",
+      "body": "Ein Ort, den wir gut kennen und gern mit euch teilen: unser Verkaufsstand in [ORT].\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-42",
+      "channel": "instagram",
+      "active": true,
+      "title": "Ein bisschen näher",
+      "body": "Mit diesem Foto holen wir unseren Stand ein kleines bisschen zu euch. Den echten Standort findet ihr auf der Karte.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-43",
+      "channel": "instagram",
+      "active": true,
+      "title": "Schon entdeckt?",
+      "body": "Vielleicht habt ihr unseren Stand schon entdeckt, vielleicht zum ersten Mal hier. Schön, dass ihr reinschaut. 🌻\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-44",
+      "channel": "instagram",
+      "active": true,
+      "title": "Einfach regional",
+      "body": "Für uns bedeutet regional auch: Menschen kennen die Orte hinter den Angeboten. Das ist unser Stand. 💚\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-45",
+      "channel": "instagram",
+      "active": true,
+      "title": "Heute keine große Geschichte",
+      "body": "Heute keine große Geschichte – nur ein Foto von unserem Stand und ein Gruß an euch.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-46",
+      "channel": "instagram",
+      "active": true,
+      "title": "Einladung zum Stöbern",
+      "body": "Wer unseren Stand noch nicht kennt, kann sich erst einmal online umsehen. Vielleicht kommt ihr später ja auch persönlich vorbei.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-47",
+      "channel": "instagram",
+      "active": true,
+      "title": "Wir zeigen uns",
+      "body": "Wir zeigen euch heute, wo unser Stand zuhause ist: in [ORT]. Die genaue Position findet ihr in unserem Eintrag.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-48",
+      "channel": "instagram",
+      "active": true,
+      "title": "Aus dem echten Leben",
+      "body": "Nicht nur für den Feed: Unser Stand steht wirklich draußen in Brandenburg. Hier seht ihr ihn.\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-49",
+      "channel": "instagram",
+      "active": true,
+      "title": "Weitererzählen erwünscht",
+      "body": "Gefällt euch unser Stand? Dann zeigt ihn gern jemandem, der ihn vielleicht noch nicht kennt. 🌿\nStandseite: [STANDLINK]"
+    },
+    {
+      "id": "instagram-50",
+      "channel": "instagram",
+      "active": true,
+      "title": "Bleibt neugierig",
+      "body": "Wir freuen uns über alle, die kleine Verkaufsstände entdecken. Unseren findet ihr über Land & Stand. 🌻\nStandseite: [STANDLINK]"
+    }
+  ]
+}

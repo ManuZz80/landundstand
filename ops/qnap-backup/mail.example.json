@@ -1,0 +1,8 @@
+{
+  "host": "smtp.example.invalid",
+  "port": 465,
+  "from": "sicherung@example.invalid",
+  "to": "administration@example.invalid",
+  "user": "BEISPIEL",
+  "password": "NUR_IN_PRIVATER_KONFIGURATION"
+}

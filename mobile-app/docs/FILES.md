@@ -1,0 +1,56 @@
+# Dateien dieses Auftrags
+
+Erstellt/geändert für die Android-Grundlage; bereits vorgefundene andere Änderungen sind nicht Bestandteil dieser Liste. Generierte Android-Dateien, Abhängigkeiten und Buildartefakte sind bewusst nicht einzeln aufgeführt.
+
+- `CHANGELOG.md`
+- `FEATURE_CATALOG.md`
+- `QA/RELEASE-1.2.99-ABSCHLUSS.md`
+- `QA/RELEASE-1.2.99-UPDATE-SHA256.txt`
+- `app/Content/platform-releases.php`
+- `app/Controllers/MobileApiController.php`
+- `app/Services/MobilePublicData.php`
+- `mobile-app/.env.example`
+- `mobile-app/.gitignore`
+- `mobile-app/PROGRESS.md`
+- `mobile-app/README.md`
+- `mobile-app/app.config.ts`
+- `mobile-app/assets/icon.png`
+- `mobile-app/assets/logo.svg`
+- `mobile-app/compose.yaml`
+- `mobile-app/docs/API.md`
+- `mobile-app/docs/ARCHITECTURE.md`
+- `mobile-app/docs/FILES.md`
+- `mobile-app/eas.json`
+- `mobile-app/eslint.config.js`
+- `mobile-app/package-lock.json`
+- `mobile-app/package.json`
+- `mobile-app/src/app/(tabs)/_layout.tsx`
+- `mobile-app/src/app/(tabs)/discover.tsx`
+- `mobile-app/src/app/(tabs)/favorites.tsx`
+- `mobile-app/src/app/(tabs)/index.tsx`
+- `mobile-app/src/app/(tabs)/news.tsx`
+- `mobile-app/src/app/(tabs)/profile.tsx`
+- `mobile-app/src/app/_layout.tsx`
+- `mobile-app/src/app/stand/[slug].tsx`
+- `mobile-app/src/components/SearchControls.tsx`
+- `mobile-app/src/components/StandCard.tsx`
+- `mobile-app/src/components/StandMap.tsx`
+- `mobile-app/src/components/common.tsx`
+- `mobile-app/src/data/SearchProvider.tsx`
+- `mobile-app/src/data/client.ts`
+- `mobile-app/src/data/types.ts`
+- `mobile-app/src/data/useResource.ts`
+- `mobile-app/src/theme.ts`
+- `mobile-app/tests/client.test.cjs`
+- `mobile-app/tools/build-android.sh`
+- `mobile-app/tools/check-api-contract.php`
+- `mobile-app/tools/check-php-syntax.php`
+- `mobile-app/tools/verify-apk.sh`
+- `mobile-app/tools/verify-backend.sh`
+- `mobile-app/tools/verify-node.sh`
+- `mobile-app/tools/verify-release-js.cjs`
+- `mobile-app/tools/verify-release.php`
+- `mobile-app/tsconfig.json`
+- `public/index.php`
+- `tests/mobile_public_api.php`
+- `tests/release_build_rules.php`

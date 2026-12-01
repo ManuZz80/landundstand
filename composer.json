@@ -1,0 +1,20 @@
+{
+    "name": "landundstand/platform",
+    "description": "Land & Stand platform",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "ext-dom": "*",
+        "php": "^8.5",
+        "endroid/qr-code": "^6.0"
+    },
+    "scripts": {
+        "check:design": "php tools/check-design-system.php"
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.5.12"
+        }
+    }
+}

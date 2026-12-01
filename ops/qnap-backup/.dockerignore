@@ -1,0 +1,11 @@
+*
+!backup.py
+!restore_audit.py
+!test.py
+!test_events.py
+!test_restore_audit.py
+!test_update_archive.py
+!test_runtime_identity.py
+!excludes.txt
+!entrypoint.sh
+!Dockerfile

@@ -1,0 +1,340 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Land & Stand API",
+    "description": "Öffentliche API der Plattform Land & Stand – Verkaufsstände in Brandenburg entdecken.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Land & Stand",
+      "url": "https://www.landundstand.de/kontakt"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://www.landundstand.de",
+      "description": "Produktion"
+    }
+  ],
+  "paths": {
+    "/api/stands": {
+      "get": {
+        "operationId": "searchStands",
+        "summary": "Verkaufsstände suchen",
+        "description": "Durchsucht veröffentlichte Verkaufsstände nach Standname einschließlich ähnlicher Schreibweisen, Ort, Koordinaten oder Postleitzahl.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Suchbegriff: Ortsname (mind. 2 Zeichen) oder fünfstellige Postleitzahl.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stand_name",
+            "in": "query",
+            "description": "Vollständiger Name, Namensteil oder ähnliche Schreibweise eines veröffentlichten Verkaufsstands oder Anbieters (2 bis 100 Zeichen).",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "place_id",
+            "in": "query",
+            "description": "Offizielle zwölfstellige Ortskennung (alternativ zu q).",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{12}$"
+            }
+          },
+          {
+            "name": "lat",
+            "in": "query",
+            "description": "Breitengrad des Suchzentrums.",
+            "schema": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "description": "Längengrad des Suchzentrums.",
+            "schema": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            }
+          },
+          {
+            "name": "radius",
+            "in": "query",
+            "description": "Suchradius in Kilometern.",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                5,
+                10,
+                20,
+                50,
+                100
+              ],
+              "default": 20
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "description": "Kategorie-Filter.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bbox",
+            "in": "query",
+            "description": "Bounding Box als west,süd,ost,nord (Dezimalgrad, kommagetrennt).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Suchergebnisse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "search_origin": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "official_place_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "postal_code": {
+                          "type": "string"
+                        },
+                        "place_name": {
+                          "type": "string"
+                        },
+                        "latitude": {
+                          "type": "number"
+                        },
+                        "longitude": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "notice": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Ungültige Parameter"
+          },
+          "429": {
+            "description": "Rate-Limit überschritten"
+          }
+        }
+      }
+    },
+    "/api/places": {
+      "get": {
+        "operationId": "autocompletePlaces",
+        "summary": "Orte vorschlagen",
+        "description": "Gibt Ortsvorschläge für die Autovervollständigung zurück.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Suchbegriff (2–100 Zeichen).",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Vorschlagsliste",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Suchbegriff zu kurz oder zu lang"
+          },
+          "429": {
+            "description": "Rate-Limit überschritten"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "healthCheck",
+        "summary": "Health-Check",
+        "description": "Gibt den Betriebsstatus der Anwendung zurück.",
+        "responses": {
+          "200": {
+            "description": "Anwendung ist betriebsbereit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "ok"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/map-stands": {
+      "get": {
+        "summary": "Vollständiger öffentlicher Standbestand für native Karten",
+        "description": "Verwendet dieselben Sichtbarkeits- und Suchregeln wie /api/stands, ohne dessen 250-Treffer-Grenze. Alle Treffer werden als kompakte öffentliche Zusammenfassungen geliefert. Kartenbewegungen sind keine Suchfilter. Keine Detail-Fotolisten oder privaten Betreiberangaben.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Suchbegriff: Ortsname (mind. 2 Zeichen) oder fünfstellige Postleitzahl.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stand_name",
+            "in": "query",
+            "description": "Vollständiger Name, Namensteil oder ähnliche Schreibweise eines veröffentlichten Verkaufsstands oder Anbieters (2 bis 100 Zeichen).",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "place_id",
+            "in": "query",
+            "description": "Offizielle zwölfstellige Ortskennung (alternativ zu q).",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{12}$"
+            }
+          },
+          {
+            "name": "lat",
+            "in": "query",
+            "description": "Breitengrad des Suchzentrums.",
+            "schema": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "description": "Längengrad des Suchzentrums.",
+            "schema": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            }
+          },
+          {
+            "name": "radius",
+            "in": "query",
+            "description": "Suchradius in Kilometern.",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                5,
+                10,
+                20,
+                50,
+                100
+              ],
+              "default": 20
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "description": "Kategorie-Filter.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bbox",
+            "in": "query",
+            "description": "Bounding Box als west,süd,ost,nord (Dezimalgrad, kommagetrennt).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON-Envelope mit data (Standliste), meta.total, meta.has_more=false, meta.limited=false und meta.search_origin; error=null."
+          },
+          "422": {
+            "description": "Ungültige Suchangaben."
+          },
+          "429": {
+            "description": "Anfragelimit erreicht."
+          },
+          "503": {
+            "description": "Vorübergehend nicht verfügbar."
+          }
+        }
+      }
+    }
+  }
+}

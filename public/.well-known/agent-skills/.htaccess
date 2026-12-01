@@ -1,0 +1,14 @@
+Require all granted
+
+Header set Access-Control-Allow-Origin "*"
+Header set Cache-Control "public, max-age=86400"
+
+<Files "index.json">
+    ForceType application/json
+    Header set Content-Type "application/json; charset=utf-8"
+</Files>
+
+<Files "SKILL.md">
+    ForceType text/markdown
+    Header set Content-Type "text/markdown; charset=utf-8"
+</Files>

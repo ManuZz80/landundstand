@@ -1,0 +1,364 @@
+/*
+ * Land & Stand design system
+ * This file is loaded last and owns the public typography and spacing contract.
+ * Component styles may define colour, borders and layout, but not replace these roles.
+ */
+:root {
+    --font-family-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-family-heading: Georgia, "Times New Roman", serif;
+    --font-size-page-title: clamp(2.25rem, 4vw, 3rem);
+    --font-size-section-title: 1.4rem;
+    --font-size-subsection-title: 1.15rem;
+    --font-size-supporting-title: 1rem;
+    --font-size-body: 1rem;
+    --font-size-secondary: .875rem;
+    --font-size-label: .75rem;
+    --font-size-control: .9375rem;
+    --line-height-heading: 1.15;
+    --line-height-body: 1.55;
+    --line-height-compact: 1.35;
+
+    --space-0: 0;
+    --space-1: .25rem;
+    --space-2: .5rem;
+    --space-3: .75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-box: var(--space-4);
+    --space-section: var(--space-6);
+    --space-stack: var(--space-4);
+    --space-content: var(--space-2);
+    --space-action: var(--space-2);
+    --space-label: var(--space-1);
+    --space-form: var(--space-4);
+    --space-card-heading: var(--space-label);
+
+    /* Backwards-compatible aliases. New rules use the semantic names above. */
+    --box-padding: var(--space-box);
+    --box-gap: var(--space-stack);
+    --content-gap: var(--space-content);
+    --label-gap: var(--space-label);
+    --action-gap: var(--space-action);
+    --section-gap: var(--space-section);
+    --box-heading: var(--font-size-section-title);
+    --type-body: var(--font-size-body);
+    --type-secondary: var(--font-size-secondary);
+    --type-button: var(--font-size-control);
+    --type-label: var(--font-size-label);
+}
+
+.design-system {
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+}
+
+body.design-system main h1,
+body.design-system main h2,
+body.design-system main h3,
+body.design-system main h4,
+body.design-system main h5,
+body.design-system main h6 {
+    color: var(--green-950);
+    font-family: var(--font-family-heading);
+    font-style: normal;
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+    overflow-wrap: anywhere;
+}
+
+body.design-system main h1 {
+    margin-block: var(--space-1) var(--space-4);
+    font-size: var(--font-size-page-title);
+}
+
+body.design-system main .stand-detail h1 {
+    margin-block: var(--space-1) var(--space-4);
+    font-size: var(--font-size-page-title);
+}
+
+body.design-system main h2 {
+    margin-block: 0 var(--space-3);
+    font-size: var(--font-size-section-title);
+}
+
+body.design-system main h3 {
+    margin-block: 0 var(--space-2);
+    font-size: var(--font-size-subsection-title);
+}
+
+body.design-system main h4,
+body.design-system main h5,
+body.design-system main h6 {
+    margin-block: 0 var(--space-2);
+    font-size: var(--font-size-supporting-title);
+}
+
+.design-system main :where(p, ul, ol) {
+    margin-block-start: 0;
+}
+
+.design-system main :where(.eyebrow, .categories) {
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-label);
+    line-height: var(--line-height-compact);
+}
+
+.design-system main :where(.lead, .intro) {
+    font-size: 1.125rem;
+    line-height: 1.5;
+}
+
+.design-system main :where(.muted, small, .field-error) {
+    font-size: var(--font-size-secondary);
+}
+
+.design-system .footer-nav-title {
+    margin: 0;
+    color: inherit;
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-control);
+    line-height: var(--line-height-compact);
+}
+
+.design-system main .section-flow {
+    gap: var(--space-section);
+}
+
+.design-system main :where(.box-stack, .form-stack) {
+    gap: var(--space-form);
+}
+
+.design-system main .button-row {
+    gap: var(--space-action);
+}
+
+.design-system main :where(.panel, .search-panel, .stand-card, .content-card, .success-box, .empty-state) {
+    padding: var(--space-box);
+}
+
+.design-system main details.disclosure-panel,
+.design-system main .operator-collapsible-panel {
+    padding: 0;
+}
+
+.design-system main :where(.panel, .search-panel, .stand-card, .content-card, .success-box, .empty-state) > :last-child {
+    margin-bottom: 0;
+}
+
+/*
+ * Shared card-header contract for public pages and the operator dashboard.
+ * A missing eyebrow is not a layout row: the first visible title starts at the
+ * card padding. Existing cards that place their title directly in the panel
+ * receive the same behavior without page-specific spacing overrides.
+ */
+.design-system main :where(.card-header, .dashboard-card__header) {
+    display: grid;
+    gap: var(--space-card-heading);
+    min-width: 0;
+}
+
+.design-system main :where(.card-header, .dashboard-card__header) > * {
+    margin: 0;
+}
+
+.design-system main :where(.card-header, .dashboard-card__header) > :empty {
+    display: none;
+}
+
+.design-system main :where(.card-title, .dashboard-card__title) {
+    margin: 0;
+    font-size: var(--font-size-section-title);
+}
+
+.design-system main :where(.card-description, .dashboard-card__description) {
+    margin: 0;
+    color: var(--muted);
+}
+
+body.design-system main .content-shell :where(.panel, .search-panel, .stand-card, .content-card, .callout-card) > :is(h2, h3):first-child,
+body.design-system main .content-shell :where(.panel, .search-panel, .stand-card, .content-card, .callout-card) > .eyebrow:first-child + :is(h2, h3),
+body.design-system main .content-shell :where(.panel, .search-panel, .stand-card, .content-card, .callout-card) > :first-child:not(.eyebrow) > :is(h2, h3):first-child,
+body.design-system main .content-shell :where(.card-header, .dashboard-card__header) > :is(h2, h3) {
+    margin-block-start: 0;
+}
+
+.design-system main :where(.content-card-grid, .home-information) {
+    gap: var(--space-stack);
+}
+
+.design-system main :where(input, select, textarea, button, .button) {
+    font-size: var(--font-size-control);
+}
+
+.design-system main :where(button, .button, input:not([type="checkbox"]):not([type="radio"]), select) {
+    min-height: 44px;
+}
+
+.design-system main .content-shell {
+    padding-block: var(--space-section);
+}
+
+.design-system main .content-shell h2 {
+    margin-top: var(--space-section);
+}
+
+.design-system main .results-section {
+    scroll-margin-top: calc(5rem + var(--space-section));
+}
+
+.design-system main .results-header {
+    margin-bottom: var(--space-2);
+    gap: var(--space-4);
+}
+
+.design-system main .results-header h2 {
+    margin-bottom: 0;
+}
+
+.design-system main .map-list-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+}
+
+.design-system main .map-card {
+    position: relative;
+    top: auto;
+    min-height: 500px;
+}
+
+.design-system main #map,
+.design-system main .map-consent {
+    height: 500px;
+    min-height: 500px;
+}
+
+.design-system main .map-key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: .65rem;
+    background: var(--white);
+    font-size: var(--font-size-secondary);
+    line-height: var(--line-height-compact);
+}
+
+.design-system main .map-key .key-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.design-system main .map-key .map-marker {
+    width: 18px;
+    height: 18px;
+    border-width: 2px;
+    flex: 0 0 18px;
+    font-size: 0;
+}
+
+.design-system main .map-key small {
+    color: var(--muted);
+}
+
+.design-system main .map-tour-entry {
+    align-items: center;
+    margin: 0;
+}
+
+.design-system main .stand-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    align-items: start;
+    gap: var(--space-3);
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+}
+
+.design-system main .home-map-jump {
+    display: inline;
+    margin-top: var(--space-content);
+    color: var(--ink);
+    font-size: var(--font-size-secondary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .16em;
+}
+
+.design-system main #results-heading:focus-visible {
+    border-radius: .2rem;
+    outline: 3px solid #e08a32;
+    outline-offset: 4px;
+}
+
+.design-system main .success-icon {
+    margin: 0;
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.design-system main .admin-page-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.design-system main .news-editorial,
+.design-system main .platform-news-summary,
+.design-system main .editorial-page > :where(p, ul, ol),
+.design-system main .about-page p {
+    max-width: none;
+}
+
+@media (max-width: 767px) {
+    :root {
+        --font-size-page-title: 1.75rem;
+        --font-size-section-title: 1.25rem;
+        --font-size-subsection-title: 1.0625rem;
+        --font-size-supporting-title: 1rem;
+        --space-box: var(--space-3);
+        --space-section: var(--space-5);
+        --space-stack: var(--space-3);
+        --space-form: var(--space-3);
+    }
+
+    .design-system main :where(.lead, .intro) {
+        font-size: var(--font-size-body);
+    }
+
+    .design-system main .hero {
+        padding-block: var(--space-5);
+    }
+
+    .design-system main .results-header {
+        align-items: flex-start;
+        gap: var(--space-2);
+    }
+
+    .design-system main .map-card,
+    .design-system main #map,
+    .design-system main .map-consent {
+        height: 360px;
+        min-height: 360px;
+    }
+
+    .design-system main .map-key {
+        gap: var(--space-2) var(--space-3);
+        padding: var(--space-3);
+    }
+
+    .design-system main .map-key small {
+        flex-basis: 100%;
+    }
+
+    .design-system main .map-tour-entry {
+        align-items: flex-start;
+    }
+}

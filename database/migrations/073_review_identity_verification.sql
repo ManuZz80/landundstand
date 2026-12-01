@@ -1,0 +1,16 @@
+ALTER TABLE stand_reviews
+    MODIFY status ENUM('email_confirmation_pending','pending','approved','rejected') NOT NULL DEFAULT 'email_confirmation_pending',
+    ADD COLUMN reviewer_email_encrypted TEXT NULL AFTER visit_date,
+    ADD COLUMN reviewer_email_lookup_hash CHAR(64) NULL AFTER reviewer_email_encrypted,
+    ADD COLUMN email_confirmation_token_hash CHAR(64) NULL AFTER reviewer_email_lookup_hash,
+    ADD COLUMN email_confirmation_expires_at DATETIME NULL AFTER email_confirmation_token_hash,
+    ADD COLUMN email_confirmed_at DATETIME NULL AFTER email_confirmation_expires_at,
+    ADD COLUMN submitter_ip_encrypted TEXT NULL AFTER email_confirmed_at,
+    ADD COLUMN submitter_ip_hash CHAR(64) NULL AFTER submitter_ip_encrypted,
+    ADD COLUMN submitter_identifier_hash CHAR(64) NULL AFTER submitter_ip_hash,
+    ADD COLUMN identity_expires_at DATETIME NULL AFTER submitter_identifier_hash,
+    ADD INDEX idx_stand_reviews_email_confirmation (email_confirmation_token_hash, email_confirmation_expires_at),
+    ADD INDEX idx_stand_reviews_email_lookup (reviewer_email_lookup_hash, submitted_at),
+    ADD INDEX idx_stand_reviews_ip_lookup (submitter_ip_hash, submitted_at),
+    ADD INDEX idx_stand_reviews_identifier_lookup (submitter_identifier_hash, submitted_at),
+    ADD INDEX idx_stand_reviews_identity_expiry (identity_expires_at);

@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS mobile_route_stops (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    stand_id BIGINT UNSIGNED NOT NULL,
+    stop_name VARCHAR(120) NOT NULL,
+    weekday TINYINT UNSIGNED NOT NULL,
+    arrival_time TIME NOT NULL,
+    departure_time TIME NOT NULL,
+    postal_code CHAR(5) NOT NULL,
+    locality VARCHAR(160) NOT NULL,
+    latitude DECIMAL(10,7) NOT NULL,
+    longitude DECIMAL(10,7) NOT NULL,
+    notes VARCHAR(300) NULL,
+    sort_order INT NOT NULL DEFAULT 0,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_mobile_route_stand (stand_id, is_active, sort_order),
+    INDEX idx_mobile_route_location (latitude, longitude),
+    INDEX idx_mobile_route_schedule (weekday, arrival_time),
+    CONSTRAINT fk_mobile_route_stand FOREIGN KEY (stand_id) REFERENCES stands(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

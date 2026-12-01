@@ -89,4 +89,3 @@ Noch nicht als vollständig produktionsreif gelten insbesondere der vollständig
 - `docs/IMAGE_STYLE.md`: Bildauswahl, Rechte, Ausschnitte und technische Vorgaben
 - `docs/OFFLINE_MATERIALS.md`: Vorbereitung für Aufkleber, Schilder, QR und Social Media
 
-

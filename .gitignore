@@ -1,0 +1,26 @@
+.env
+.env.production
+/config/*.local.env
+/vendor/
+/storage/logs/*.log
+/storage/cache/*
+/storage/uploads/*
+/storage/private/*
+!/storage/logs/.gitkeep
+!/storage/cache/.gitkeep
+!/storage/uploads/.gitkeep
+!/storage/private/.gitkeep
+/.phpunit.cache/
+/testing/mail.txt
+
+# Lokale Release- und QA-Artefakte
+/release/
+/releases/
+/outputs/
+/tmp/
+/work/
+/QA/runtime-*/
+/storage/backups/
+/testing/qa-runtime-*/
+/testing/qa-seo-audit-*/
+

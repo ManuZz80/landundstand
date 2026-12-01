@@ -1,0 +1,8 @@
+Require all granted
+
+<Files "api-catalog">
+    ForceType "application/linkset+json"
+    Header set Content-Type "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\""
+    Header set Cache-Control "public, max-age=86400"
+    Header set Link "<https://www.landundstand.de/.well-known/api-catalog>; rel=\"api-catalog\""
+</Files>

@@ -1,0 +1,11 @@
+<article class="content-shell editorial-page">
+    <p class="eyebrow">Gut vorbereitet</p><h1>Hinweise für Standbetreiber</h1>
+    <p class="intro">Ein Stand am Straßenrand wirkt unkompliziert. Je nach Standort und Angebot können trotzdem unterschiedliche Vorgaben gelten. Prüfe vor deinem Eintrag bitte die folgenden Punkte.</p>
+    <h2>Darfst du an diesem Standort verkaufen?</h2><p>Ein Stand auf dem eigenen Grundstück ist nicht automatisch mit einem Stand auf öffentlichem Straßenland gleichzusetzen. Bei öffentlichen Flächen, Wegen oder Straßen können Genehmigungen erforderlich sein. Auch auf privaten Flächen können örtliche Vorgaben relevant sein. Erkundige dich im Zweifel bei der zuständigen Gemeinde oder Behörde. Eine erste Einordnung findest du unter <a href="/rechtliches/private-verkaufsstaende-brandenburg">Sind private Verkaufsstände in Brandenburg erlaubt?</a></p>
+    <h2>Welche Waren bietest du an?</h2><p>Für Obst, Gemüse, Eier, Honig oder selbst hergestellte Lebensmittel gelten nicht immer dieselben Regeln. Je nach Produkt sind besondere Kennzeichnungs-, Hygiene- oder Meldepflichten zu beachten.</p>
+    <h2>Sind deine Angaben aktuell?</h2><p>Beschreibe dein tatsächliches Angebot. Gib Öffnungszeiten nur an, wenn sie verlässlich sind. Bei saisonalen Ständen oder wechselnder Verfügbarkeit hilft ein entsprechender Hinweis.</p>
+    <h2>Darfst du die Fotos verwenden?</h2><p>Lade nur Bilder hoch, deren Nutzung du erlauben darfst. Achte auf erkennbare Personen, fremde Kennzeichen und private Informationen. Wir können Fotos zurückweisen, wenn Rechte Dritter betroffen sein könnten.</p>
+    <h2>Wurde der Betreiber gefragt?</h2><p>Wenn du einen fremden Stand meldest, benötigen wir eine verlässliche Kontaktmöglichkeit des Betreibers. Wir veröffentlichen den Eintrag erst nach der erforderlichen Zustimmung.</p>
+    <h2>Was prüft Land &amp; Stand?</h2><p>Wir prüfen Einträge vor der Veröffentlichung auf offensichtliche Unstimmigkeiten und die erforderlichen Freigaben. Wir führen keine amtliche Betriebsprüfung durch und garantieren weder die Einhaltung sämtlicher Vorschriften noch die Qualität der Waren.</p>
+    <p><a class="button primary" href="/stand-melden">Verkaufsstand melden</a></p>
+</article>

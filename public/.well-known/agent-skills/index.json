@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "find-roadside-stands",
+      "type": "skill-md",
+      "description": "Findet veröffentlichte Verkaufsstände und Hofangebote in Brandenburg über die öffentliche Land-&-Stand-Lese-API. Verwenden, wenn nach Ständen, regionalen Produkten oder Angeboten in der Nähe eines Ortes gesucht wird.",
+      "url": "/.well-known/agent-skills/find-roadside-stands/SKILL.md",
+      "digest": "sha256:fa11fbcb6e23664da4a1d2b731856a6c5ef6fe853ef1950d5690e944c8c07472"
+    }
+  ]
+}

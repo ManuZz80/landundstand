@@ -1,0 +1,26 @@
+name: landstand-backup
+services:
+  worker:
+    build:
+      context: .
+      target: worker
+    image: landstand-qnap-backup:1.2.7
+    user: "${BACKUP_UID:?dedizierte UID}:${BACKUP_GID:?dedizierte GID}"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      HOME: /tmp
+      TZ: Europe/Berlin
+      LANDSTAND_DATABASE_EVENTS: "false"
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,mode=1777
+    volumes:
+      - ${BACKUP_BASE:?absoluter privater NAS-Pfad}/settings:/settings:ro
+      - ${BACKUP_BASE}/drive:/drive
+      - ${BACKUP_BASE}/state:/state
+      - ${BACKUP_BASE}/repository:/repository
+      - ${BACKUP_BASE}/restore:/restore
+    command: [backup]
+

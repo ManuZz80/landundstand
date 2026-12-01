@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript'),Module=require('node:module'),path=require('node:path');
+const file=path.resolve(__dirname,'../src/app/+native-intent.tsx'),mod=new Module(file,module);mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,file);const redirect=mod.exports.redirectSystemPath;
+test('Android launcher roots open the map',()=>{for(const p of ['/','landundstand:///','landundstand://'])assert.equal(redirect({path:p,initial:true}),'/');});
+test('stand and route links preserve their native destinations',()=>{assert.equal(redirect({path:'https://www.landundstand.de/stand/standgut',initial:false}),'/stand/standgut');assert.equal(redirect({path:'landundstand://routenplaner?stand=one',initial:true}),'/tour?stand=one');});
