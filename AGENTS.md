@@ -1,5 +1,18 @@
 # Verbindlicher Release-Prozess
 
+## Verbindliche gemeinsame Entwicklungsgrundlage
+
+- GitHub ist die zentrale und verbindliche gemeinsame Entwicklungsgrundlage für Windows und macOS.
+- Entwicklungsrelevante Dateien dürfen nicht ausschließlich lokal auf einem Rechner liegen.
+- Freigegebene Release-Vollstände und die zugehörigen Releaseunterlagen müssen dauerhaft über GitHub verfügbar sein. Große unveränderte Referenzbestände dürfen als dokumentierte GitHub-Release-Assets bereitgestellt werden.
+- Neue Releases werden zusammen mit allen für den folgenden Release erforderlichen Unterlagen, Referenzdateien und Prüfnachweisen synchronisiert.
+- Vor Arbeitsbeginn ist der aktuelle Remote-Stand zu prüfen. Ein neuerer Remote-Stand wird sicher übernommen, ohne lokale Arbeiten zu überschreiben.
+- Parallele Entwicklungsaufgaben erfolgen in getrennten Arbeitsbranches. Fremde Branches werden weder überschrieben noch ohne ausdrücklichen Auftrag zusammengeführt.
+- Abgeschlossene und freigegebene Änderungen werden mit nachvollziehbaren Commits zu GitHub übertragen, sofern der konkrete Auftrag den Upload freigibt.
+- Zugangsdaten, private Schlüssel, Signierungszertifikate, Keystores und produktive Daten bleiben außerhalb des Repositorys und außerhalb von Release-Assets.
+- Windows und macOS müssen jederzeit dieselbe gemeinsame Entwicklungsgrundlage verwenden können. Betriebssystemspezifische lokale Pfade dürfen keine Voraussetzung für Build, Test oder Release-Erstellung sein.
+- Fehlt ein dokumentiertes GitHub-Release-Asset in einem frischen Klon, wird es ausschließlich über den in `docs/GITHUB_DEVELOPMENT_BASE.md` beschriebenen plattformneutralen Abruf bezogen und vor der Verwendung per SHA-256 geprüft.
+
 ## GitHub-Abgleich und lokale Release-Kopie
 
 - Vor neuen Programmierarbeiten wird das konfigurierte GitHub-Repository lesend auf einen neueren Stand geprüft.

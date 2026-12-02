@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),A=require('node:assert/strict');
+const source=fs.readFileSync(__dirname+'/../public/assets/js/tour.js','utf8');
+const toggle=source.match(/function toggle\(index\)\{[\s\S]*?\n  \}/)?.[0]||'';
+const swap=source.match(/function swap\(i,direction\)\{[\s\S]*?\n  \}/)?.[0]||'';
+A.ok(toggle && swap,'Stand selection functions are missing.');
+A.ok(!toggle.includes("},'needed')"),'Selecting a stand must not refit or move the current map viewport.');
+A.ok(!swap.includes("},'needed')"),'Replacing a stand must not refit or move the current map viewport.');
+A.ok(source.includes('preserveMapView'),'Off-corridor map selection needs an explicit preserve-view path.');
+console.log('PASS stand selection and replacement preserve the current map viewport');

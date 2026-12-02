@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "de",
+  "name": "Land & Stand – Gutes vom Wegesrand",
+  "short_name": "Land & Stand",
+  "theme_color": "#2E7D32",
+  "background_color": "#F8F5EB",
+  "icons": [
+    {
+      "src": "/assets/brand/favicon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/brand/favicon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    }
+  ]
+}

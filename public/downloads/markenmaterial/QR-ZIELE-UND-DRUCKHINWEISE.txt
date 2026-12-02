@@ -1,0 +1,24 @@
+LAND & STAND – DRUCKVORLAGEN MIT STABILEN QR-KURZLINKS
+
+Alle QR-Codes leiten über https://www.landundstand.de/q/<code> zur Website.
+Die Weiterleitungen müssen vor dem ersten Druck live und getestet sein!
+
+DATEI | KURZLINK | MATOMO-KAMPAGNE | ZIEL NACH WEITERLEITUNG
+01-aufkleber-rund-100mm.pdf | https://www.landundstand.de/q/a | qr_aufkleber_rund | https://www.landundstand.de/?mtm_campaign=qr_aufkleber_rund
+02-aufsteller-din-a6.pdf | https://www.landundstand.de/q/t | qr_aufsteller_a6 | https://www.landundstand.de/?mtm_campaign=qr_aufsteller_a6
+03-flyer-din-a5.pdf | https://www.landundstand.de/q/f | qr_flyer_a5 | https://www.landundstand.de/?mtm_campaign=qr_flyer_a5
+04-hinweisschild-din-a6-quer.pdf | https://www.landundstand.de/q/h | qr_hinweisschild | https://www.landundstand.de/?mtm_campaign=qr_hinweisschild
+05-qr-karte-85x55mm.pdf | https://www.landundstand.de/q/k | qr_karte | https://www.landundstand.de/?mtm_campaign=qr_karte
+06-schild-din-a5.pdf | https://www.landundstand.de/q/s | qr_schild_a5 | https://www.landundstand.de/?mtm_campaign=qr_schild_a5
+
+Hinweis:
+- Es sind allgemeine Land-&-Stand-Druckvorlagen; sie führen nicht zu einem bestimmten Verkaufsstand.
+- Die offen gedruckte Fallback-Adresse www.landundstand.de bleibt im Layout unverändert.
+- Die QR-Codes enthalten ausschließlich die kurzen /q/-URLs, keine Trackingparameter und keine Personendaten.
+- Die Kampagnenzuordnung erfolgt serverseitig über die landundstand.de-Weiterleitung.
+- Kampagnen werden in Matomo nur bei erteilter Statistik-Einwilligung gemessen.
+- Keine externen Kurzlinkdienste notwendig.
+- Zum Drucken PDFs mit 100 % Größe ausgeben. Aufkleber auf Rundschnitt achten.
+- Die Aufsteller-PDF ist eine Einsteckkarte, keine faltbare Konstruktion.
+- Druckerabhängige CMYK-/Beschnitt-/Stanz-Vorgaben mit der Druckerei abstimmen.
+- Vor Serienauflage jeden Code auf Ausdruck testen.
