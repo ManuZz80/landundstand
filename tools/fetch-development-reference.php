@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 const REFERENCES = [
     '1.2.116' => [
-        'part_base_url' => 'https://raw.githubusercontent.com/ManuZz80/landundstand/main/artifacts/development-reference/1.2.116/parts',
-        'part_count' => 35,
+        'url' => 'https://github.com/ManuZz80/landundstand/releases/download/v1.2.116/landundstand-development-reference-1.2.116.zip',
         'sha256' => 'ad267c7fffe2bf18a681a9857bd1fd5daca894cc6afe987160ec749142499e15',
         'release_dir' => 'releases/1.2.116',
     ],
@@ -17,11 +16,10 @@ function fail(string $message, int $code = 1): never
     exit($code);
 }
 
-function download(string $url, string $target, bool $append = false): void
+function download(string $url, string $target): void
 {
-    $mode = $append ? 'ab' : 'wb';
     if (extension_loaded('curl')) {
-        $handle = fopen($target, $mode);
+        $handle = fopen($target, 'wb');
         if ($handle === false) {
             fail('Temporäre Download-Datei konnte nicht geöffnet werden.');
         }
@@ -60,7 +58,7 @@ function download(string $url, string $target, bool $append = false): void
         ],
     ]);
     $source = @fopen($url, 'rb', false, $context);
-    $destination = @fopen($target, $mode);
+    $destination = @fopen($target, 'wb');
     if ($source === false || $destination === false) {
         if (is_resource($source)) {
             fclose($source);
@@ -100,10 +98,7 @@ if ($temporary === false) {
 }
 
 try {
-    for ($part = 1; $part <= $reference['part_count']; $part++) {
-        $partUrl = sprintf('%s/part-%03d.bin', $reference['part_base_url'], $part);
-        download($partUrl, $temporary, $part > 1);
-    }
+    download($reference['url'], $temporary);
     $actualHash = hash_file('sha256', $temporary);
     if (!is_string($actualHash) || !hash_equals($reference['sha256'], $actualHash)) {
         fail('SHA-256-Prüfung des GitHub-Assets ist fehlgeschlagen.');

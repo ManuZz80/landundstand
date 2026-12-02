@@ -4,10 +4,12 @@ Das Repository `ManuZz80/landundstand` ist die gemeinsame Entwicklungsgrundlage 
 
 ## Referenzbestand 1.2.116
 
-Der unveränderte freigegebene Website-Referenzbestand 1.2.116 wird wegen seiner Größe in geprüften Binärteilen direkt im Repository bereitgestellt:
+Der unveränderte freigegebene Website-Referenzbestand 1.2.116 ist lokal vollständig vorbereitet:
 
-- `artifacts/development-reference/1.2.116/parts/part-001.bin` bis `part-035.bin`
-- `artifacts/development-reference/1.2.116/landundstand-development-reference-1.2.116.zip.sha256`
+- `output/landundstand-development-reference-1.2.116.zip`
+- `output/landundstand-development-reference-1.2.116.zip.sha256`
+
+Die vorgesehene Veröffentlichung erfolgt als GitHub-Release-Asset zum Tag `v1.2.116`. Solange dieses Asset im GitHub-Releasebereich nicht sichtbar ist, gilt der Remote-Abruf als noch nicht verfügbar; das Abrufwerkzeug meldet in diesem Fall einen Downloadfehler, statt einen unvollständigen Bestand bereitzustellen.
 
 Das Archiv ergänzt einen frischen Klon um den unveränderten Ordner `releases/1.2.116`, die zugehörigen Releaseunterlagen, die vollständigen lokalen Testquellen und die für die Releasehistorie erforderlichen Wurzeldokumente. Es enthält keine produktiven Zugangsdaten, privaten Schlüssel, Keystores, Signierungszertifikate, lokalen Datenbanken oder personenbezogenen Produktivdaten.
 
@@ -21,7 +23,7 @@ Im Wurzelverzeichnis eines frischen Klons ausführen:
 php tools/fetch-development-reference.php 1.2.116
 ```
 
-Das Werkzeug lädt die Teile ausschließlich aus dem dokumentierten GitHub-Repository, setzt sie lokal zum Originalarchiv zusammen, prüft vor dem Entpacken den fest hinterlegten SHA-256-Wert und verweigert das Überschreiben eines bereits vorhandenen Releaseordners. Das Verhalten ist unter Windows und macOS identisch.
+Das Werkzeug lädt das Asset ausschließlich von der dokumentierten GitHub-Release-URL, prüft vor dem Entpacken den fest hinterlegten SHA-256-Wert und verweigert das Überschreiben eines bereits vorhandenen Releaseordners. Das Verhalten ist unter Windows und macOS identisch.
 
 ## Voraussetzungen für Build und Tests
 
