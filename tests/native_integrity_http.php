@@ -38,7 +38,7 @@ $key = $verifier->verifyAttestation($device->attest($nonce), $device->keyId, $no
 $route = '/stand-melden';
 $action = 'stand_submission';
 $form = ['email' => bin2hex(random_bytes(6)) . '@example.invalid', 'csrf_token' => screen($route)['meta']['csrf']];
-$challenge = fn() => screen('/native-integrity/challenge', $form + ['_ls_platform'=>'ios', '_ls_action'=>$action, '_ls_target'=>$route, '_ls_key'=>base64_encode($device->keyId)])['data'];
+$challenge = fn(array $extra = []) => screen('/native-integrity/challenge', $form + $extra + ['_ls_platform'=>'ios', '_ls_action'=>$action, '_ls_target'=>$route, '_ls_key'=>base64_encode($device->keyId)])['data'];
 $id = ['EXAMPLE123.de.landundstand.app', 'development', $device->keyId];
 $lookup = $db->prepare('SELECT assertion_counter FROM native_app_attest_keys WHERE app_identity=? AND environment=? AND key_id=?');
 try {
@@ -61,6 +61,18 @@ try {
     $request = $challenge();
     $proof = ['_ls_proof'=>json_encode(['id'=>$request['id'], 'assertion'=>base64_encode($device->assert($request['message']))])];
     assert_true(screen($route, array_replace($form, ['email'=>'changed@example.invalid']) + $proof)['meta']['integrityRejected'], 'Geändertes Formular abgelehnt');
+    $upload = tmpfile();
+    assert_true($upload !== false, 'Testupload öffnen');
+    fwrite($upload, 'test image version one');
+    fflush($upload);
+    $filename = stream_get_meta_data($upload)['uri'];
+    $files = ['photos[]'=>new CURLFile($filename, 'image/png', 'stand.png')];
+    $request = $challenge($files);
+    $signed = ['_ls_proof'=>json_encode(['id'=>$request['id'], 'assertion'=>base64_encode($device->assert($request['message']))])];
+    rewind($upload);
+    fwrite($upload, 'test image version two');
+    fflush($upload);
+    assert_true(screen($route, $form + $files + $signed)['meta']['integrityRejected'], 'Veränderte Datei mit gleichem Namen und MIME-Typ abgelehnt');
     foreach ([false,true] as $native) {
         NativeRequest::$active = $native;
         $_POST = [];
@@ -69,5 +81,6 @@ try {
     }
     echo "HTTP-Prüfung mit echter Sitzung und Datenbank, iOS-Testschlüssel, Anfrageänderung, Replay und Turnstile-Kompatibilität bestanden.\n";
 } finally {
+    if (isset($upload) && is_resource($upload)) fclose($upload);
     $db->prepare('DELETE FROM native_app_attest_keys WHERE app_identity=? AND environment=? AND key_id=?')->execute($id);
 }
