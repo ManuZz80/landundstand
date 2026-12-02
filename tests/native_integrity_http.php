@@ -35,8 +35,8 @@ $device = $authority->device($appId, Environment::Development, ValidationCategor
 $verifier = new Verifier($appId, Environment::Development, CategoryPolicy::onlyOrMissing(ValidationCategory::Development), $authority->rootPem());
 $nonce = random_bytes(32);
 $key = $verifier->verifyAttestation($device->attest($nonce), $device->keyId, $nonce);
-$route = '/betreiber-login';
-$action = 'operator_global_access';
+$route = '/stand-melden';
+$action = 'stand_submission';
 $form = ['email' => bin2hex(random_bytes(6)) . '@example.invalid', 'csrf_token' => screen($route)['meta']['csrf']];
 $challenge = fn() => screen('/native-integrity/challenge', $form + ['_ls_platform'=>'ios', '_ls_action'=>$action, '_ls_target'=>$route, '_ls_key'=>base64_encode($device->keyId)])['data'];
 $id = ['EXAMPLE123.de.landundstand.app', 'development', $device->keyId];
@@ -53,7 +53,8 @@ try {
     $request = $challenge();
     assert_true($request['register'] === false, 'Registrierten Schlüssel laden');
     $proof = ['_ls_proof'=>json_encode(['id'=>$request['id'], 'assertion'=>base64_encode($device->assert($request['message']))])];
-    assert_true(screen($route, $form + $proof)['meta']['integrityRejected'] === false, 'Gültige signierte Formularanfrage');
+    $result = screen($route, $form + $proof);
+    assert_true($result['meta']['integrityRejected'] === false && $result['meta']['status'] === 422, 'Gültige Assertion erreicht die fachliche Pflichtfeldprüfung');
     $lookup->execute($id);
     assert_true((int)$lookup->fetchColumn() === $device->counter(), 'Zähler atomar gespeichert');
     assert_true(screen($route, $form + $proof)['meta']['integrityRejected'], 'Wiederholung abgelehnt');
