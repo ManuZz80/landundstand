@@ -63,7 +63,7 @@ final class NativeScreen
         if ($id === 'add-mobile-route-stop') return ['kind' => 'addStop', 'text' => 'Weiteren Verkaufsort hinzufügen'];
         if ($node->hasAttribute('data-social-campaign')) return ['kind' => 'link', 'text' => 'Beiträge für Social Media gestalten', 'url' => '/native-social/' . explode('/', $node->getAttribute('data-endpoint'))[2]];
         if ($id === 'massenimport') return ['kind' => 'link', 'text' => 'Massenimport im Browser öffnen', 'url' => (string) parse_url($this->path, PHP_URL_PATH) . '/massenimport'];
-        if ($node->hasAttribute('data-turnstile-lazy')) return ['kind' => 'challenge', 'action' => $node->getAttribute('data-action')];
+        if ($node->hasAttribute('data-turnstile-lazy')) return ['kind' => 'challenge', 'action' => $node->getAttribute('data-action'), 'integrityPlatforms' => \App\Services\NativeIntegrity::platforms()];
         if (str_contains($node->getAttribute('class'), 'ad-slot') || $node->hasAttribute('data-ad-column')) return null;
         if ($tag === 'form') return $this->form($node);
         if (in_array($tag, ['input', 'select', 'textarea'], true)) return $this->field($node);

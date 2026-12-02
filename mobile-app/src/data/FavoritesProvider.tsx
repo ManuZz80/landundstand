@@ -1,7 +1,8 @@
+import { storageSuffix } from './environment';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import * as SecureStore from 'expo-secure-store';
 import { Alert } from 'react-native';
-const KEY = 'landstand.favorites.v1';
+const KEY = 'landstand.favorites.v1' + storageSuffix;
 type Favorites = { ids: string[]; ready: boolean; toggle: (id: string) => void; onlyFavorites: boolean; setOnlyFavorites: (value: boolean) => void };
 const Context = createContext<Favorites | null>(null);
 export function FavoritesProvider({ children }: { children: ReactNode }) {

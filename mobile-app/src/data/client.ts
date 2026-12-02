@@ -1,9 +1,7 @@
 import type { Envelope, Search, Stand } from './types';
-export const SITE_URL = 'https://www.landundstand.de';
-const configured = process.env.EXPO_PUBLIC_API_URL || SITE_URL;
-const parsed = new URL(configured);
-if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.search || parsed.hash) throw new Error('Die App benötigt eine HTTPS-Adresse.');
-export const API_URL = configured.replace(/\/$/, '');
+import { api, site } from './environment';
+export const API_URL = api;
+export const SITE_URL = site;
 export class ApiError extends Error { constructor(message: string, public status: number) { super(message); } }
 export async function request<T>(path: string, signal?: AbortSignal): Promise<Envelope<T>> {
   const controller = new AbortController();

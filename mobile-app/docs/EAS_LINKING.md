@@ -1,31 +1,59 @@
-# Bestehendes Expo-Projekt verknüpft
+# Expo-Builds für Land & Stand
 
-Stand: 30.11.2026. Die lokale App ist mit dem bereits vorhandenen EAS-Projekt verknüpft.
+Das gemeinsame EAS-Projekt ist `@it-services-manuel-mertineit/landandstand` (ID `54ed0aec-e4b7-4ce7-9790-5cc7ed8549e1`). Android und reguläres iOS verwenden `de.landundstand.app`. Das regulär signierte iPhone-Testprojekt verwendet ebenfalls diese Bundle-ID. Der frühere persönliche Build ist an der separaten Kennung mit der Endung `.geraetetest` erkennbar.
 
-- Projekt: `@it-services-manuel-mertineit/landandstand`
-- Projekt-ID: `54ed0aec-e4b7-4ce7-9790-5cc7ed8549e1`
-- Konfiguration: `app.config.ts`, `extra.eas.projectId`
-- Android-Application-ID unverändert: `de.landundstand.app`
-- App-Version unverändert: `0.3.0`; Android-VersionCode unverändert: `4`
+## Reproduzierbare Gerätetests
 
-Der erste Aufruf von `npx --yes eas-cli@latest project:info` erkannte die ID, scheiterte jedoch am Unterschied zwischen dem lokalen Slug `land-und-stand` und dem EAS-Slug `landandstand`. Nach ausdrücklicher Zustimmung des Nutzers wurde ausschließlich der lokale Slug entsprechend angepasst. Zusätzlich wurde die Projekt-ID ergänzt; sämtliche anderen vorhandenen Konfigurationseinstellungen wurden erhalten. Signaturschlüssel und `eas.json` wurden nicht geändert.
+Auf dem NAS sind die installierten npm-Kommandos Windows-Shims, und Git verwendet dort `core.symlinks=false`. Abhängigkeiten und Buildverzeichnis pro freigegebenem GitHub-Commit auf dem lokalen Dateisystem erzeugen. Das Skript arbeitet mit einem temporären Checkout, installiert aus dem Lockfile, prüft Tests, Typecheck, Lint, Projektkennung und Profil. Das rootseitige `.easignore` lässt nur mobile Quellen und die benötigten gemeinsamen JavaScript-Module zu.
 
-## Prüfung
+Im NAS-Verzeichnis `mobile-app` den vollständigen GitHub-Commit angeben:
 
-Die Prüfungen liefen im vorhandenen Docker-Node-Service mit endlichen harten Timeouts. Die bestehende EAS-Anmeldung wurde ausschließlich über ein lesendes Mount des lokalen Expo-Konfigurationsverzeichnisses genutzt; Zugangsdaten wurden nicht in das Repository kopiert. `EAS_NO_VCS=1` war nur für den lesenden Prüfaufruf im Container gesetzt.
+```sh
+python3 tools/eas-device-build.py --commit <40-stelliger-Commit> --platform android --profile staging
+```
 
-| Prüfung | Ergebnis |
+Ohne weitere Option führt der Aufruf nur Vorprüfungen durch. Erst nach Freigabe mit `--start` starten. Ein laufender Auftrag wird mit `--resume <Build-ID>` weiterverfolgt. Für iOS denselben Commit und das entsprechende Profil verwenden. Die heruntergeladene Datei und ihr JSON-Bericht liegen unter `mobile-app/artifacts/`. Auf dem fertigen Artefakt zusätzlich Signatur und Gerätefunktion prüfen.
+
+| Profil | API | Verteilung |
+| --- | --- | --- |
+| staging | staging.landundstand.de | internes APK oder Ad-hoc-IPA, ohne Metro |
+| preview | www.landundstand.de | internes APK oder Ad-hoc-IPA, ohne Metro |
+| production | www.landundstand.de | signiertes AAB oder App-Store-IPA |
+| development | konfigurierte Entwicklungsumgebung | Entwicklungsclient |
+
+Für vollständige Play-Integrity-Urteile eine von Google Play installierte Version über den separat freigegebenen internen Testkanal verwenden. Die direkte APK dient den übrigen Gerätetests.
+
+## Schlüssel und Zugriff
+
+- **Android-Signierung:** EAS verwendet den bereits zugeordneten Standard-Keystore. Für den Abgleich bei Google Play ist der öffentliche Fingerabdruck des Upload-Zertifikats maßgeblich. Für Play Integrity benötigt das Backend den Fingerabdruck des Play-App-Signing-Zertifikats.
+- **Apple-Signierung:** Das reguläre Individual-Team von Manuel Sebastian Mertineit trägt die ID `PQGQWNT8Z5`. Der bestätigte App-ID-Präfix lautet ebenfalls `PQGQWNT8Z5`. Bei der interaktiven Apple-Anmeldung dieses Team wählen. EAS verwaltet das Distribution-Zertifikat sowie die zugehörigen Store- und Ad-hoc-Profile.
+- **API-Adresse:** `EXPO_PUBLIC_API_URL` ist im App-Paket lesbar. Für Preview-Schreibtests eine erreichbare HTTPS-Testinstanz setzen. Die App verwendet andernfalls die Standard-API.
+- **Backend:** `PLAY_SERVICE_ACCOUNT_FILE`, der Turnstile-Secret-Key, Datenbank- und Mailzugänge bleiben serverseitig. Auch der private App-Attest-Geräteschlüssel bleibt auf dem iPhone. Die vollständige Backend-Konfiguration steht in `docs/NATIVE_INTEGRITY_IOS.md` im Projektstamm.
+- **Store-Upload:** Ein App Store Connect API Key oder ein Play-Submit-Servicekonto wird erst für eine gesondert freigegebene Einreichung benötigt. Diese Anmeldedaten gehören in den Credential-Speicher. Es ist kein automatischer Submit eingerichtet.
+
+## Verifizierter Stand · 2. Dezember 2026
+
+EAS hat die Projekt-ID, den Eigentümer und die reguläre Bundle-ID bestätigt. Auf diesem Mac sind Node 24.22.3, npm 11.19.1 und EAS CLI 27.11.0 im Benutzerprofil installiert.
+
+| Ziel | Signierdaten und Prüfung |
 | --- | --- |
-| `npx --yes eas-cli@latest project:info` nach Slug-Korrektur | Bestanden, Exitcode 0; Projektname und ID wie oben bestätigt |
-| Gezielte TypeScript-Prüfung von `app.config.ts` | Bestanden, Exitcode 0 |
-| Allgemeine App-Prüfung `npm run typecheck` | Fehlgeschlagen, Exitcode 1; siehe offenen Punkt |
+| Android Production | EAS-Standard-Keystore im JKS-Format für `de.landundstand.app`. Das Production-Profil erzeugt ein Android App Bundle mit zentraler Signierung. Der Vergleich mit dem bei Google Play registrierten Upload-Zertifikat bleibt offen. |
+| iOS Production | Apple Distribution und aktives App-Store-Profil im bestehenden Projekt. Zertifikatsseriennummer, Team, Bundle-ID, beide Capabilities und Ablauf wurden im hinterlegten Profil geprüft. Gültig bis 2. Dezember 2027, 11:36 UTC. |
+| iOS Development und Preview in EAS | Beide Profile verwenden interne Ad-hoc-Verteilung. Das aktive Ad-hoc-Profil enthält das registrierte iPhone 16 Pro „GiftZwerg“ und verwendet dasselbe Distribution-Zertifikat. Beide Profile setzen App Attest auf `production`. |
+| iOS-Entwicklung mit Xcode | Reguläre Bundle-ID, Apple Development und gerätebezogenes Entwicklungsprofil. Der Workspace auf dem Mac ist `~/Developer/LandStand-iOS/mobile-app/ios/LandStand.xcworkspace`. Team und automatische Signierung sind im Target gesetzt. Das App-Attest-Entitlement für diese lokale Arbeitskopie lautet `development`. Der NAS-Ordner bleibt die gemeinsame Quelle. |
 
-Die gezielte Prüfung verwendete den vorhandenen Compiler mit `app.config.ts --ignoreConfig --noEmit --skipLibCheck --moduleResolution bundler --module preserve`. Ein erster Aufruf ohne `--ignoreConfig` wurde vom installierten TypeScript mit TS5112 zurückgewiesen; der korrigierte Aufruf bestand. Kein Test erreichte sein Timeout.
+Öffentlicher SHA-256-Fingerabdruck des Android-Upload-Zertifikats: `8D:F7:E1:40:10:E2:09:27:52:47:50:2D:53:A4:D4:A5:2E:89:85:BF:95:F7:1F:DC:C6:2E:E6:30:3D:DD:5D:0B`.
 
-## Noch offene Punkte
+Alle sechs Kombinationen aus Plattform und Buildprofil wurden mit der EAS CLI und ihren jeweiligen Umgebungen aufgelöst. Die Signiervoraussetzungen für beide Produktionsprofile sind erfüllt. Die lokale EAS-Archivprüfung für iOS umfasste 117 Dateien. Ein Cloud-Build wurde nicht ausgeführt.
 
-Für die Projektverknüpfung selbst sind keine weiteren Schritte erforderlich. Die allgemeine TypeScript-Prüfung meldet in `src/app/(tabs)/_layout.tsx:14:68` den Fehler TS2339: `navigation` ist nicht Bestandteil von `BottomTabBarProps`. Diese Datei wurde im Verknüpfungsauftrag nicht verändert. Der Fehler ist vor einer allgemeinen Build-Freigabe gesondert zu korrigieren und die vollständige Typprüfung anschließend zu wiederholen.
+## App Store Connect
 
-Store-/Signatureinrichtung und Gerätetests wurden in diesem Auftrag weder vorgenommen noch geprüft. Die erfolgreiche Verknüpfung bestätigt keine Store- oder Build-Bereitschaft. Für spätere Arbeiten sind die bestehenden Voraussetzungen in der README und die jeweils passenden installierten Expo-Skills maßgeblich.
+[Land & Stand in App Store Connect](https://appstoreconnect.apple.com/apps/6841943800/distribution) ist als iOS-Entwurf `PREPARE_FOR_SUBMISSION` für Version `0.4.5` angelegt. Apple-ID `6841943800`, SKU `de.landundstand.app`, Hauptsprache Deutsch (Deutschland). Das EAS-Submit-Profil `production` verweist auf diesen Datensatz. Ein App-Store-Connect-API-Schlüssel für spätere Uploads ist dem Projekt aktuell nicht zugeordnet. Vor der ersten Einreichung Upload-Autorisierung, Store-Metadaten, Datenschutzangaben, Screenshots und Review-Angaben vervollständigen. Es erfolgte weder ein Upload noch eine Veröffentlichung.
 
-Es wurde kein Cloud-Build gestartet, keine App gebaut, kein Quellcode hochgeladen und nichts veröffentlicht. Kein neues Web-Release: Dieser Auftrag änderte ausschließlich die lokale Expo-Projektzuordnung und Entwicklungsdokumentation; `mobile-app/` gehört nicht zu den Produktivquellen des Web-Release-Builders. Bestehende Releases und sonstige vorhandene Arbeitskopieänderungen bleiben unberührt.
+## App Attest und Universal Links testen
+
+Xcode hat Version 0.4.5 (Build 1) lokal mit Apple Development signiert. Der Zertifikatsabgleich mit dem eingebetteten Profil, die Code-Signaturprüfung und die Prüfung der signierten Entitlements waren erfolgreich. Das gekoppelte iPhone „GiftZwerg“ meldet die installierte reguläre Bundle-ID und Version zurück. Die gebündelte Expo-Konfiguration aktiviert den nativen App-Attest-Pfad. Eine Ende-zu-Ende-Attestierung gegen ein HTTPS-Testbackend wurde in diesem Arbeitslauf nicht durchgeführt.
+
+Für einen Sandbox-Test auf dem iPhone den lokalen Xcode-Build und ein erreichbares HTTPS-Testbackend verwenden. Dort `APP_ATTEST_PREFIX=PQGQWNT8Z5`, `APP_ATTEST_ENVIRONMENT=development` und die reguläre Bundle-ID konfigurieren. Die App liest die Backendadresse aus `EXPO_PUBLIC_API_URL` beim Bundeln. Für das Produktionsbackend gilt die Umgebung `production`. Details zum serverseitigen Ablauf stehen in `docs/NATIVE_INTEGRITY_IOS.md`.
+
+Das signierte App-Ziel enthält `applinks:landundstand.de` und `applinks:www.landundstand.de`. Die öffentliche Prüfung vom 2. Dezember ergab für `/.well-known/apple-app-site-association` auf der Domain ohne www HTTP 301 und mit www HTTP 503. Für betriebsbereite Universal Links muss jeder Host die Zuordnung `PQGQWNT8Z5.de.landundstand.app` per HTTPS mit HTTP 200 direkt ausliefern. Website und Live-Backend wurden in diesem Arbeitslauf nicht geändert.

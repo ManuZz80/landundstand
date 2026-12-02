@@ -9,17 +9,57 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
+      },
+      "environment": "development",
+      "credentialsSource": "remote",
+      "ios": {
+        "env": {
+          "IOS_APP_ATTEST_ENVIRONMENT": "production"
+        }
       }
     },
     "preview": {
       "distribution": "internal",
       "android": {
         "buildType": "apk"
+      },
+      "environment": "preview",
+      "credentialsSource": "remote",
+      "ios": {
+        "env": {
+          "IOS_APP_ATTEST_ENVIRONMENT": "production"
+        }
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://www.landundstand.de"
       }
     },
     "production": {
       "android": {
         "buildType": "app-bundle"
+      },
+      "environment": "production",
+      "credentialsSource": "remote",
+      "ios": {
+        "env": {
+          "IOS_APP_ATTEST_ENVIRONMENT": "production"
+        }
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://www.landundstand.de"
+      }
+    },
+    "staging": {
+      "extends": "preview",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://staging.landundstand.de"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6841943800"
       }
     }
   }

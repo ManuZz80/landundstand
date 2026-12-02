@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import type { ReactNode } from 'react';
 import type { NativeNode, NativeResponse } from '../data/native';
 import { followLink } from '../data/links';
@@ -19,6 +19,9 @@ function Node({ node, context }: { node: NativeNode; context: NativeContext }) {
   if (node.kind === 'image') return node.url ? <NativeImage url={node.url} label={node.text || 'Bild'}/> : null;
   if (node.kind === 'link') return <Button title={node.text || 'Öffnen'} secondary onPress={() => void followLink(node.url || '', node.download)}/>;
   if (node.kind === 'form') return <NativeForm node={node} complete={context.complete}/>;
+  if (node.kind === 'section' && /^(?:[iⓘ]\s*)?So funktioniert (PayPal|Wero)$/i.test(node.text || '')) {
+    return <View style={ui.compactPanel}><Pressable accessibilityRole="button" accessibilityState={{ expanded }} style={ui.textAction} onPress={() => setExpanded(current => !current)}><Text style={ui.actionText}>{node.text?.replace(/^[iⓘ]\s*/i, '')}</Text></Pressable>{expanded && <NativeNodes nodes={node.nodes || []} context={context}/>}</View>;
+  }
   if (node.kind === 'section') return <View style={ui.panel}><Button title={(expanded ? '− ' : '+ ') + node.text} secondary onPress={() => setExpanded(value => !value)}/>{expanded && <NativeNodes nodes={node.nodes || []} context={context}/>}</View>;
   if (['field', 'submit', 'challenge', 'position', 'addStop', 'removeStop'].includes(node.kind)) return context.field?.(node) || null;
   const content = node.nodes || [];

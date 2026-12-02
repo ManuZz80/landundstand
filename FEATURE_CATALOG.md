@@ -1,6 +1,6 @@
 # Land & Stand â€“ Feature-Katalog nach Release-Version
 
-Katalogstand: Release 1.2.116 Â· 1. Dezember 2026
+Katalogstand: Release 1.2.118 Â· 2. Dezember 2026
 
 Diese Datei ordnet den Funktions- und Weiterentwicklungsstand ausschlieÃŸlich chronologisch nach Release-Version. Unter jeder Versionsnummer steht, was in genau diesem Release hinzugekommen oder geÃ¤ndert worden ist. Damit lÃ¤sst sich fÃ¼r Newsletter direkt ab der zuletzt erwÃ¤hnten Version weiterlesen, ohne Themenlisten gegeneinander abgleichen zu mÃ¼ssen.
 
@@ -8,7 +8,7 @@ Diese Datei ordnet den Funktions- und Weiterentwicklungsstand ausschlieÃŸlich ch
 
 - erste dokumentierte Entwicklungsbasis: `0.1.0`; eine Version `0.0.1` ist im Projekt oder Archiv nicht vorhanden und wird deshalb nicht erfunden
 - lÃ¼ckenlos erhaltenes Archiv: `1.0.0` bis `1.0.103`
-- Releasefolge nach dem 1.0-Zweig: `1.1.1` bis `1.1.118`, anschlieÃŸend `1.2.0` bis `1.2.116`
+- Releasefolge nach dem 1.0-Zweig: `1.1.1` bis `1.1.118`, anschlieÃŸend `1.2.0` bis `1.2.118`
 - Hauptquelle: `CHANGELOG.md`; die fehlenden ursprÃ¼nglichen Einzelabschnitte fÃ¼r `1.0.0` und `1.0.1` wurden aus den erhaltenen Archivpaketen rekonstruiert
 - auch Wartungs-, Darstellungs- und KompatibilitÃ¤tsÃ¤nderungen bleiben bei ihrer Version sichtbar, damit die Historie vollstÃ¤ndig ist
 
@@ -1779,4 +1779,582 @@ Beim nÃ¤chsten Newsletter wird die zuletzt bereits kommunizierte Release-Version
 
 ## Release 1.2.14 â€” 2026-11-06
 
-- Usability-Fix: Auf Standdetailseiten steht die neueste Neuigkeit vor dem festen Hinweis. So sehen Besucher aktuelle Ã„nderungen zuerst, wÃ¤hrend die dauerhaft wichtige Information weiternµß¾í¢G§²ÚîÆ­yÒGG—U²v–BuÒÓÓÒF6ÆVå²w&÷f–FW%÷G—Uö–BuÒ’•³ÒóòçVÆÃ°Ğ¢–b‚‚G6VÆV7FVE&÷f–FW%²w6ÇVruÒóòrr’ÓÓÒw&—fFRrbb–åö'&’‚F6ÆVå²w6ÆU÷G—RuÒÂ6VÆc£¥$•dDUõTäd”Ä$ÄUõ4ÄUõE•U2ÂG'VR’’°Ğ¢F6ÆVå²vW'&÷'2uÕ²w6ÆU÷G—RuÒÒt†öfÆFVâÂWFöÖBÂfW&¶Vg7vvVâVæBÖ&·FŒ:FæFÆW"7FV†Vâl;Ç"&—fFR7L:FæFRæ–6‡B§W"W7v†Ââs°Ğ¢ĞĞ¢FÆÆ÷vVE&÷f–FW%6ÇVw2Ò6VÆc£¥$õd”DU%õ$U5E$”5DTEõ4ÄUõE•U5²F6ÆVå²w6ÆU÷G—RuÕÒóòçVÆÃ°Ğ¢–b‚FÆÆ÷vVE&÷f–FW%6ÇVw2ÓÒçVÆÂbb–åö'&’‚‚G6VÆV7FVE&÷f–FW%²w6ÇVruÒóòrr’ÂFÆÆ÷vVE&÷f–FW%6ÇVw2ÂG'VR’’°Ğ¢F6ÆVå²vW'&÷'2uÕ²w6ÆU÷G—RuÒÒ6ÆU÷G—UöÆ&VÂ‚F6ÆVå²w6ÆU÷G—RuÒ’âr7FV‡Bl;Ç"vWvW&&Æ–6†Ræ&–WFW"VæBÆæGv—'G66†gFÆ–6†R&WG&–V&R§W"W7v†Ââs°Ğ¢ĞĞ¢F6öÖÖW&6–Ä6FVv÷'”–G2Ò'&•öÖ€Ğ¢7FF–2fâ†'&’F6FVv÷'’“¢–çBÓâ†–çB’F6FVv÷'•²v–BuÒÀĞ¢'&•öf–ÇFW"‚Ff–Æ&ÆT6FVv÷&–W2Â7FF–2fâ†'&’F6FVv÷'’“¢&ööÂÓâ–åö'&’‚F6FVv÷'•²w6ÇVruÒÂ6öÖÖW&6–Ä6FVv÷'•öÆ–7“£¥4ÅTu2ÂG'VR’Ğ¢“°Ğ¢–b‚‚G6VÆV7FVE&÷f–FW%²w6ÇVruÒóòrr’ÓÓÒw&—fFRrbb'&•ö–çFW'6V7B‚F6ÆVå²v6FVv÷&–W2uÒÂF6öÖÖW&6–Ä6FVv÷'”–G2’’°Ğ¢F6ÆVå²vW'&÷'2uÕ²v6FVv÷&–W2uÒÒtF–W6R§W<:GG¦Æ–6†Vâ&öGV·F¶FVv÷&–Vâ7FV†VâçW"l;Ç"vWvW&&Æ–6†RævV&÷FR§W"W7v†Ââs°Ğ¢ĞĞ¢–b‚F6ÆVå²v÷væW'6†—uÒÓÓÒvf÷VæBr’°Ğ¢–b‚F6ÆVå²v÷W&F÷%öæÖRuÒÓÓÒrrÇÂÖ%÷7G&ÆVâ‚F6ÆVå²v÷W&F÷%öæÖRuÒ’â“’F6ÆVå²vW'&÷'2uÕ²v÷W&F÷%öæÖRuÒÒt&V’g&VÖFÖVÆGVævVâ—7BFW"æÖRFW2&WG&V–&W'2öFW"&WG&–V'2W&f÷&FW&Æ–6‚âs°Ğ¢–b‚F6ÆVå²v÷W&F÷%öVÖ–ÂuÒÓÓÒrrbbF6ÆVå²v÷W&F÷%÷†öæRuÒÓÓÒrrbbF6ÆVå²v÷W&F÷%öFG&W72uÒÓÓÒrr’F6ÆVå²vW'&÷'2uÕ²v÷W&F÷%ö6öçF7BuÒÒt&—GFRÖ–æFW7FVç2RÔÖ–ÂÂFVÆVföâöFW"÷7Fç66‡&–gBFW2&WG&V–&W'2ævV&Vââs°Ğ¢ĞĞ¢–b‚F6ÆVå²v÷W&F÷%öVÖ–ÂuÒÓÒrrbbf–ÇFW%÷f"‚F6ÆVå²v÷W&F÷%öVÖ–ÂuÒÂd”ÅDU%õdÄ”DDUôTÔ”Â’’F6ÆVå²vW'&÷'2uÕ²v÷W&F÷%öVÖ–ÂuÒÒtF–R&WG&V–&W"ÔRÔÖ–ÂÔG&W76R—7BVæ|;ÆÇF–râs°Ğ¢VÇ6V–b‚VÖ–Ä6öæf—&ÖF–öã£¦ÖF6†W2‚F–çWBÂv÷W&F÷%öVÖ–ÂrÂv÷W&F÷%öVÖ–Åö6öæf—&ÖF–öârÂfÇ6R’’F6ÆVå²vW'&÷'2uÕ²v÷W&F÷%öVÖ–Åö6öæf—&ÖF–öâuÒÒtF–R&WG&V–&W"ÔRÔÖ–ÂÔG&W76Vâ7F–ÖÖVâæ–6‡B;Æ&W&V–ââs°Ğ¢–b‚F6ÆVå²v÷W&F÷%÷†öæRuÒÓÒrrbbGF†—2Óæ—5fÆ–E†öæR‚F6ÆVå²v÷W&F÷%÷†öæRuÒ’’F6ÆVå²vW'&÷'2uÕ²v÷W&F÷%÷†öæRuÒÒtF–RFVÆVföæçVÖÖW"FW2&WG&V–&W'2—7BVæ|;ÆÇF–râs°Ğ¢–b‚F6ÆVå²v÷væW'6†—uÒÓÓÒv÷vârbbF6ÆVå²v6õö÷W&F÷%öVÖ–ÂuÒÓÒrr’°Ğ¢–b‚f–ÇFW%÷f"‚F6ÆVå²v6õö÷W&F÷%öVÖ–ÂuÒÂd”ÅDU%õdÄ”DDUôTÔ”Â’’F6ÆVå²vW'&÷'2uÕ²v6õö÷W&F÷%öVÖ–ÂuÒÒtF–RRÔÖ–ÂÔG&W76RFW2Ö—F&WG&V–&W'2—7BVæ|;ÆÇF–râs°Ğ¢VÇ6V–b††6…öWVÇ2‚F6ÆVå²vVÖ–ÂuÒÂF6ÆVå²v6õö÷W&F÷%öVÖ–ÂuÒ’’F6ÆVå²vW'&÷'2uÕ²v6õö÷W&F÷%öVÖ–ÂuÒÒtFW"Ö—F&WG&V–&W"&Vì;gF–wBV–æRæFW&RRÔÖ–ÂÔG&W76Râs°Ğ¢ĞĞ¢f÷&V6‚…²wvV'6—FRrÂw6ö6–Å÷W&ÂuÒ2GW&Äf–VÆB’–b‚F6ÆVå²GW&Äf–VÆEÒÓÒrrbb‚f–ÇFW%÷f"‚F6ÆVå²GW&Äf–VÆEÒÂd”ÅDU%õdÄ”DDUõU$Â’ÇÂ&VuöÖF6‚‚r5æ‡GG3ó¢òò6’rÂF6ÆVå²GW&Äf–VÆEÒ’’’F6ÆVå²vW'&÷'2uÕ²GW&Äf–VÆEÒÒt&—GFRV–æRföÆÇ7L:FæF–vRvV&G&W76R–æ¶ÇW6—fR‡GG3¢òòV–ævV&Vââs°Ğ¢–b‚—76WB‚F–çWE²w&—f7•ö6öæf—&ÖVBuÒ’’F6ÆVå²vW'&÷'2uÕ²w&—f7•ö6öæf—&ÖVBuÒÒtF–R†–çvV—6R§W"FFVçfW&&&V—GVærÜ;Ç76Vâ&W7L:GF–wBvW&FVââs°Ğ¢–b‚—76WB‚F–çWE²v67W&7•ö6öæf—&ÖVBuÒ’’F6ÆVå²vW'&÷'2uÕ²v67W&7•ö6öæf—&ÖVBuÒÒt&—GFRF–R&–6‡F–v¶V—BFW"æv&Vâ&W7L:GF–vVââs°Ğ¢&WGW&âF6ÆVã°Ğ¢ĞĞ Ğ¢&—fFRgVæ7F–öâ—5fÆ–E†öæR‡7G&–ærG†öæR“¢&ööÀĞ¢°Ğ¢&WGW&âÖ%÷7G&ÆVâ‚G†öæR’ÃÒC Ğ¢bb&VuöÖF6‚‚rõå³Ó’²‚•ÂòåÇ2ÕÒ²B÷RrÂG†öæR’ÓÓÒĞ¢bb&VuöÖF6…öÆÂ‚rõÆBòrÂG†öæR’ãÒc°Ğ¢ĞĞ Ğ¢&—fFRgVæ7F–öâ&ö6W75†÷F÷2ƒö'&’F–çWB“¢'&Ğ¢°Ğ¢–b‚F–çWBÇÂ—76WB‚F–çWE²vW'&÷"uÒ’ÇÂ—5ö'&’‚F–çWE²vW'&÷"uÒ’’&WGW&âµÓ°Ğ¢F–æFW†W2Ò'&•ö¶W—2†'&•öf–ÇFW"‚F–çWE²vW'&÷"uÒÂ7FF–2fâ‚FW'&÷"“¢&ööÂÓâFW'&÷"ÓÒUÄôEôU%%ôäõôd”ÄR’“°Ğ¢–b†6÷VçB‚F–æFW†W2’â7FæE†÷FõöÆ–7“£¤Ô…õ„õDõ2’F‡&÷ræWrÄ–çfÆ–D&wVÖVçDW†6WF–öâ‚tW2¼;fææVâŒ;f6‡7FVç2râ7FæE†÷FõöÆ–7“£¤Ô…õ„õDõ2ârf÷F÷2†ö6†vVÆFVâvW&FVââr“°Ğ¢G†÷F÷2ÒµÓ°Ğ¢f÷&V6‚‚F–æFW†W22F–æFW‚’°Ğ¢G†÷F÷5µÒÒ†æWrWÆöE6W'f–6R‚’’Óç&ö6W72…°Ğ¢vW'&÷"rÓâF–çWE²vW'&÷"uÕ²F–æFW…ÒÂw6—¦RrÓâF–çWE²w6—¦RuÕ²F–æFW…ÒÂwF×öæÖRrÓâF–çWE²wF×öæÖRuÕ²F–æFW…ÒÀĞ¢Ò“°Ğ¢ĞĞ¢&WGW&âG†÷F÷3°Ğ¢ĞĞ§ĞĞ Ğ
+- Usability-Fix: Auf Standdetailseiten steht die neueste Neuigkeit vor dem festen Hinweis. So sehen Besucher aktuelle Ã„nderungen zuerst, wÃ¤hrend die dauerhaft wichtige Information weiterhin direkt darunter sichtbar bleibt. Newsletter-Status: kein eigenes Newsletter-Thema.
+
+## Release 1.2.15 â€” 2026-11-06
+
+- **Feature-ID `LS-NEWS-SHARING-001` Â· Newsletter-Status: offen** â€” Besucher kÃ¶nnen jede verÃ¶ffentlichte Stand-Neuigkeit Ã¼ber das GerÃ¤temenÃ¼, WhatsApp, Facebook, Pinterest oder Telegram teilen sowie den direkten Meldungslink kopieren. Der Link fÃ¼hrt auf der Standseite unmittelbar zur jeweiligen Neuigkeit.
+
+## Release 1.2.16 â€” 2026-11-08
+
+- SEO-Bugfix: Ãœber-uns- und Saisonkalender-Metabeschreibung Ã¼berarbeitet; zentrale Stand-Metadaten nutzen freigegebene konkrete Angebote, Ort, PLZ und bei Bedarf VerfÃ¼gbarkeit.
+- Doppelte Kategorien und unbelegte ErgÃ¤nzungen werden vermieden; redaktionelle Ãœberschreibungen bleiben erhalten. Keine neue Funktion, kein Newsletter-Thema, keine Migration.
+- Reine MetadatenÃ¤nderung ohne Ã¶ffentlichen Funktionslisteneintrag: sichtbare Inhalte bleiben gemÃ¤ÃŸ Auftrag unverÃ¤ndert.
+
+## Release 1.2.17 â€” 2026-11-08
+
+- Bugfix: Freigeschaltete Betreiber kÃ¶nnen CSV-Dateien mit UTF-8-Signatur sowie XLSX-Dateien mit direkt gespeicherten oder formatierten Textzellen ohne Verlust der Standortangaben einreichen.
+- Bestehende Importformate und der PrÃ¼fablauf bleiben erhalten. Keine Datenbankmigration, keine neue Feature-ID und kein eigenes Newsletter-Thema.
+
+## Release 1.2.18 â€” 2026-11-08
+
+- Usability-Fix: Kompakte Standseiten mit Angebot zuerst, ausgeblendeten leeren Neuigkeiten sowie aufklappbaren Bewertungs- und Folgenformularen. Bestehende Sprunglinks Ã¶ffnen den gewÃ¼nschten Bereich. VerÃ¶ffentlichte Erfahrungen bleiben sichtbar.
+- Zentrale responsive Box-AbstÃ¤nde und Typografie auf der gesamten Website; kompakter mobiler Header mit Betreiberzugang im MenÃ¼, lesbare Formulare und ausreichend groÃŸe Aktionen.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine neue Datenbankmigration.
+
+## Release 1.2.19 â€” 2026-11-08
+
+- Usability-Nachbesserung: Auf Smartphones ersetzen zwei kompakte Aufklappaktionen den groÃŸen Social-Media-Block der Startseite. Die verkÃ¼rzte Einleitung fÃ¼hrt Ã¼ber einen fokussierten Sprunglink unmittelbar zur Suche.
+- Einheitliches Abschnittsraster trennt eigenstÃ¤ndige Startseitenbereiche sichtbar und erhÃ¤lt zugleich die zentralen Box-InnenabstÃ¤nde. VerÃ¶ffentlichte Erfahrungen stehen auf Standseiten vor dem zugeklappten Bewertungsformular.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine neue Datenbankmigration.
+
+## Release 1.2.20 â€” 2026-11-08
+
+- Usability-Nachbesserung: Ein kleiner unterstrichener Textlink ersetzt den groÃŸen mobilen Such-Sprungbutton. Die Suche ordnet Ort beziehungsweise PLZ, Filter, Hauptaktionen und Zusatzlinks in deutlich kompakteren responsiven Zeilen an.
+- Der Mittelpunkt-Hinweis bleibt Ã¼ber eine Info-Aufklapphilfe erreichbar. Folgen- und Teilen-MenÃ¼s bleiben bei schmalen Ansichten vollstÃ¤ndig im Seitenbereich; bestehende Such-, Standort-, Filter- und ZurÃ¼cksetzen-Funktionen bleiben erhalten.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine neue Datenbankmigration.
+
+## Release 1.2.21 â€” 2026-11-08
+
+- Usability-Fix: Ein verbindliches responsives Typografie- und Abstandssystem vereinheitlicht Seitentitel, AbschnittsÃ¼berschriften, Boxen, Formulare und Aktionen auf Ã¶ffentlichen Seiten und in Verwaltungsansichten. Mobile Ansichten bleiben kompakt und vollstÃ¤ndig bedienbar.
+- Startseiten-Nachbesserung: Der dezente Textlink fÃ¼hrt direkt zur Karte; Karte, Legende, Routenaktion, Hinweis und Standliste stehen in einer klaren, stabilen Reihenfolge.
+- Automatisierte DesignvertrÃ¤ge und browsergestÃ¼tzte Viewport-PrÃ¼fungen schÃ¼tzen die bestehende Darstellung vor erneuter Fragmentierung. Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.22 â€” 2026-11-08
+
+- Bugfix: Kartenmarker fÃ¼hren wieder zuverlÃ¤ssig zum zugehÃ¶rigen, sichtbar hervorgehobenen Stand und berÃ¼cksichtigen den festen Seitenkopf sowie die Tastaturfokussierung.
+- Usability-Fix: Attribution und Kartenlegende sind kompakt und zugÃ¤nglich; die Lizenzangaben bleiben vollstÃ¤ndig erreichbar, ohne wiederholte Info-Symbole oder leere Kontrollleisten.
+- Usability-Fix: Standkarten besitzen eine konsistente Informationshierarchie, ein dezentes Herz am Standnamen, eine gemeinsame Aktionszeile sowie kompaktere Such- und ErgebnisabstÃ¤nde auf Smartphones und Desktop.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.23 â€” 2026-11-09
+
+- Usability-Fix: Die maximale Herauszoomstufe der Startseitenkarte wird aus den Brandenburg-Grenzen und der tatsÃ¤chlichen KartengrÃ¶ÃŸe berechnet. Brandenburg bleibt auf Smartphone und Desktop vollstÃ¤ndig sichtbar; Hineinzoomen, Suche, Markerauswahl und Routenplanung bleiben unverÃ¤ndert nutzbar.
+- SEO-Bugfix: Standbezogene Betreiber-Anmeldeseiten sind zusÃ¤tzlich auf URL-Ebene mit `noindex, nofollow` geschÃ¼tzt und werden durch Regressionstests dauerhaft aus beiden Sitemap-Typen ferngehalten.
+- SEO-Nachbesserung: Standmeldung, FAQ sowie bestehende Privatstand- und Standortinformationen sind sachlich miteinander verknÃ¼pft. Es wurden weder neue Keyword-Seiten noch neue Rechtsaussagen erzeugt.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.24 â€” 2026-11-09
+
+- Usability-Fix: Die Startseitenkarte bleibt bei Maus-, Touch-, Tastatur- und TrÃ¤gheitsbewegungen innerhalb der Brandenburg-Grenzen. Innerhalb des erlaubten Bereichs bleibt die gewohnte Karteninteraktion vollstÃ¤ndig erhalten.
+- Die Verschiebegrenze passt sich gemeinsam mit der responsiven Gesamtansicht an GrÃ¶ÃŸen- und GerÃ¤tewechsel an. Suche, Marker, Navigation, Routenplanung und Hineinzoomen bleiben unverÃ¤ndert nutzbar.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.25 â€” 2026-11-09
+
+- Usability-Fix: Brandenburg bleibt in der Gesamtansicht auf jeder Kartenbreite vollstÃ¤ndig sichtbar. Notwendiger seitlicher Kontext darf sichtbar sein, ohne dass die Karte auf den Ã¼brigen Teil Deutschlands verschoben werden kann.
+- Die feste Gesamtansicht und die begrenzte Detailansicht verwenden getrennte, responsive Verschiebegrenzen. Hineinzoomen, Marker, Suche, Navigation und Routenplanung bleiben unverÃ¤ndert nutzbar.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.26 â€” 2026-11-09
+
+- Usability-Fix: Redaktionelle Texte auf Ã¶ffentlichen Informationsseiten nutzen die vollstÃ¤ndige Breite des bestehenden Inhaltscontainers. Die bisherige zusÃ¤tzliche Zeichenbegrenzung und der dadurch ungenutzte Bereich entfallen.
+- Die gemeinsame Regel erfasst â€Neue Funktionenâ€œ, FAQ-, Anbieter-, Informations- und Rechtstexte sowie Textbereiche der Ãœber-uns-Seite. Absichtlich mehrspaltige Bild-/Text-Bereiche und funktionale OberflÃ¤chen bleiben unverÃ¤ndert.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.27 â€” 2026-11-09
+
+- Neue optionale FÃ¤higkeit: Betreiber kÃ¶nnen eine Stand-Neuigkeit beim VerÃ¶ffentlichen auf eine Laufzeit von 24 Stunden begrenzen. Ohne Auswahl bleibt die Meldung wie bisher dauerhaft verÃ¶ffentlicht.
+- Nach dem Ablauf Ã¼bernimmt wieder der feste Hinweis. Ohne festen Hinweis bleibt der Neuigkeitenbereich leer; Ã¤ltere beliebige Meldungen werden nicht als unbeabsichtigter Ersatz hervorgeholt.
+- Abgelaufene Inhalte bleiben in der geschÃ¼tzten Historie erhalten, sind Ã¶ffentlich aber weder als Meldung oder Bild sichtbar noch weiter mit Likes bedienbar. Zeitlich begrenzte Meldungen kÃ¶nnen nicht als fester Hinweis ausgewÃ¤hlt werden.
+- Feature-ID `LS-NEWS-EXPIRY-001`; Newsletter-Status: offen. Additive Datenbankmigration `061_stand_news_expiration.sql`; kein zusÃ¤tzlicher Cronjob.
+
+## Release 1.2.28 â€” 2026-11-09
+
+- Usability-Fix: Ein fester Hinweis lÃ¤sst sich direkt im Bearbeitungsformular abwÃ¤hlen. Er bleibt anschlieÃŸend als normale, dauerhaft verÃ¶ffentlichte Neuigkeit bestehen.
+- Die zusÃ¤tzliche Wahl der 24-Stunden-Laufzeit hebt den festen Status ebenfalls auf und startet danach die Frist der nun normalen Meldung. Alle bisherigen 24-Stunden-Wege fÃ¼r gewÃ¶hnliche Meldungen bleiben erhalten.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.29 â€” 2026-11-09
+
+- Usability-Fix: Eingeklappte Bereiche der Betreiberverwaltung stehen auf breiten Ansichten zweispaltig und werden beim Ã–ffnen automatisch wieder Ã¼ber die volle Breite dargestellt. Auf Smartphones bleibt die Darstellung einspaltig.
+- â€Weitere StÃ¤nde gesammelt einreichenâ€œ ist ebenfalls eingeklappt; die Neuigkeiten-Historie folgt unmittelbar auf â€Mach deinen Stand bekannterâ€œ.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.30 â€” 2026-11-09
+
+- Normale Stand-Neuigkeiten laufen nun ohne zusÃ¤tzliche Auswahl immer 24 Stunden nach ihrer VerÃ¶ffentlichung ab. Feste Hinweise bleiben davon unabhÃ¤ngig dauerhaft sichtbar, bis der Betreiber sie deaktiviert oder ersetzt.
+- Neue eigenstÃ¤ndige FÃ¤higkeit: Abgelaufene und entfernte Meldungen werden in einem getrennten, kompakten Neuigkeiten-Archiv gesammelt und kÃ¶nnen dort als derselbe Beitrag erneut verÃ¶ffentlicht werden.
+- Die Verwaltung fester Hinweise speichert Aktivierung und Auswahl direkt Ã¼ber kompakte Checkboxen. Bearbeiten oder Deaktivieren erzeugt keine neue Follower-Benachrichtigung; Bilder und Likes bleiben in den jeweils zulÃ¤ssigen Sichtbarkeitspfaden erhalten.
+- Feature-ID `LS-NEWS-ARCHIVE-001`; Newsletter-Status: offen. Additive Datenbankmigration `062_normal_news_expiration.sql`; kein zusÃ¤tzlicher Cronjob.
+
+## Release 1.2.31 â€” 2026-11-09
+
+- Usability-Fix: VerÃ¶ffentlichung und Verwaltung aktiver Neuigkeiten bilden eine gemeinsame kompakte Karte; â€Mach deinen Stand bekannterâ€œ und das Archiv schlieÃŸen direkt daran an.
+- Die Karten fÃ¼r Saisonprodukte, Betriebsstatus und QR-Code sind in die gemeinsame responsive Dashboard-Ãœbersicht eingeordnet: Saisonprodukte nach den Standinformationen, Betriebsstatus vor den Stammdaten und QR-Code nach PayPal/Wero.
+- Ein zentrales Dashboard-Layoutsystem steuert Karten-, Header-, Abschnitts-, Formular- und AktionsabstÃ¤nde. Optionale Eyebrows oder Beschreibungen werden nicht als leere Platzhalter gerendert.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.32 â€” 2026-11-09
+
+- Usability-Fix: KartenÃ¼berschriften auf Ã¶ffentlichen Seiten und im Betreiber-Dashboard beginnen unabhÃ¤ngig von einem optionalen Kicker direkt am gemeinsamen Innenabstand. Aufklappkarten besitzen in offenem und geschlossenem Zustand keinen doppelten AuÃŸenabstand mehr.
+- Die Neuigkeitenkarte ist kompakter: Die redundante VerÃ¶ffentlichungsÃ¼berschrift entfÃ¤llt, Textart und feste Option teilen sich responsiv eine Zeile, Leerzustand und Festhinweis-Steuerung benÃ¶tigen weniger HÃ¶he und beide Festhinweis-Rollen sind eindeutig erklÃ¤rt.
+- Auf der Ã¶ffentlichen Standseite folgen Bewertung, Betreiberkontakt, Stand-Folgen, optionale Bewertungsmeldung und Korrekturhinweis in einer stabilen Reihenfolge. Keine vorhandene Funktion, ID oder Verankerung entfÃ¤llt.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.33 â€” 2026-11-09
+
+- Usability-Fix: Fotos stehen auf Ã¶ffentlichen Standseiten direkt im oberen Standkopf. Titel, Herz, Standart, Ort und Merkmale bilden eine kompakte, responsive Kopfgruppe; das Herz bleibt als groÃŸes Touchziel bedienbar, ohne einen sichtbaren Kreis zu benÃ¶tigen.
+- Bewertung und Stand-Folgen stehen unmittelbar zusammen. Social-Leiste, Betreiberkontakt und MeldemÃ¶glichkeiten schlieÃŸen sich mit einheitlichen OffenlegungsÃ¼berschriften an.
+- Startseitenkarten folgen auf breiten Ansichten der zweispaltigen, hÃ¶henunabhÃ¤ngigen Anordnung der Funktionschronologie. Merkmale stehen platzsparend nebeneinander und brechen responsiv um; der unvollstÃ¤ndige Zwischenstopp-Direkteinstieg entfÃ¤llt.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.34 â€” 2026-11-09
+
+- Usability-Fix: Die hÃ¶henunabhÃ¤ngige, abwechselnde Startseiten-Sortierung nutzt auf groÃŸen Bildschirmen drei Spalten. Mittlere Ansichten verwenden zwei und Smartphones eine Spalte, damit Karten und Merkmale lesbar bleiben.
+- Die drei nachgeordneten Kontakt- und MeldemÃ¶glichkeiten auf der Standseite treten typografisch hinter Bewerten und Folgen zurÃ¼ck. Ein redundanter ErklÃ¤rungstext unter den Social-Aktionen wurde entfernt.
+- Usability-Fix fÃ¼r die bestehende Monatsauszeichnung: â€Aktivster Standâ€œ ist als goldene Auszeichnung erkennbar. Betreiber neu ausgezeichneter StÃ¤nde erhalten automatisch genau eine GlÃ¼ckwunsch-E-Mail; der Versand wird in der Mailhistorie nachgefÃ¼hrt.
+- Keine eigenstÃ¤ndige neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Additive Datenbankmigration `063_activity_award_notifications.sql`; kein zusÃ¤tzlicher Cronjob.
+
+## Release 1.2.35 â€” 2026-11-09
+
+- Bugfix im Preisetiketten-Generator: Ein frÃ¼her individuell freigelassenes Feld bleibt nach dem Wechsel auf â€Gleicher Inhalt fÃ¼r alle Felderâ€œ nicht mehr als unsichtbare Ausnahme bestehen. Einheitliche Raster werden wieder vollstÃ¤ndig befÃ¼llt.
+- Das absichtliche Freilassen einzelner Felder bleibt im individuellen Modus erhalten. Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.36 â€” 2026-11-09
+
+- Usability-Fix: Ãœberschrift und ErklÃ¤rung der aktuellen Neuigkeiten teilen sich auf breiten Ansichten eine Zeile mit der Festhinweis-Steuerung. Auf Smartphones bleibt die verstÃ¤ndliche einspaltige Anordnung erhalten.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.37 â€” 2026-11-09
+
+- Usability-Fix: Der Hauptschalter fÃ¼r feste Hinweise steht vor dem VerÃ¶ffentlichungsformular; die feste VerÃ¶ffentlichungsoption erscheint nur bei aktiver Freigabe. Die redundante Ãœberschrift fÃ¼r aktuelle Neuigkeiten entfÃ¤llt.
+- Neueste normale Meldung und fester Hinweis nutzen ein responsives Zwei-Karten-Raster. Das Archiv folgt direkt auf die Neuigkeitenverwaltung, â€Mach deinen Stand bekannterâ€œ erst danach.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.38 â€” 2026-11-09
+
+- Usability-Fix: Kartenkopf und Festhinweis-Hauptschalter stehen auf breiten Ansichten nebeneinander. Auch normale Neuigkeit und feste Option sind als zwei direkt vergleichbare Gruppen angeordnet und werden mobil verstÃ¤ndlich gestapelt.
+- Die 24-Stunden-ErklÃ¤rung steht nun jeweils direkt bei der zugehÃ¶rigen Meldungsart vor dem Eingabefeld. Der unauffÃ¤llige gemeinsame Nachsatz unter dem Eingabefeld entfÃ¤llt.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.39 â€” 2026-11-09
+
+- Usability-Fix: Bezeichnung und 24-Stunden-Hinweis der normalen Neuigkeit stehen auf breiten Ansichten in einer kompakten Zeile und nutzen bei deaktivierten festen Hinweisen die volle Breite. Mobile Ansichten dÃ¼rfen die Zeile bedarfsgerecht umbrechen.
+- Der unnÃ¶tige zusÃ¤tzliche Leerraum zwischen Standkopf und erster Dashboard-Karte entfÃ¤llt; der zentrale Kartenabstand reicht fÃ¼r die Gliederung aus.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.40 â€” 2026-11-09
+
+- Usability-Fix: Das eingeklappte Neuigkeiten-Archiv nutzt die volle Dashboardbreite und ordnet Kennzeichnung, Titel und Beschreibung als drei klar getrennte Zeilen an.
+- Die VerÃ¶ffentlichungsoption â€Fester Hinweisâ€œ bleibt unabhÃ¤ngig vom Hauptschalter direkt unter der normalen Meldungsart sichtbar. Beim VerÃ¶ffentlichen eines festen Hinweises wird die generelle Freigabe automatisch aktiviert.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.41 â€” 2026-11-09
+
+- Usability-Fix: Checkbox, Bezeichnung und verkÃ¼rzter Laufzeithinweis der festen Meldung bilden auf breiten Ansichten eine einzige kompakte Zeile. Auf schmalen Ansichten bleibt ein bedarfsgerechter Umbruch mÃ¶glich.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.42 â€” 2026-11-09
+
+- Usability-Fix: Normale Neuigkeit und Festhinweis-Auswahl stehen auf breiten Ansichten wieder als zwei gleich hohe, nebeneinanderliegende Gruppen. Innerhalb der Festhinweis-Gruppe bleiben Checkbox, Bezeichnung und verkÃ¼rzter Laufzeithinweis in einer Zeile.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.43 â€” 2026-11-09
+
+- Usability-Fix: Die sichtbaren Textlinien beider Meldungsarten sind auf breiten Ansichten exakt ausgerichtet. Auf Smartphones entfÃ¤llt der zusÃ¤tzliche Leerraum zwischen den untereinanderstehenden Optionen, ohne das Checkbox-Klickziel zu verkleinern.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.44 â€” 2026-11-09
+
+- Usability-Fix: Der verbliebene vertikale Pixelversatz der Festhinweis-Checkbox wurde korrigiert. Checkbox und Beschriftung beginnen jetzt in Desktop- und Mobilansicht auf derselben sichtbaren Linie.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.45 â€” 2026-11-09
+
+- Bugfix: Die Startseitenkarten werden bei ausreichender Listenbreite wieder auf drei tatsÃ¤chlich befÃ¼llte Spalten verteilt. Die responsive Spaltenzahl richtet sich jetzt unmittelbar nach dem verfÃ¼gbaren Kartenraum statt nach einer pauschalen GerÃ¤tebreite.
+- Usability-Fix: Die Checkbox der festen VerÃ¶ffentlichungsoption ist innerhalb ihres Labels unabhÃ¤ngig von der Flex-Ausrichtung direkt an der Textzeile verankert.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.46 â€” 2026-11-09
+
+- Usability-Fix: Die sichtbare Festhinweis-Checkbox wird unabhÃ¤ngig vom intern gemessenen Formularrahmen deutlich nach oben an ihre Textzeile gesetzt.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.47 â€” 2026-11-10
+
+- Usability-Fix: Hauptschalter und VerÃ¶ffentlichungsoption fÃ¼r feste Hinweise richten ihre nativen Checkboxen an der jeweils ersten zugehÃ¶rigen Textzeile aus. Die Ausrichtung bleibt auch bei mehrzeiligen ErklÃ¤rungen sowie in Desktop-, Tablet- und Smartphone-Layouts erhalten.
+- Usability-Fix: Ã–ffentliche Standkarten beginnen mit Standname und Herz; das angebotene Sortiment steht unmittelbar darunter. Die gemeinsame Hierarchie gilt fÃ¼r Startseite, dynamische Suche und ProduktÃ¼bersichten mit allen Bild- und Bewertungsvarianten.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.48 â€” 2026-11-10
+
+- Usability-Fix: Die weiterfÃ¼hrenden Links fÃ¼r Neuigkeiten, Anbieterinformationen und hÃ¤ufige Fragen verwenden auf der Startseite dieselbe ruhige Textlink-Gestaltung mit einheitlicher TouchflÃ¤che.
+- Usability-Fix: Desktop und Smartphone verwenden zwischen den Startseitenbereichen denselben groÃŸzÃ¼gigen vertikalen Abstand; die mobile Darstellung wird nicht lÃ¤nger enger zusammengeschoben.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.49 â€” 2026-11-10
+
+- Usability-Fix: Die mobilen Footergruppen flieÃŸen in zwei unabhÃ¤ngigen Spalten und schlieÃŸen ohne kÃ¼nstliche LeerflÃ¤chen aneinander an. Die Linkzeilen bleiben trotz der kompakteren Darstellung vollstÃ¤ndig antippbar; die Desktopdarstellung behÃ¤lt vier Spalten.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.50 â€” 2026-11-10
+
+- Usability-Fix: Die mobilen Footerlinks stehen ohne kÃ¼nstliche 44-Pixel-ZeilenhÃ¶he direkt untereinander. Kurze Links verwenden eine kompakte MindesthÃ¶he von 28 Pixeln, wÃ¤hrend lÃ¤ngere Beschriftungen nur bei tatsÃ¤chlichem Textumbruch hÃ¶her werden. Die zweispaltige Gruppierung und die Desktopdarstellung bleiben unverÃ¤ndert.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.51 â€” 2026-11-10
+
+- Usability-Fix: Der Startseiten-Hero beginnt auf Desktop 40 Pixel nÃ¤her am Header. Der obere Innenabstand wurde von 72 auf 32 Pixel reduziert; die mobile Darstellung bleibt mit 24 Pixeln unverÃ¤ndert kompakt.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.52 â€” 2026-11-11
+
+- Usability-Fix: Der Infohinweis zum Suchmittelpunkt steht auf Desktop und Smartphone direkt hinter dem Feldnamen â€Ort oder Postleitzahlâ€œ und ist dadurch eindeutig diesem Feld zugeordnet. Der aufgeklappte Hilfetext bleibt innerhalb der Formularbreite.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.53 â€” 2026-11-11
+
+- Standbetreibende gewerblicher und landwirtschaftlicher Angebote kÃ¶nnen eine Bio-Zertifizierung als freiwillige, eigenverantwortliche Selbstauskunft verÃ¶ffentlichen. Die VerantwortlichkeitserklÃ¤rung wird bei jeder aktiven Speicherung nachvollziehbar bestÃ¤tigt; ein Zertifikatsupload ist nicht erforderlich.
+- Besucher sehen die klare Kennzeichnung â€Bio-Zertifizierung angegebenâ€œ, die betroffenen Produkte und den Hinweis, dass Land & Stand die Angaben nicht unabhÃ¤ngig geprÃ¼ft hat. Mit â€StÃ¤nde mit Bio-Angabenâ€œ lassen sich ausschlieÃŸlich aktuell sichtbare SelbstauskÃ¼nfte in Liste und Karte filtern.
+- Abgelaufene oder begrÃ¼ndet administrativ gesperrte Bio-Angaben verschwinden unabhÃ¤ngig vom Stand aus Ã¶ffentlichen Ansichten und Suche. Problematische Angaben sind Ã¼ber den bestehenden Meldeprozess bearbeitbar.
+- Feature-ID `LS-BIO-SELF-001`; Newsletter-Status: offen. Additive Datenbankmigration `064_organic_self_declarations.sql`; kein zusÃ¤tzlicher Cronjob.
+
+## Release 1.2.54 â€” 2026-11-11
+
+- Usability-Fix: Der Bio-Filter steht rahmenlos in der bestehenden Aktionsspalte der Startseitensuche. Checkbox und Beschriftung bilden eine untrennbare, vertikal zentrierte Einheit direkt Ã¼ber den beiden Suchaktionen; die zuvor durch eine Kartenklasse vergrÃ¶ÃŸerte Suchmaske ist wieder kompakt.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.55 â€” 2026-11-11
+
+- Usability-Fix: Native Checkboxen und Radiobuttons behalten ihre natÃ¼rliche Geometrie, wÃ¤hrend das zugehÃ¶rige Label weiterhin eine gut bedienbare ZielflÃ¤che bereitstellt. Dadurch stehen Auswahlfeld und Text in allen geprÃ¼ften Formularen wieder stabil auf einer gemeinsamen Achse.
+- Usability-Fix: Das Startseiten-Suchraster, die Social-/Teilen-Bedienung und der Footer wechseln nun an ihren tatsÃ¤chlichen Inhaltsgrenzen in die kompaktere Darstellung. Tablet- und Zwischenbreiten bleiben ohne horizontalen Ãœberlauf und ohne unverhÃ¤ltnismÃ¤ÃŸig groÃŸe Social-FlÃ¤che.
+- Barrierefreiheits-Fix: Das Ã¶ffentliche Meldeformular besitzt wieder eine lÃ¼ckenlose Ãœberschriftenhierarchie.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.56 â€” 2026-11-11
+
+- Usability-Fix: Cookie-Aktionen, Header-Umschaltpunkt und Burger-MenÃ¼ sind an ihren tatsÃ¤chlichen Platzbedarf angepasst. Alle MenÃ¼eintrÃ¤ge erscheinen als konsistente, vollstÃ¤ndig sichtbare Kacheln.
+- Usability-Fix: Das Standmeldeformular verzichtet auf zwei inkonsistente AuÃŸenrahmen, ordnet die Produktwahl responsiv in drei, zwei oder einer Spalte an und zeigt die Kartenquellen erst am Seitenende vor dem Footer.
+- Usability-Fix: Anbieter- und FAQ-Aktionsbereiche vermeiden unnÃ¶tige LeerflÃ¤chen und UmbrÃ¼che. ZusammengehÃ¶rige Buttons verwenden konsistente MaÃŸe; der Shoptext benennt Ziel, Produkt und den Rabatt fÃ¼r eingeloggte Betreiber verstÃ¤ndlich.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.57 â€” 2026-11-11
+
+- Nicht freigegebener lokaler Kandidat; wegen einer versehentlich aufgenommenen leeren QA-Mountdatei nicht zur Auslieferung bestimmt und durch 1.2.58 ersetzt.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.58 â€” 2026-11-11
+
+- Bugfix: Der Queue-Abgleich der internen E-Mail-Historie funktioniert nun auch bei MySQL-8-Datenbanken, deren Standardkollation von der Historientabelle abweicht. Die Mail-Cronjobs protokollieren Historienfehler mit datenschutzbereinigten Datenbankdetails und kennzeichnen BeobachtungslÃ¼cken intern als unvollstÃ¤ndig.
+- Sauberer Ersatzbuild fÃ¼r den nicht freigegebenen Kandidaten 1.2.57; lokale QA-Mountdateien sind nicht enthalten.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.59 â€” 2026-11-12
+
+- Nicht freigegebener lokaler Kandidat; wegen einer durch den isolierten Docker-QA-Mount erzeugten leeren Datei nicht zur Auslieferung bestimmt und durch 1.2.60 ersetzt.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.60 â€” 2026-11-12
+
+- Nicht freigegebener lokaler Kandidat; das Updatepaket war wegen der ungeeigneten Vergleichsbasis 1.2.59 gegenÃ¼ber dem letzten freigegebenen Release 1.2.58 unvollstÃ¤ndig und wird durch 1.2.61 ersetzt.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.61 â€” 2026-11-12
+
+- Bugfix: Erfolgreiche Mail-Cronjobs schreiben keine Statuszeilen mehr und lÃ¶sen dadurch bei Webgo keine reinen Erfolgsmails mehr aus. Fehler bleiben Ã¼ber STDERR und einen von 0 abweichenden Exitcode sichtbar.
+- Betriebsdokumentation der tatsÃ¤chlich belegten Webgo-ZeitplÃ¤ne und der manuellen Anpassung des externen WordPress-Aufrufs ergÃ¤nzt.
+- Der Releasebuilder Ã¼berspringt ausdrÃ¼cklich nicht freigegebene Kandidaten bei der Ermittlung der Updatebasis, damit Ersatzreleases immer vollstÃ¤ndig auf dem letzten freigegebenen Vollstand aufbauen.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.62 â€” 2026-11-17
+
+- Usability-Fix: Speichern im Betreiber-Dashboard sichert alle geÃ¤nderten Kernbereiche gemeinsam. Angefangene Neuigkeiten bleiben mit ihrem Bild als nicht Ã¶ffentliche EntwÃ¼rfe erhalten, bis sie ausdrÃ¼cklich verÃ¶ffentlicht werden.
+- Bereichsgenaue Fehlermeldungen erhalten Eingaben und bereits erfolgreiche Teilspeicherungen, sodass ein Fehler in einem Bereich keine Daten aus anderen Bereichen verwirft.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Additive Datenbankmigration `065_operator_news_drafts.sql`.
+
+## Release 1.2.63 â€” 2026-11-17
+
+- Bugfix: Der einheitliche Inhaltsmodus des Etiketten-Generators entfernt verborgene Einzelwert-Ãœberschreibungen. Beim erneuten Ã–ffnen der Einzelbearbeitung starten deshalb alle Felder mit dem aktuell sichtbaren gemeinsamen Inhalt und lassen sich anschlieÃŸend zuverlÃ¤ssig getrennt bearbeiten. Die voreingestellte automatische Schriftanpassung wird wieder korrekt aktiviert.
+- Usability-Fix: Hersteller- und Artikelnummernfeld sind auf Desktop bÃ¼ndig ausgerichtet und flieÃŸen auf schmalen Ansichten ohne kÃ¼nstlichen Abstand untereinander.
+- Validierungs-Fix: Zahlenfelder prÃ¼fen ihre sichtbaren Min-/Max-Grenzen konsistent, stoppen unzulÃ¤ssige EtikettenmaÃŸe vor der Vorschauerzeugung und verwenden verstÃ¤ndliche Feldbezeichnungen in Fehlermeldungen.
+- Bugfix: Die automatische Schriftanpassung erkennt abgeschnittene Texte anhand ihrer tatsÃ¤chlich gerenderten FlÃ¤che, verkleinert sie bis zur passenden GrÃ¶ÃŸe und meldet weiterhin nicht darstellbare Inhalte. Der feste Schriftmodus erhÃ¤lt eine dazu passende eigene Fehlermeldung.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.64 â€” 2026-11-17
+
+- Bugfix: Die Einzelauswahl im Etiketten-Generator bezieht sich wieder auf physische Etiketten. Ein Preis oder Text fÃ¼r Etikett 2 erscheint in sÃ¤mtlichen Inhaltsbereichen des zweiten Etiketts und nicht in einer Unterteilung des ersten Etiketts.
+- Vorhandene Browserdaten werden automatisch auf die neue Zuordnung migriert. Nutzer mÃ¼ssen weder Cache noch Cookies lÃ¶schen; neu eingegebene etikettenbezogene Werte bleiben bei spÃ¤terem Neuladen erhalten.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.65 â€” 2026-11-17
+
+- Neue Preisstaffel fÃ¼r physische Etiketten: Etikettenbereich, Startpreis und Schrittweite fÃ¼llen einen ganzen Bogen in einem Arbeitsgang; die erzeugten Einzelpreise bleiben danach editierbar.
+- Bugfix: Schraffierte, als verbraucht markierte Etiketten setzen im Einzelmodus sichtbar den Nicht-drucken-Haken. Das Entfernen des Hakens aktiviert die Position wieder; ErklÃ¤rungstexte machen beide Wege nachvollziehbar.
+- Usability-Fix: Ein Seitenneustart beginnt ohne ungespeicherte Altwerte. Gespeicherte Vorlagen werden nur nach ausdrÃ¼cklicher Auswahl geladen und kÃ¶nnen Ã¼ber einen dauerhaft sichtbaren Button verlassen werden.
+- Bugfix: Gespeicherte Herstellervorlagen stellen Hersteller, Artikelnummer und MaÃŸe gemeinsam wieder her.
+- Feature-ID `LS-LABEL-PRICE-SEQUENCE-001`; Newsletter-Status: offen. Keine Datenbankmigration.
+
+## Release 1.2.66 â€” 2026-11-17
+
+- Bugfix: Herstellervorlagen Ã¼bernehmen die verbindliche Rasteranzahl aus der Datenbank. Avery Zweckform 7163 zeigt und druckt wieder alle 14 Etiketten in sieben Zeilen.
+- Usability-Fix: Manuelle Inhalte und Preisstaffel sind als zwei erklÃ¤rte Aufklappbereiche erreichbar. Etiketten lassen sich im Einzelmodus zusÃ¤tzlich direkt auf dem Vorschaupapier aktivieren oder deaktivieren.
+- Die Preisstaffel kann denselben Preis auf mehrere benachbarte Etiketten anwenden und nach einem optionalen HÃ¶chstpreis zyklisch beim Startpreis beginnen.
+- Bestehende Feature-ID `LS-LABEL-PRICE-SEQUENCE-001` erweitert; Newsletter-Status: offen. Keine Datenbankmigration.
+
+## Release 1.2.67 â€” 2026-11-17
+
+- Usability-Fix: Der Etiketten-Generator ist durch kompaktere, ausschlieÃŸlich seitenlokale AbstÃ¤nde deutlich kÃ¼rzer, ohne die vorhandenen SchriftgrÃ¶ÃŸen oder mobile BerÃ¼hrungsflÃ¤chen zu verkleinern.
+- Etikettenaufteilung, Schriftgestaltung, Druckvorbereitung und Vorlagenspeicherung sind erklÃ¤rte, standardmÃ¤ÃŸig geschlossene Aufklappbereiche und lassen sich unabhÃ¤ngig bedienen.
+- Die zuletzt aktive gespeicherte Vorlage wird beim Neuladen wiederhergestellt. Ein direkt bei der Papierauswahl erreichbarer LÃ¶sch- und Reset-Button entfernt die aktive Browservorlage und stellt den vollstÃ¤ndigen Ausgangszustand her.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.68 â€” 2026-11-17
+
+- Usability-Fix: Der sichtbare Kurztext der eingeklappten Etikettenaufteilung weist nun auch auf die Bearbeitung bereits verbrauchter beziehungsweise nicht zu bedruckender Positionen hin.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.69 â€” 2026-11-18
+
+- Bugfix: Die Betreiberverwaltung bleibt nach erfolgreichem Magic-Link-Login erreichbar, wenn die separat dokumentierte Entwurfsmigration aus Release 1.2.62 noch nicht ausgefÃ¼hrt wurde. Direkte VerÃ¶ffentlichungen funktionieren weiter; nur das optionale Zwischenspeichern eines Neuigkeitenentwurfs wartet auf die bestehende Migration.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine neue Datenbankmigration; `065_operator_news_drafts.sql` bleibt fÃ¼r die vollstÃ¤ndige Entwurfsfunktion erforderlich.
+
+## Release 1.2.70 â€” 2026-11-18
+
+- Nicht freigegebener lokaler Kandidat. Migration 066 hob unbeabsichtigt auch die Eindeutigkeit des Hauptbetreibers auf; diese Version darf nicht ausgeliefert werden.
+
+## Release 1.2.71 â€” 2026-11-18
+
+- Standverwaltung im Team: Neben dem eindeutig geschÃ¼tzten Hauptbetreiber kÃ¶nnen bis zu vier Mitbetreiber mit eigenen bestÃ¤tigten ZugÃ¤ngen denselben Stand pflegen. Einladungen, Status, erneutes Senden und Entfernen bleiben pro Person getrennt; nur der Hauptbetreiber oder die Administration verwaltet Berechtigungen.
+- Feature-ID `LS-COOP-FOUR-001`; Newsletter-Status: offen. Additive Datenbankmigrationen `066_four_co_operators.sql` und `067_unique_owner_permission.sql` sind in dieser Reihenfolge erforderlich.
+
+## Release 1.2.72 â€” 2026-11-18
+
+- Usability-Fix: Mitbetreiberaktionen und die neue Einladung nutzen auf breiten Ansichten kompakte horizontale Zeilen. Auf schmalen Bildschirmen bleibt die Bedienung ohne horizontalen Ãœberlauf erhalten.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.73 â€” 2026-11-22
+
+- Neue Rubrik â€Kleine Geschenkeâ€œ: Betreiber aller Anbieterarten kÃ¶nnen entsprechende Angebote auswÃ¤hlen; Besucher erkennen die Rubrik in den verÃ¶ffentlichten Standangaben.
+- Feature-ID `LS-SMALL-GIFTS-001`; Newsletter-Status: offen. Additive Datenbankmigration `068_small_gifts_category.sql`.
+
+## Release 1.2.74 â€” 2026-11-22
+
+- Bugfix: Lange Bereiche im Betreiber-Dashboard Ã¶ffnen am vorhandenen Blickpunkt nach unten. Die automatische Scrollverschiebung des Browsers zieht die geÃ¶ffnete Ãœberschrift nicht mehr aus dem sichtbaren Bereich.
+- Ã–ffentliche Funktionsliste: Die bestehende Feature-ID `LS-SMALL-GIFTS-001` wird ausdrÃ¼cklich als neue Rubrik â€Kleine Geschenkeâ€œ dargestellt. Newsletter-Status: offen. Keine neue Datenbankmigration.
+
+## Release 1.2.75 â€” 2026-11-24
+
+- WeihnachtsbÃ¤ume als eigenstÃ¤ndiges saisonales Produkt: Betreiber kÃ¶nnen die Kategorie bei neuen und bestehenden Verkaufsstellen auswÃ¤hlen, im Dashboard saisonal steuern und Angebote zum Selbstschlagen im bestehenden Angebotsfeld beschreiben.
+- Besucher kÃ¶nnen WeihnachtsbÃ¤ume im Produktfilter, im Saisonkalender fÃ¼r November und Dezember, auf Karte und StandÃ¼bersicht sowie auf einer eigenen indexierbaren Produktseite finden. Interne Suchsynonyme fÃ¼hren ohne zusÃ¤tzliche sichtbare Produkte zur selben Kategorie.
+- Feature-ID `LS-CHRISTMAS-TREES-001`; Newsletter-Status: offen. Additive Datenbankmigration `069_christmas_trees_category.sql`.
+
+## Release 1.2.76 â€” 2026-11-24
+
+- Bugfix: Auf Smartphones wird die Kartenzeichnung nach der endgÃ¼ltigen Viewport- und ContainergrÃ¶ÃŸe erneut synchronisiert und fÃ¼llt dadurch wieder die vollstÃ¤ndige vorgesehene KartenflÃ¤che aus.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.77 â€” 2026-11-25
+
+- TannengrÃ¼n als eigenstÃ¤ndiges saisonales Produkt: Betreiber kÃ¶nnen die Kategorie bei neuen und bestehenden Verkaufsstellen auswÃ¤hlen und im Dashboard saisonal steuern. Die Saison umfasst Oktober bis Dezember.
+- Besucher finden TannengrÃ¼n Ã¼ber Produktfilter, Saisonkalender, Karte und StandÃ¼bersicht sowie Ã¼ber eine eigene indexierbare Produktseite unter `/tannengruen-kaufen-brandenburg`. Die Suchsynonyme â€Tannenzweige", â€SchnittgrÃ¼n", â€Reisig", â€Tannenreisig" und â€NadelgrÃ¼n" fÃ¼hren zur selben Kategorie.
+- Kompaktere Produktvorauswahl: Alle Produktauswahl-Bereiche verwenden ein platzsparendes Chip-Layout mit automatischem Zeilenumbruch und grÃ¼ner Hervorhebung ausgewÃ¤hlter Produkte. Betroffen sind Standmeldung, StandÃ¤nderung, Betreiber-Dashboard und Admin-Bearbeitung.
+- Feature-ID `LS-TANNENGRUEN-001`; Newsletter-Status: offen. Additive Datenbankmigration `070_tannengruen_category.sql`.
+
+## Release 1.2.78 â€” 2026-11-25
+
+- Bugfix: Die kompakte Produktvorauswahl aus 1.2.77 wird jetzt zuverlÃ¤ssig angezeigt, weil das Stylesheet mit neuer Cache-Version ausgeliefert wird.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.79 â€” 2026-11-27
+
+- Nicht freigegebener lokaler Kandidat. Eine leere QA-Mountdatei war im Releaseinhalt enthalten; ausschlieÃŸlich Release 1.2.80 verwenden.
+
+## Release 1.2.80 â€” 2026-11-27
+
+- Usability- und Fristenkorrektur: Eigene Standmeldungen bleiben insgesamt 72 Stunden bestÃ¤tigbar. Nach 24 Stunden wird automatisch genau eine Reminder-E-Mail mit einem neuen Link versendet; fÃ¼r die BestÃ¤tigung bleiben anschlieÃŸend 48 Stunden.
+- Der administrative Neuversand startet die geschÃ¼tzte Frist erneut. Bestehende unbestÃ¤tigte Standmeldungen und ihre offenen Links werden durch die additive Migration `071_pending_confirmation_72_hours.sql` mit verlÃ¤ngert.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema.
+
+## Release 1.2.81 â€” 2026-11-27
+
+- Eigenmeldungen erfordern eine ausschlieÃŸlich intern verwendete Telefonnummer fÃ¼r RÃ¼ckfragen bei E-Mail-Problemen. Administrative Adresskorrekturen aktualisieren bei offenen Eigenmeldungen auch die BestÃ¤tigungsempfÃ¤ngerin und beenden alte Links vor einem bewussten Neuversand.
+- Interne Admin-Funktion: Hauptadministratoren kÃ¶nnen eine nachvollziehbar dokumentierte telefonische oder anderweitige BesitzprÃ¼fung als Ersatzweg festhalten. Sie beendet die automatische LÃ¶schfrist und Ã¶ffnet die normale PrÃ¼fung, bestÃ¤tigt aber weder Zustellung noch E-Mail-Zugang.
+- Usability-Fix: Die Stand-PrÃ¼fseite ist kompakter; Freigabebereiche sind optisch deutlich abgesetzt und der letzte beobachtete Registrierungs-Mailstatus wird beim offenen Fall eingeordnet.
+- Keine eigenstÃ¤ndige Ã¶ffentliche neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.82 â€” 2026-11-27
+
+- Nicht freigegebener lokaler Kandidat. Die neue Einzel-PDF fehlte im Releasepaket; ausschlieÃŸlich Release 1.2.83 verwenden.
+
+## Release 1.2.83 â€” 2026-11-27
+
+- Neuer Werbeflyer â€100 % kostenlosâ€œ im DIN-A4-Format: Betreiber und UnterstÃ¼tzer kÃ¶nnen die druckfertige PDF auf der Materialseite einzeln herunterladen, per E-Mail anfordern oder Ã¼ber das aktualisierte Gesamt-ZIP beziehen.
+- Feature-ID `LS-A4-FLYER-FREE-001`; Newsletter-Status: offen. Keine Datenbankmigration.
+
+## Release 1.2.84 â€” 2026-11-28
+
+- Usability-Fix: Die Standmeldung unterscheidet Pflicht-, optionale und bedingte Angaben deutlich und zeigt beim ersten Absenden alle offenen Fehler gemeinsam mit sichtbarer Feldmarkierung und verstÃ¤ndlicher Ãœbersicht.
+- TemporÃ¤re BetriebsschutzmaÃŸnahme: Wegen der aktuellen ZustellstÃ¶rung werden Microsoft-Verbraucheradressen bei neuen BetreiberzugÃ¤ngen nachvollziehbar abgewiesen. Administrative Ersatzadressen kÃ¶nnen auch nach telefonischer BesitzprÃ¼fung korrigiert und neu bestÃ¤tigt werden.
+- Bugfix: Dynamische Ã¶ffentliche Seiten werden vor der Wiederverwendung revalidiert, damit administrative Standnamenskorrekturen beim nÃ¤chsten Aufruf sichtbar sind.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.85 â€” 2026-11-28
+
+- Usability-Fix: Die Standmeldung ist ruhiger und linearer gegliedert. Kurze Abschnittstitel, zurÃ¼ckhaltende Hilfetexte und klare Trenner ersetzen konkurrierende Farb- und PrioritÃ¤tshinweise; die vorÃ¼bergehende EinschrÃ¤nkung fÃ¼r Microsoft-E-Mail-Adressen erscheint vor dem Formular.
+- Die Abschlussaktionen benÃ¶tigen weniger Platz: Die Cloudflare-BestÃ¤tigung ist kompakt, das Logo steht separat daneben und die SchaltflÃ¤che zum Absenden folgt auf breiten Ansichten in derselben Zeile. Die Telefonnummer zeigt nur Pflichtstern und internen Verwendungshinweis.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.86 â€” 2026-11-28
+
+- Usability-Fix: Einzeilige Eingaben und Auswahllisten sind websiteweit auf Desktop deutlich niedriger und enger gepolstert; auf Touch- und schmalen Ansichten bleibt die grÃ¶ÃŸere BedienhÃ¶he erhalten.
+- Usability-Fix: Die AbschnittsÃ¼berschriften der Standmeldung sind kleiner und liegen ohne den bisherigen Fieldset-Leerraum direkt bei ihren Inhalten. Auch AbstÃ¤nde zwischen Hilfetexten und Feldreihen sind reduziert, wodurch erheblich weniger Scrollen erforderlich ist.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.87 â€” 2026-11-28
+
+- Bugfix: Die temporÃ¤re Microsoft-Sperre greift nur bei neuen Registrierungen. Administrative NeuversÃ¤nde, automatische Reminder und administrative Korrekturen bestehender unbestÃ¤tigter Adressen bleiben auch fÃ¼r Outlook, Hotmail, Live und MSN mÃ¶glich.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.88 â€” 2026-11-28
+
+- Nicht freigegebener lokaler Kandidat: Eine QA-Mountdatei lag irrtÃ¼mlich im Updatepaket. Nicht hochladen; ausschlieÃŸlich Release 1.2.89 verwenden.
+
+## Release 1.2.89 â€” 2026-11-28
+
+- Interne Versandfunktion: SÃ¤mtliche automatisierten E-Mails kÃ¶nnen zentral und mit dokumentiertem RÃ¼ckfallweg Ã¼ber Amazon SES SMTP in Frankfurt versendet werden.
+- Die administrative E-Mail-Historie verarbeitet signaturgeprÃ¼fte SES-Ereignisse und unterscheidet Annahme, Zustellung, VerzÃ¶gerung, Unzustellbarkeit, Beschwerde und Ablehnung. Wiederholte Ereignisse erzeugen keine doppelten Statuswechsel.
+- Hauptadministratoren kÃ¶nnen einen gedrosselten Live-Zustelltest an Outlook, Gmail und Web.de starten und die drei Nachrichten gemeinsam bis zum endgÃ¼ltigen SES-Zustellstatus verfolgen.
+- Feature-ID `LS-SES-DELIVERY-001`; Newsletter-Status: intern, kein eigenes Newsletter-Thema. Additive Datenbankmigration `072_ses_delivery_events.sql`.
+
+## Release 1.2.90 â€” 2026-11-28
+
+- Bugfix: Die vorÃ¼bergehende Microsoft-Sperre und der zugehÃ¶rige Warnhinweis wurden nach der SES-Einrichtung entfernt. Outlook-, Hotmail-, Live- und MSN-Adressen kÃ¶nnen wieder bei neuen Eigenmeldungen und Mitbetreiber-Einladungen verwendet werden.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.91 â€” 2026-11-28
+
+- Nicht freigegebener lokaler Kandidat. Nicht hochladen; die enthaltenen Korrekturen werden vollstÃ¤ndig mit Release 1.2.92 ausgeliefert.
+
+## Release 1.2.92 â€” 2026-11-28
+
+- Mail-Korrektur: Der geschÃ¼tzte Kontaktweg zwischen Besuchern und Betreibern verwendet bei aktivem SES ebenfalls den zentralen SES-Ausgang. Die sichtbare Relay-Adresse und der Webgo-Abruf eingehender Antworten bleiben bestehen; der alte Webgo-SMTP-Ausgang dient nur noch als RÃ¼ckfallweg.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.93 â€” 2026-11-29
+
+- Ã–ffentliche Teilen-Funktion fÃ¼r Mastodon und Pixelfed auf Startseite, Standseiten und bei Stand-Neuigkeiten. Ein kompakter gemeinsamer Fediverse-Einstieg fragt den eigenen Server erst bei Auswahl ab und merkt ihn lokal im Browser.
+- Feature-ID `LS-FEDIVERSE-SHARING-001`; Newsletter-Status: offen. Keine Datenbankmigration.
+
+## Release 1.2.94 â€” 2026-11-29
+
+- Usability-Fix: Mastodon- und Pixelfed-Nutzer kÃ¶nnen ihren vollstÃ¤ndigen Accountnamen oder Profil-Link einfÃ¼gen. Land &amp; Stand ermittelt daraus automatisch den zustÃ¤ndigen Server; die technische Serveradresse muss nicht bekannt sein.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.95 â€” 2026-11-29
+
+- Rechtlich klarere Anbieterwahl: Ein kompakter, optional aufklappbarer Hinweis erlÃ¤utert im Registrierungsformular die Abgrenzung eines landwirtschaftlichen Betriebs zu Hobbytierhaltung, privatem Anbau und Gewerbebetrieben.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.96 â€” 2026-11-30
+
+- Neue Ã¶ffentliche Namenssuche: Besucher kÃ¶nnen verÃ¶ffentlichte VerkaufsstÃ¤nde, HoflÃ¤den und andere Anbieter Ã¼ber vollstÃ¤ndige Namen oder Namensbestandteile finden â€“ auch ohne Ort oder Postleitzahl und gemeinsam mit den vorhandenen Filtern.
+- Feature-ID `LS-STAND-NAME-SEARCH-001`; Newsletter-Status: offen. Keine Datenbankmigration.
+
+## Release 1.2.97 â€” 2026-11-30
+
+- Usability-Fix der Namenssuche: Auch typische Tippfehler kÃ¶nnen passende Standnamen liefern. Direkte Treffer bleiben bevorzugt und alle bestehenden Filter werden weiterhin angewendet.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit; Feature-ID bleibt `LS-STAND-NAME-SEARCH-001`, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.98 â€” 2026-11-30
+
+- Mobile Usability-Optimierung: Die bestehende SuchoberflÃ¤che benÃ¶tigt durch kompaktere KontrollhÃ¶hen, GruppenabstÃ¤nde und ContainerinnenrÃ¤ume rund zwÃ¶lf Prozent weniger vertikalen Platz. Eingabeschrift und BerÃ¼hrbarkeit bleiben fÃ¼r iOS und Touchbedienung geeignet; Desktop und Suchlogik Ã¤ndern sich nicht.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit, keine neue Feature-ID, Newsletter-Status: kein eigenes Newsletter-Thema. Keine Datenbankmigration.
+
+## Release 1.2.99 â€” 2026-11-30 (nicht freigegebener Kandidat)
+
+- Feature-ID: LS-MOBILE-001 Â· Native Android-Grundlage mit Karte und Ã¶ffentlichen Standdetails; separates App-Projekt, neues lesendes API-v1-Angebot auf bestehendem Backend.
+- Newsletter-Status: zurÃ¼ckgestellt bis GerÃ¤teabnahme und ausdrÃ¼cklicher Ã¶ffentlicher Freigabe; keine Ã¶ffentliche AnkÃ¼ndigung.
+- Keine zusÃ¤tzlichen Konten, keine Migration und keine Liveschaltung. Die FTP-Pakete enthalten ausschlieÃŸlich die Backend-Erweiterung.
+
+## Release 1.2.100 â€” 2026-11-30 (nicht freigegebener Kandidat)
+
+- **LS-MOBILE-002 â€“ Native Besucher- und BetreiberablÃ¤ufe:** Betreiberzugang, Formulare, Verwaltung, lokale Favoriten, Touren und Website-Inhalte in nativen Android-Ansichten. Newsletter-Status: zurÃ¼ckgestellt bis GerÃ¤teabnahme und Ã¶ffentlicher VerfÃ¼gbarkeit.
+- **LS-MOBILE-003 â€“ Dokumente und externe Ãœbergaben:** Speichern, Teilen und Drucken von Vorlagen, QR und Zahlungsschildern; GPX und externe Navigation; Social-Media-Teilen. Browser-Ausnahmen entsprechend Nutzerentscheidung. Newsletter-Status: zurÃ¼ckgestellt bis GerÃ¤teabnahme und Ã¶ffentlicher VerfÃ¼gbarkeit.
+- Interner Kandidat: Live-Domain eingebaut, Backend-Upload durch Nutzer erforderlich. Keine VerÃ¶ffentlichung und keine Administration in der App.
+
+## Release 1.2.101 â€” 2026-11-30 (nicht freigegebener Kandidat)
+
+- Bugfix der Kartenausschnittsuche und Usability-Korrekturen in Android 0.2.1: deutsche Kartenbeschriftung, immer beschriftete Tabs, direktes Betreiberformular, kompakte Suchaktionen sowie sichtbare GPS-/LadezustÃ¤nde.
+- Bestehende Feature-IDs LS-MOBILE-001 und LS-MOBILE-002; keine eigenstÃ¤ndige neue Funktion. Newsletter-Status: kein eigenes Newsletter-Thema, interne GerÃ¤teabnahme weiterhin offen. Keine Migration.
+
+## Release 1.2.102 â€” 2026-11-30 (nicht freigegebener Kandidat)
+
+- **LS-MOBILE-OFFLINE-001 â€“ Gespeicherte Standdaten offline nutzen:** bekannte StÃ¤nde und Kartenstil werden beim Neustart lokal geladen und im Hintergrund aktualisiert. Bereits gespeicherte Kartenkacheln bleiben im nativen Cache verfÃ¼gbar, soweit vorhanden. Newsletter-Status: zurÃ¼ckgestellt bis GerÃ¤teabnahme und Ã¶ffentlicher VerfÃ¼gbarkeit.
+- Bugfix/Usability: vollstÃ¤ndige Kartenresultate, getrennte GPS-Kamera, native Layergrenzen und FehlerzustÃ¤nde, dauerhafte Tabtexte, vollstÃ¤ndigere Neuigkeiten und Betreiber-RÃ¼ckmeldung. Bestehende Feature-IDs LS-MOBILE-001/002/003; kein neues Newsletter-Thema fÃ¼r Fehlerkorrekturen.
+- APK 0.3.0 / versionCode 4; backendkompatible Erweiterung, keine Migration und kein Deployment. Ã–ffentliche Chronik als Wartung; App-AnkÃ¼ndigung bleibt zurÃ¼ckgestellt.
+
+## Release 1.2.103 â€” 2026-11-30 (nicht freigegebener Kandidat)
+
+- **LS-ROUTE-STAND-ENDPOINTS-001 â€“ VerkaufsstÃ¤nde als Start und Ziel:** kombinierte Suche nach Standname, Ort, PLZ und Ã¶ffentlicher Adresse; bekannte Ã¶ffentliche Standkoordinaten werden direkt genutzt. Newsletter-Status: zurÃ¼ckgestellt bis Liveabnahme.
+- Usability und Bugfixes bestehender Routenplanung LS-FAVORITE-ROUTE-001 / LS-BICYCLE-TOUR-001: direkte Fahrt zum Stand, geschÃ¼tztes vorhandenes Ziel, geordnete optionale Stopps, kompakte mobile Felder. Kein gesondertes Newsletter-Thema.
+- Android 0.4.0 / versionCode 5: gemeinsame Marker und Legende, Betreiberprofil, sechs/fÃ¼nf beschriftete Tabs, automatische Betreiberlink-Ãœbernahme, GPS- und Kaltstartkorrektur. Bestehende LS-MOBILE-001/002/003 und LS-MOBILE-OFFLINE-001; Newsletter-Status weiterhin zurÃ¼ckgestellt bis vollstÃ¤ndiger GerÃ¤te-/Liveabnahme.
+- Emulator-Nachweise und kostenlose lokale ADB/UIAutomator-Regressionen; kein Cloud-Build, kein Upload, keine Store-VerÃ¶ffentlichung.
+
+## Release 1.2.104 â€” 2026-11-30
+
+- Usability-Fix der bestehenden Android-App: Standvorschau priorisiert Details; kompakte Aktionen, Fotogalerie und Informationsreihenfolge nach Website-Vorbild.
+- Usability-Fix: getrennte Profilaufgaben, allgemeine Funktionen im oberen Mehr-MenÃ¼, Newsletter auch unter Neuigkeiten. Vorhandene Ziele und Prozesse bleiben erhalten.
+- Keine neue eigenstÃ¤ndige FÃ¤higkeit und keine neue Feature-ID; Newsletter-Status: kein eigenes Feature-Thema. Kandidat, vollstÃ¤ndige Live-Abnahme weiterhin offen.
+
+## Release 1.2.105 â€” 2026-11-30
+
+Bugfix/Usability: Android-Kartenmarker decken einander korrekt ab; Brandenburg-Grenze und Kartenbegrenzung entsprechen der Website. Karten-Overlays schlieÃŸen auch bei Tippen auÃŸerhalb. Ortssuche erklÃ¤rt Postleitzahl/Ortsnamen und korrigiert naheliegende Tippfehler in Website und App. Keine eigenstÃ¤ndige neue FÃ¤higkeit, daher keine neue Feature-ID und kein eigenes Newsletter-Thema. Backend-Liveabnahme bleibt offen.
+
+## Release 1.2.106 â€” 2026-12-01
+
+Bugfix/Usability bestehender Android-Funktionen: Website-Statusgrafiken in Standvorschauen, sachlich richtige Foto-Verifizierung im Profil und verstÃ¤ndliche Zwischenstopp-Anzeige mit umbrechenden Namen und kompakten Symbolaktionen. Keine neue eigenstÃ¤ndige FÃ¤higkeit oder Feature-ID; Newsletter-Status: kein eigenes Feature-Thema. Android 0.4.3, Gesamt-Liveabnahme bleibt offen.
+
+## Release 1.2.107 â€” 2026-12-01
+
+- **iOS-App** (`ios-app`). Karte, Suche, Standdetails, Favoriten, Meldungen, Betreiberansichten und Touren stehen im gemeinsamen App-Code fÃ¼r iOS bereit. Die interne Simulatorversion 0.4.3 wurde mit Xcode gebaut und geprÃ¼ft. Newsletter-Status: zurÃ¼ckgestellt bis zur VerÃ¶ffentlichung.
+
+## Release 1.2.108 â€” 2026-12-01
+
+- Bugfix zur internen iOS-App. Der Routenausschnitt erscheint mit Grundkarte unmittelbar im berechneten Ergebnis. Newsletter-Status: kein eigenes Feature-Thema.
+
+## Release 1.2.109 â€” 2026-12-01
+
+- Interne ErgÃ¤nzung zu `ios-app`. Getrennte Konfiguration fÃ¼r persÃ¶nliche iPhone-Tests und serverseitige Zuordnung der unterstÃ¼tzten Links zur regulÃ¤r signierten App. Newsletter-Status weiterhin zurÃ¼ckgestellt bis zur VerÃ¶ffentlichung.
+- Bugfix fÃ¼r konsistente Umlaute in neu erzeugten Standlinks. Kein eigenes Newsletter-Thema.
+
+## Release 1.2.110 â€” 2026-12-01
+
+- Bedienkorrekturen zur internen iOS-App (`ios-app`). Navigation, Pflichtfelder, Produktauswahl, AdressÃ¼bernahme, Standortwahl und PrÃ¼fung der Standmeldung wurden Ã¼berarbeitet. Lokale Testmeldung im persÃ¶nlichen GerÃ¤tebuild. Newsletter-Status: kein eigenes Feature-Thema.
+
+## Release 1.2.111 â€” 2026-12-01
+
+- Bugfix zur internen iOS-App. Mitgelieferte Produktbilder beseitigen fehlende Zeichen in der Produktauswahl. Newsletter-Status: kein eigenes Feature-Thema.
+
+## Release 1.2.112 â€” 2026-12-01
+
+Usability-Fix der bestehenden Bewertungsanzeige: VerÃ¶ffentlichte Bewertungen zeigen ihren tatsÃ¤chlichen Eingangszeitpunkt mit Datum und Uhrzeit. Die Administration verwendet dieselbe klar beschriftete Zeitangabe. Keine neue eigenstÃ¤ndige FÃ¤higkeit oder Feature-ID; Newsletter-Status: kein eigenes Feature-Thema.
+
+## Release 1.2.113 â€” 2026-12-01 (nicht freigegebener Kandidat)
+
+- Interner, nicht freigegebener Paketkandidat mit einer leeren QA-Mountdatei. Keine ausgelieferte Funktion; Newsletter-Status: intern.
+
+## Release 1.2.114 â€” 2026-12-01
+
+- **LS-REVIEW-IDENTITY-001 â€“ BestÃ¤tigte Bewertungen:** Bewertende bestÃ¤tigen ihre E-Mail-Adresse Ã¼ber einen 24 Stunden gÃ¼ltigen Link, bevor die Bewertung zur redaktionellen PrÃ¼fung gelangt. Ã–ffentlich bleiben Name und E-Mail-Adresse verborgen. Newsletter-Status: offen.
+- Interne MissbrauchsprÃ¼fung: BestÃ¤tigte E-Mail-Adressen kÃ¶nnen zugeordnet werden; verschlÃ¼sselte IP- und zufÃ¤llige Browserkennungen werden nur innerhalb von 24 Stunden verglichen und anschlieÃŸend automatisch entfernt. Admin-Funktion, nicht Ã¶ffentlich anzukÃ¼ndigen.
+- Usability-Fix: VerÃ¶ffentlichte Bewertungen sind nach dem tatsÃ¤chlichen Eingangszeitpunkt absteigend sortiert. Additive Migration 073.
+
+## Release 1.2.115 â€” 2026-12-01
+
+- **LS-SUBMISSION-ATTRIBUTION-001 â€“ Herkunft einer Standmeldung:** Meldende kÃ¶nnen freiwillig aus kompakten, einheitlichen Antworten auswÃ¤hlen, wie sie auf Land & Stand aufmerksam geworden sind. Die Angabe wird nur intern gespeichert und in der administrativen PrÃ¼fung angezeigt. Newsletter-Status: intern, kein Ã¶ffentliches Thema.
+- Datenschutz- und ValidierungsergÃ¤nzung zur neuen freiwilligen Auswahl. Additive Migration 074.
+
+## Release 1.2.116 â€” 2026-12-01
+
+- Bugfix der bestehenden Android-Standmeldung: Die Cloudflare-PrÃ¼fung funktioniert in der nativen WebView wieder zuverlÃ¤ssig und meldet fehlgeschlagene Antworten sichtbar zurÃ¼ck.
+- Keine eigenstÃ¤ndige neue FÃ¤higkeit und keine neue Feature-ID; Newsletter-Status: kein eigenes Feature-Thema. Android 0.4.4 / versionCode 9, keine Datenbankmigration.
+
+## Release 1.2.117 â€” 2026-12-02
+
+- Usability- und Fehlerkorrekturen der Android-Standmeldung, Standortberechtigung und Navigation. Newsletter-Status: kein eigenes Feature-Thema.
+- Interne Build-Konfiguration und optionale native HerkunftsprÃ¼fung mit Migration 075. Newsletter-Status: intern.
+
+## Release 1.2.118 â€” 2026-12-02
+
+- Fehlerkorrektur bei der gerÃ¤teeigenen PrÃ¼fung von App-Formularen und bei der Zuordnung externer Links. Getrennte Staging-Konfiguration fÃ¼r GerÃ¤tetests. Newsletter-Status: kein eigenes Feature-Thema.

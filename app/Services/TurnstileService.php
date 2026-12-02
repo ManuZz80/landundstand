@@ -31,6 +31,11 @@ final class TurnstileService
 
     public static function verify(string $token, string $expectedAction): bool
     {
+        if (\App\Support\NativeRequest::$active && array_key_exists('_ls_proof', $_POST)) {
+            $valid = NativeIntegrity::verify($expectedAction);
+            \App\Support\NativeRequest::$integrityRejected = !$valid;
+            return $valid;
+        }
         $token = trim($token);
         if (!self::enabled() || $token === '') return false;
 

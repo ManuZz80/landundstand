@@ -1,7 +1,10 @@
 import * as Location from 'expo-location';
+export class LocationPermissionError extends Error {
+  constructor(public canAskAgain: boolean) { super('Standort nicht freigegeben.'); }
+}
 export async function deviceLocation(requestPermission = true): Promise<{ point: [number, number]; approximate: boolean; recent: boolean }> {
   const permission = await (requestPermission ? Location.requestForegroundPermissionsAsync() : Location.getForegroundPermissionsAsync());
-  if (permission.status !== 'granted') throw new Error('Standort nicht freigegeben. Du kannst die Berechtigung in den Android-Einstellungen ändern oder nach einem Ort suchen.');
+  if (permission.status !== 'granted') throw new LocationPermissionError(permission.canAskAgain);
   if (!await Location.hasServicesEnabledAsync()) throw new Error('Bitte aktiviere den Gerätestandort und tippe anschließend erneut auf Mein Standort.');
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {

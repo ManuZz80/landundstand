@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.118 – 2026-12-02
+
+- Geschützte native Formulare verwenden die Geräteprüfung auch bei separat konfiguriertem Website-Schutz. Bei einer fehlgeschlagenen Prüfung kann der Nutzer erneut senden.
+- Die Zuordnungsdateien verwenden das reguläre Apple-Team und das vorhandene Android-EAS-Zertifikat.
+- Das neue Staging-Buildprofil trennt Testadressen, Sitzungen, Schlüssel und Offline-Daten vom Live-Betrieb.
+
+## 1.2.117 – 2026-12-02
+
+- Android 0.4.5 (versionCode 10) übernimmt die kompaktere Standmeldung, Produktsymbole, farbige Pflichtfeldhinweise, das Anspringen fehlerhafter Eingaben und deutliche Schließen-Aktionen. Adressübernahme, PLZ-Eingabe und Kartenposition verwenden den gemeinsamen Formularablauf.
+- Standortdialoge führen bei dauerhaft verweigertem Zugriff in die Systemeinstellungen des jeweiligen Geräts. Die Cloudflare-Prüfung bleibt im Formular und verarbeitet den vom Android-WebView gemeldeten Ursprung der Bestätigung. Die Expo-Profile verwenden die bestehenden App-Kennungen und projektbezogene Signierdaten.
+- Das Webpaket enthält die bereits im Austauschordner vorbereitete optionale native Herkunftsprüfung für iOS und Android samt PHP-Abhängigkeiten. Die zugehörige bestehende Migration 075 wird separat verwaltet. Die Aktivierung erfordert die passenden Backend-Einstellungen.
+
 ## 1.2.116 – 2026-12-01
 
 - Android 0.4.4 (versionCode 9) korrigiert die Cloudflare-Turnstile-Prüfung in der nativen Standmeldung: Die WebView erlaubt nun die von Turnstile benötigten internen Dokumente, DOM-Speicher und Cookies, ohne fremde Navigationsziele freizugeben.

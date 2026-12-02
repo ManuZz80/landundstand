@@ -1,7 +1,9 @@
+import { site, hosts } from '../data/environment';
+
 export function redirectSystemPath({ path }: { path: string; initial: boolean }) {
   try {
-    const url = new URL(path, 'https://www.landundstand.de');
-    if (!['www.landundstand.de', 'landundstand.de'].includes(url.hostname) && url.protocol !== 'landundstand:') return '/profile';
+    const url = new URL(path, site);
+    if (!hosts.some(host => url.origin === 'https://' + host) && url.protocol !== 'landundstand:') return '/profile';
     const target = url.protocol === 'landundstand:' ? ('/' + url.hostname + url.pathname).replace(/^\/+/, '/') : url.pathname;
     if (target === '/' || target === '') return '/';
     if (target.includes('/massenimport')) return '/browser?url=' + encodeURIComponent(url.toString());

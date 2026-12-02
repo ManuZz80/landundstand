@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { Alert, Linking } from 'react-native';
+import { hosts } from './environment';
 import { SITE_URL } from './client';
 
 export async function externalBrowser(url: string) {
@@ -13,7 +14,7 @@ export function screenLink(path: string) { router.push({ pathname: '/screen', pa
 export async function followLink(url: string, download = false) {
   const parsed = new URL(url, SITE_URL);
   if (['mailto:', 'tel:'].includes(parsed.protocol)) { await Linking.openURL(parsed.toString()).catch(() => Alert.alert('Nicht verfügbar', 'Auf dem Gerät ist keine passende App eingerichtet.')); return; }
-  if (!['https://www.landundstand.de', 'https://landundstand.de'].includes(parsed.origin)) { await externalBrowser(parsed.toString()); return; }
+  if (!hosts.some(host => parsed.origin === 'https://' + host)) { await externalBrowser(parsed.toString()); return; }
   const path = parsed.pathname;
   if (/^\/admin(?:[/-]|$)/.test(path)) return;
   if (path === '/etiketten-generator' || path.includes('/massenimport') || path.startsWith('/angebote/')) { await externalBrowser(parsed.toString()); return; }

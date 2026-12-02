@@ -7,7 +7,7 @@ const ts = require('typescript');
 function load(name, mocks) {
   const file = path.resolve(__dirname, '../src/' + name);
   const mod = new Module(file, module); mod.paths = module.paths;
-  mod.require = id => Object.hasOwn(mocks, id) ? mocks[id] : require(id);
+  mod.require = id => Object.hasOwn(mocks, id) ? mocks[id] : Module.createRequire(file)(id);
   mod._compile(ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, file);
   return mod.exports;
 }

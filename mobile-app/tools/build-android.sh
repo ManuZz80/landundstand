@@ -13,7 +13,7 @@ if [ "$variant" = "development" ]; then
   cp app/build/outputs/apk/debug/app-debug.apk ../artifacts/land-und-stand-development.apk
 elif [ "$variant" = "apk" ]; then
   timeout --kill-after=20s 1800 bash ./gradlew assembleRelease --no-daemon --max-workers=2 -PreactNativeArchitectures=arm64-v8a,x86_64
-  cp app/build/outputs/apk/release/app-release.apk ../artifacts/land-und-stand-0.4.4.apk
+  cp app/build/outputs/apk/release/app-release.apk ../artifacts/land-und-stand-0.4.6.apk
 else
   echo "Unbekannte Variante. Verwende apk oder development." >&2
   exit 2

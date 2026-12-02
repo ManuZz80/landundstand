@@ -8,6 +8,7 @@ const source = path.resolve(__dirname, '../src/data/client.ts');
 const compiled = ts.transpileModule(fs.readFileSync(process.env.MAP_BEFORE ? path.resolve(__dirname, '../artifacts/qa/0.3.0/before-client.ts.txt') : source, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
 const mod = new Module(source, module);
 mod.paths = module.paths;
+mod.filename = source;
 mod._compile(compiled, source);
 const client = mod.exports;
 function response(data, meta = {}, status = 200) { return { ok: status === 200, status, headers: new Headers({ 'content-type': 'application/json' }), json: async () => ({ data, meta, error: null }) }; }

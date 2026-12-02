@@ -71,3 +71,7 @@ Nach jeder abgeschlossenen Änderung an Produktivdateien muss im selben Arbeitsl
 - Installation, Start und die jeweils betroffenen Funktionen auf dem Emulator ausführen, Screenshots visuell prüfen und relevante Laufzeitfehler auswerten. Ein erfolgreicher Build allein reicht nicht als Funktionsnachweis.
 - Statische Prüfungen, Unit-/Integrationstests, Emulatorprüfungen und Tests auf physischen Geräten getrennt dokumentieren. Nicht ausgeführte Prüfungen samt Gründen ausdrücklich nennen.
 - Bestehende Application-ID, Signaturschlüssel und EAS-Projektzuordnung beibehalten. Keine kostenpflichtigen Cloud-Builds oder Store-Veröffentlichung ohne gesonderten Auftrag.
+
+## Signierte EAS-Gerätebuilds
+
+Android und iOS vom selben freigegebenen GitHub-Commit aus einem temporären lokalen Checkout mit `mobile-app/tools/eas-device-build.py` bauen. Staging und Live über das Profil wählen. Beide Build-IDs, Prüfsummen, Signaturprüfung und Gerätetestergebnisse unter `mobile-app/artifacts/` festhalten. Cloud-Build und Store-Upload erfordern die ausdrückliche Freigabe.

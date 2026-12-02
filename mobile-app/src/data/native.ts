@@ -1,8 +1,10 @@
+import { storageSuffix } from './environment';
 import * as SecureStore from 'expo-secure-store';
 import { API_URL } from './client';
 
 export interface NativeNode {
   kind: 'text' | 'heading' | 'group' | 'section' | 'image' | 'link' | 'field' | 'form' | 'submit' | 'challenge' | 'position' | 'addStop' | 'removeStop';
+  integrityPlatforms?: string[];
   id?: string; text?: string; tag?: string; nodes?: NativeNode[]; url?: string; download?: boolean;
   name?: string; type?: string; label?: string; value?: string; required?: boolean; checked?: boolean;
   multiple?: boolean; maxLength?: number; minLength?: number; placeholder?: string; accept?: string;
@@ -13,7 +15,7 @@ export interface NativeNode {
 export interface NativeScreen {
   kind: 'screen' | 'redirect' | 'external' | 'message' | 'print' | 'file'; title?: string; path?: string;
   nodes?: NativeNode[]; url?: string; message?: string;
-  html?: string; mime?: string; base64?: string; ok?: boolean; error?: string; errors?: string[];
+  html?: string; mime?: string; base64?: string; ok?: boolean; error?: string; errors?: string[]; fieldErrors?: Record<string, string>;
 }
 export interface OperatorProfile { stands:{name:string;slug:string;role:'owner'|'co_operator';status:string}[];newsletter:boolean }
 let operator:OperatorProfile|null=null;
@@ -21,12 +23,12 @@ const listeners=new Set<()=>void>();
 export const operatorSnapshot=()=>operator;
 export const subscribeOperator=(listener:()=>void)=>{listeners.add(listener);return ()=>{listeners.delete(listener);};};
 function updateOperator(value:OperatorProfile|null){if(JSON.stringify(operator)!==JSON.stringify(value)){operator=value;listeners.forEach(listener=>listener());}}
-export interface NativeResponse<T = NativeScreen> { data: T; meta: { session: string; csrf: string; status: number; operator?:OperatorProfile|null }; error?: { message: string } | null }
+export interface NativeResponse<T = NativeScreen> { data: T; meta: { session: string; csrf: string; status: number; integrityRejected?: boolean; operator?:OperatorProfile|null }; error?: { message: string } | null }
 export interface Upload { uri: string; name: string; type: string }
 export type FormValues = Record<string, string | string[] | Upload[]>;
 let csrf = '';
 let tail: Promise<unknown> = Promise.resolve();
-const SESSION_KEY = 'landstand.native.session.v1';
+const SESSION_KEY = 'landstand.native.session.v1' + storageSuffix;
 
 export function nativeRequest<T = NativeScreen>(path: string, values?: FormValues, progress?: (percent: number) => void): Promise<NativeResponse<T>> {
   const operation = tail.catch(() => undefined).then(() => send<T>(path, values, progress));

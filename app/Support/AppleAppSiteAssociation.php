@@ -6,6 +6,7 @@ namespace App\Support;
 
 final class AppleAppSiteAssociation
 {
+    private const PREFIX = 'PQGQWNT8Z5';
     public const PATH = '/.well-known/apple-app-site-association';
 
     public static function send(string $method): void
@@ -17,8 +18,8 @@ final class AppleAppSiteAssociation
             return;
         }
 
-        $prefix = Env::get('IOS_APP_ID_PREFIX', '');
-        if (!preg_match('/^[A-Z0-9]{10}$/D', $prefix)) {
+        $configured = trim(Env::get('IOS_APP_ID_PREFIX', '') ?? '');
+        if ($configured !== '' && $configured !== self::PREFIX) {
             http_response_code(503);
             header('Cache-Control: no-store');
             return;
@@ -47,7 +48,7 @@ final class AppleAppSiteAssociation
         }
 
         echo json_encode(['applinks' => ['details' => [[
-            'appIDs' => [$prefix . '.de.landundstand.app'],
+            'appIDs' => [self::PREFIX . '.de.landundstand.app'],
             'components' => $components,
         ]]]], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
     }

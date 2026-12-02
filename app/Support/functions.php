@@ -18,7 +18,11 @@ function csrf_field(): string
 
 function turnstile_widget(string $action, string $variant = 'default'): string
 {
-    if (!TurnstileService::enabled() || !preg_match('/^[a-z0-9_-]{1,32}$/', $action)) return '';
+    if (!preg_match('/^[a-z0-9_-]{1,32}$/', $action)) return '';
+    if (\App\Support\NativeRequest::$active) {
+        return '<div data-turnstile-lazy data-action="' . e($action) . '"></div>';
+    }
+    if (!TurnstileService::enabled()) return '';
     if ($variant === 'follow') {
         return '<div class="turnstile-field turnstile-field--follow" data-turnstile-lazy data-sitekey="' . e(TurnstileService::siteKey()) . '" data-action="' . e($action) . '"><div class="turnstile-follow-row"><button class="button primary turnstile-start" type="button" data-turnstile-start>Kurz bestätigen</button><div class="turnstile-widget" data-turnstile-container hidden></div><span class="turnstile-cloudflare-logo" data-turnstile-brand aria-hidden="true"><img src="/assets/brand/cloudflare-logo.png" alt="" width="82" height="25"></span></div><p class="turnstile-status muted" data-turnstile-status aria-live="polite">Schutz vor automatisierten Eingaben mit Cloudflare</p><noscript>Bitte aktiviere JavaScript, um die Sicherheitsprüfung abzuschließen.</noscript></div>';
     }
