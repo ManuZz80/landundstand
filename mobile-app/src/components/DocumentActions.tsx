@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Alert, Image, Text, View } from 'react-native';
+import { Alert, Image, Platform, Text, View } from 'react-native';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import * as Print from 'expo-print';
@@ -39,7 +39,9 @@ function DocumentResource({ source }: { source: DocumentSource }) {
   const action = async (mode: 'save' | 'share' | 'print') => {
     if (!file || busy) return; setBusy(true);
     try {
-      if (mode === 'share') await Sharing.shareAsync(file.uri, { mimeType: file.mime, dialogTitle: 'Datei teilen oder in einer App öffnen' });
+      if (mode === 'share' || (mode === 'save' && Platform.OS === 'ios')) {
+        await Sharing.shareAsync(file.uri, { mimeType: file.mime, dialogTitle: 'Datei teilen oder in einer App öffnen' });
+      }
       else if (mode === 'print') {
         if (file.mime === 'application/pdf') await Print.printAsync({ uri: file.uri });
         else { const image = await FileSystem.readAsStringAsync(file.uri, { encoding: FileSystem.EncodingType.Base64 }); await Print.printAsync({ html: '<html><body><img style="max-width:100%" src="data:' + file.mime + ';base64,' + image + '"></body></html>' }); }

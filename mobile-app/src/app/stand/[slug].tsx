@@ -1,5 +1,6 @@
+import { standNavigationUrl } from '../../data/navigation';
 import { useCallback } from 'react';
-import { Alert, Image, Platform, ScrollView, Share, Text, View } from 'react-native';
+import { Alert, Image, ScrollView, Share, Text, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, Status, openLink } from '../../components/common';
@@ -19,7 +20,7 @@ export default function DetailScreen() {
   const retry = resource.retry;
   useFocusEffect(useCallback(() => { retry(); }, [retry]));
   const stand = resource.data?.data;
-  const navigate = (latitude: number, longitude: number) => void openLink(Platform.OS === 'android' ? 'geo:' + latitude + ',' + longitude + '?q=' + latitude + ',' + longitude : 'https://maps.apple.com/?daddr=' + latitude + ',' + longitude);
+  const navigate = (latitude: number, longitude: number) => void openLink(standNavigationUrl([longitude, latitude]));
   return <SafeAreaView edges={['bottom', 'left', 'right']} style={ui.screen}><ScrollView contentContainerStyle={[ui.content, { gap: 8 }]}><Status {...resource}/>{stand && <>
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Text accessibilityRole="header" style={[ui.title, { flex: 1 }]}>{stand.name}</Text><StandFavorite stand={stand}/></View><StandRouteAction stand={stand}/><Text style={ui.muted}>{stand.sale_type_label} · {stand.postal_code} {stand.locality}</Text>
     <Text style={ui.body}>{stand.operation_label}{stand.verified ? ' · Verifiziert' : ''}</Text>{stand.freshly_restocked && <Text style={ui.heading}>Frisch aufgefüllt!</Text>}

@@ -1,3 +1,4 @@
+import { canUseNativeProof, protectedRequest } from '../security/nativeIntegrity';
 import { useState } from 'react';
 import { Alert, Text, View } from 'react-native';
 import { flatten, initialValues, nativeRequest, type FormValues, type NativeNode, type NativeResponse } from '../data/native';
@@ -18,6 +19,8 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState('');
   const change = (patch: Partial<FormValues>) => setValues(current => { const next = { ...current, ...patch }; for (const key of Object.keys(next)) if (next[key] === undefined) delete next[key]; if (patch.provider_type_id !== undefined) next.sale_type = 'stand'; return next as FormValues; });
+  const challenge = fields.find(field => field.kind === 'challenge');
+  const nativeProof = !!challenge && canUseNativeProof(challenge.integrityPlatforms || []);
   const submit = async (button?: NativeNode) => {
     if (busy) return;
     const active = formFields(nodes, values, count);
@@ -31,7 +34,7 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
       if (field.type === 'time' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) { setError(field.label + ': Bitte die Uhrzeit als HH:MM eingeben.'); return; }
       if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) { setError(field.label + ': Bitte eine vollständige E-Mail-Adresse eingeben.'); return; }
     }
-    if (fields.some(field => field.kind === 'challenge') && !values['cf-turnstile-response']) { setError('Bitte schließe die kurze Prüfung ab.'); return; }
+    if (challenge && !nativeProof && !values['cf-turnstile-response']) { setError('Bitte schließe die kurze Prüfung ab.'); return; }
     const data: FormValues = {};
     for (const field of active) { const name = field.name!; if (!name.startsWith('_native_') && values[name] !== undefined) data[name] = values[name]; }
     if (values['cf-turnstile-response']) data['cf-turnstile-response'] = values['cf-turnstile-response'];
@@ -43,7 +46,7 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
       if (node.method === 'GET') {
         const query = new URLSearchParams(); Object.entries(data).forEach(([key, value]) => { if (typeof value === 'string') query.append(key, value); });
         result = await nativeRequest(path.split('?')[0] + '?' + query.toString());
-      } else result = await nativeRequest(path, data, setProgress);
+      } else result = nativeProof && challenge?.action ? await protectedRequest(path, challenge.action, data, setProgress) : await nativeRequest(path, data, setProgress);
       change({ 'cf-turnstile-response': undefined });
       if (result.meta.status >= 400 || result.data.ok === false || result.data.error) {
         setError(result.data.message || result.data.error || result.data.errors?.join('\n') || 'Bitte überprüfe deine Angaben. Die Änderung wurde nicht bestätigt.');
@@ -58,7 +61,7 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
   return <View style={ui.panel}>{error && <Text accessibilityRole="alert" style={ui.body}>{error}</Text>}<NativeNodes nodes={nodes} context={{ complete, visible: item => visible(item, values, nodes, count), field: item => {
     if (item.kind === 'field') return <NativeField node={item} values={values} all={nodes} change={change}/>;
     if (item.kind === 'submit') return <Button title={busy ? 'Wird gesendet …' : item.text || 'Speichern'} disabled={busy} onPress={() => confirm(item)}/>;
-    if (item.kind === 'challenge') return <Challenge action={item.action!} value={String(values['cf-turnstile-response'] || '')} onChange={value => change({ 'cf-turnstile-response': value })}/>;
+    if (item.kind === 'challenge') return nativeProof ? null : <Challenge action={item.action!} value={String(values['cf-turnstile-response'] || '')} onChange={value => change({ 'cf-turnstile-response': value })}/>;
     if (item.kind === 'position') return <PositionInput values={values} prefix={item.prefix} change={change}/>;
     if (item.kind === 'addStop') return <Button title="Weiteren Verkaufsort hinzufügen" secondary disabled={count >= Math.max(...fields.map(field => field.routeIndex ?? -1)) + 1} onPress={() => setCount(value => value + 1)}/>;
     if (item.kind === 'removeStop') return <Button title="Verkaufsort entfernen" secondary onPress={() => { const index = item.routeIndex!; setValues(current => { const next = { ...current }; for (const key of Object.keys(next)) { const match = key.match(/^route_stops\[(\d+)\](.*)$/); if (match && Number(match[1]) >= index) { const replacement = current['route_stops[' + (Number(match[1]) + 1) + ']' + match[2]]; next[key] = replacement || ''; } } return next; }); setCount(value => Math.max(1, value - 1)); }}/ >;

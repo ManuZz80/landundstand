@@ -4,9 +4,11 @@
     "type": "project",
     "license": "proprietary",
     "require": {
-        "ext-dom": "*",
         "php": "^8.5",
-        "endroid/qr-code": "^6.0"
+        "ext-dom": "*",
+        "endroid/qr-code": "^6.0",
+        "google/auth": "^1.55",
+        "jewei/app-attest-php": "^1.0"
     },
     "scripts": {
         "check:design": "php tools/check-design-system.php"

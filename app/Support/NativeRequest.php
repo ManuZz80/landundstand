@@ -7,6 +7,7 @@ namespace App\Support;
 final class NativeRequest
 {
     public static bool $active = false;
+    public static bool $integrityRejected = false;
     public static string $target = '/';
 
     public static function prepareSession(): void
@@ -24,7 +25,7 @@ final class NativeRequest
         if (strlen($target) > 2000 || !str_starts_with($target, '/') || str_starts_with($target, '//') || preg_match('/[\\\\\x00-\x20]/', $target)) return false;
         $path = (string) parse_url($target, PHP_URL_PATH);
         if (preg_match('#^/(admin|admin-zugang|webhooks|api/v1)(/|$)#', $path) || str_contains($path, '/massenimport')) return false;
-        return in_array($path, ['/', '/neuigkeiten', '/saisonkalender', '/routenplaner', '/stand-des-monats', '/funktionen', '/stand-melden', '/stand-melden/erfolg', '/betreiber-login', '/newsletter', '/markenmaterial', '/stand-verifizieren', '/kontakt', '/fehler-melden', '/fuer-anbieter', '/ueber-uns', '/fragen-und-antworten', '/rechtliches', '/api/routenplan', '/api/geocode', '/api/reverse-geocode', '/angebote/a5-aufsteller', '/angebote/a6-aufsteller'], true)
+        return in_array($path, ['/native-integrity/challenge', '/', '/neuigkeiten', '/saisonkalender', '/routenplaner', '/stand-des-monats', '/funktionen', '/stand-melden', '/stand-melden/erfolg', '/betreiber-login', '/newsletter', '/markenmaterial', '/stand-verifizieren', '/kontakt', '/fehler-melden', '/fuer-anbieter', '/ueber-uns', '/fragen-und-antworten', '/rechtliches', '/api/routenplan', '/api/geocode', '/api/reverse-geocode', '/angebote/a5-aufsteller', '/angebote/a6-aufsteller'], true)
             || preg_match('#^/stand/(?:[a-z0-9-]+|id/[A-Z0-9]{26})(?:/(?:aktualisieren|melden|folgen|bewerten|bewertungen(?:/melden)?|kontakt|neuigkeiten/\d+/like|verwalten(?:/[a-z0-9/-]+)?))?$#D', $path) === 1
             || preg_match('#^/stand/[a-z0-9-]+/verwalten/(?:wero-qr\.webp|social/bild/(?:gallery|upload)/\d+\.(?:png|webp))$#D', $path) === 1
             || preg_match('#^/(?:bestaetigen|doppelmeldung|stand-verifizieren|stand-aktualisierung/bestaetigen|betreiber/(?:anmelden|einladung)|folgen/(?:bestaetigen|abmelden)|newsletter/(?:bestaetigen|abmelden)|betreiber-newsletter/abmelden)/[a-f0-9]{64}$#D', $path) === 1
@@ -55,6 +56,16 @@ final class NativeRequest
         $_SERVER['QUERY_STRING'] = (string) parse_url($target, PHP_URL_QUERY);
         $_SERVER['HTTP_ACCEPT'] = 'application/json';
         ob_start([self::class, 'finish']);
+        if ($target === '/native-integrity/challenge') {
+            try {
+                if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') throw new \DomainException();
+                echo json_encode(\App\Services\NativeIntegrity::challenge(), JSON_THROW_ON_ERROR);
+            } catch (\Throwable) {
+                http_response_code(403);
+                echo json_encode(['error' => 'Sicherheitsprüfung vorübergehend nicht verfügbar. Bitte erneut versuchen.']);
+            }
+            exit;
+        }
     }
 
     public static function finish(string $body): string
@@ -84,6 +95,6 @@ final class NativeRequest
                 $data = $body !== '' ? NativeScreen::fromHtml($body, 'Land & Stand', self::$target) : ['kind' => 'message', 'message' => match ($status) { 403, 419 => 'Die Sitzung ist abgelaufen. Bitte lade die Ansicht erneut.', 429 => 'Bitte warte einen Moment und versuche es erneut.', default => $status >= 400 ? 'Die Anfrage konnte nicht verarbeitet werden.' : 'Gespeichert.' }];
             }
         }
-        return json_encode(['data' => $data, 'meta' => ['session' => session_id(), 'csrf' => Csrf::token(), 'status' => $status, 'operator' => OperatorAuth::profile()], 'error' => null], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+        return json_encode(['data' => $data, 'meta' => ['session' => session_id(), 'csrf' => Csrf::token(), 'status' => $status, 'integrityRejected' => self::$integrityRejected, 'operator' => OperatorAuth::profile()], 'error' => null], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
     }
 }
