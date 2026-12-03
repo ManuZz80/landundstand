@@ -68,3 +68,23 @@ test('third-party stand reports require the complete operator contact from web r
   assert.ok(submissionIssue(phone, { ownership: 'found', operator_phone: '123ab45' }));
   assert.equal(submissionIssue(phone, { ownership: 'found', operator_phone: '+49 (30) 123456' }), undefined);
 });
+
+test('editorial screens on previous and current servers retain only the requested disclosure content', () => {
+  const { editorialNodes } = load('data/editorialPresentation.ts', {});
+  const text = text => ({kind:'text',text});
+  const h = (text, tag) => ({kind:'heading',text,tag});
+  const p = value => ({kind:'group',tag:'p',nodes:[text(value)]});
+  const article = nodes => ({kind:'group',tag:'article',nodes});
+  for (const legacy of [true,false]) {
+    const heading=(t,g)=>h(t,legacy?undefined:g);
+    const faq=article([heading('Häufige Fragen und Antworten','h1'),p('Intro'),heading('Fragen zur Suche','h2'),heading('Wo?','h3'),p('Antwort')]);
+    const out=editorialNodes('/fragen-und-antworten',[faq])[0].nodes;
+    assert.equal(out[2].kind,'heading'); assert.deepEqual(out[3].nodes,[p('Antwort')]);
+    assert.equal(out[3].kind,'section');
+    const provider=article([heading('Mach deinen Verkaufsstand sichtbar','h1'),heading('Erster Abschnitt','h2'),p('Text'),{kind:'group',tag:'section',nodes:[heading('Kontakt','h2'),p('Inhalt')]}]);
+    const items=editorialNodes('/fuer-anbieter',[provider])[0].nodes;
+    assert.deepEqual(items.map(n=>n.kind),['heading','section','section']);
+    const about=article([{kind:'group',tag:'span',nodes:[text('01')]},heading('Projektstart','h3'),p('2026')]);
+    assert.equal(editorialNodes('/ueber-uns',[about])[0].nodes.length,2);
+  }
+});

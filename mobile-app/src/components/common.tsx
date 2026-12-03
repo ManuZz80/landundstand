@@ -8,7 +8,7 @@ export function Button({ title, onPress, secondary = false, cancel = false, acce
   return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={({ pressed }) => [styles.button, compact && { paddingHorizontal: 6, paddingVertical: 10 }, secondary && styles.secondary, cancel && styles.cancel, (pressed || disabled) && { opacity: 0.65 }]}><Text style={[styles.buttonText, compact && { fontSize: 14 }, secondary && { color: colors.primary }, cancel && { color: colors.surface }]}>{title}</Text></Pressable>;
 }
 export const ScrollToControl = createContext<(control: ComponentRef<typeof View>) => void>(() => {});
-export function Page({ title, children }: { title: string; children: ReactNode }) {
+export function Page({ title, children, showTitle = true }: { title: string; showTitle?: boolean; children: ReactNode }) {
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const reveal = (control: ComponentRef<typeof View>) => {
     const inner = scroll.current?.getInnerViewRef();
@@ -17,7 +17,7 @@ export function Page({ title, children }: { title: string; children: ReactNode }
   const inTabs = useSegments()[0] === '(tabs)';
   return <SafeAreaView style={ui.screen} edges={inTabs ? ['top', 'left', 'right'] : ['bottom', 'left', 'right']}>
     {inTabs && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 4 }}><Text accessibilityRole="header" style={[ui.title, { flex: 1 }]}>{title}</Text><MoreAccess/></View>}
-    <ScrollToControl.Provider value={reveal}><ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={ui.content}>{!inTabs && title !== 'Mehr' && <Text accessibilityRole="header" style={ui.title}>{title}</Text>}{children}</ScrollView></ScrollToControl.Provider>
+    <ScrollToControl.Provider value={reveal}><ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={ui.content}>{!inTabs && showTitle && title !== 'Mehr' && <Text accessibilityRole="header" style={ui.title}>{title}</Text>}{children}</ScrollView></ScrollToControl.Provider>
   </SafeAreaView>;
 }
 export function Brand() { return <View style={styles.brand}><Image source={require('../../assets/icon.png')} style={styles.icon} accessibilityLabel="Land & Stand"/><View style={{ flex: 1 }}><Text style={styles.brandName}>Land & Stand</Text><Text style={ui.muted}>Gutes vom Wegesrand</Text></View><MoreAccess/></View>; }

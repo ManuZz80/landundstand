@@ -1,6 +1,16 @@
 # Entwicklungsfortschritt
 
-## Aktueller Fortsetzungspunkt – 01.12.2026: Release 1.2.116 / Android 0.4.4
+## Vorgemerkt für den nächsten App-Build
+
+- [ ] Native E-Mail-Autofill-Kennzeichnung für iOS und Android umgesetzt. Persönlicher Gerätetest ausstehend. Beim Antippen des E-Mail-Felds soll eine häufig verwendete Adresse zur Auswahl stehen, sofern das Gerät einen passenden Vorschlag bereitstellt. Antippen übernimmt die Adresse ins Feld. Auf iPhone und Android jeweils mit eingerichtetem Autofill prüfen.
+
+## Aktueller Fortsetzungspunkt – 02.12.2026: Android 0.4.5 (versionCode 10)
+
+- Standmeldung, Produktsymbole, Fehlerfokus, Schließen-Aktionen und Menü verwenden den gemeinsamen Stand von Android und iOS. Der Standortdialog öffnet die passenden Systemeinstellungen.
+- Die EAS-Profile und die Einrichtung des bestehenden Signiermaterials sind in [docs/EAS_LINKING.md](docs/EAS_LINKING.md) beschrieben.
+- Android-Testnachweise stehen in [artifacts/qa/0.4.5/emulator](artifacts/qa/0.4.5/emulator).
+
+## Stand – 01.12.2026: Release 1.2.116 / Android 0.4.4
 
 - Cloudflare Turnstile in der nativen Standmeldung korrigiert: benötigte `about:`-Dokumente, DOM-Speicher und Cookies sind verfügbar; Navigation bleibt auf API-Host und `challenges.cloudflare.com` begrenzt.
 - Leere Challenge-Antworten zeigen den vorhandenen Fehlerzustand. Zwei neue Regressionstests sichern erlaubte und gesperrte WebView-Ziele sowie die erforderlichen Einstellungen.

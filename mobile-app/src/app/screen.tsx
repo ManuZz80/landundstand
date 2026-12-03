@@ -9,6 +9,7 @@ import { externalBrowser } from '../data/links';
 import { finishLogin } from '../data/magicLink';
 import { ui } from '../theme';
 
+import { editorialNodes, isEditorialPage } from '../data/editorialPresentation';
 import { submissionNodes } from '../data/submissionPresentation';
 
 export default function Screen({initialPath}:{initialPath?:string}={}) {
@@ -49,7 +50,7 @@ export default function Screen({initialPath}:{initialPath?:string}={}) {
     const source = screen?.nodes || [];
     return screen?.path?.split(/[?#]/)[0] === '/stand-melden'
       ? submissionNodes(source, screen.title || 'Verkaufsstand melden')
-      : source;
+      : editorialNodes(screen?.path || '', source);
   }, [screen]);
-  return <Page title={screen?.title || 'Land & Stand'}><Stack.Screen options={{ title: screen?.title || 'Land & Stand' }}/><Status loading={loading} error={error} retry={() => void load(screen?.path || path)}/>{!loading && screen?.kind === 'screen' && <NativeNodes key={revision} nodes={nodes} context={{ complete }}/ >}{!loading && screen?.kind === 'print' && <DocumentActions source={{ html: screen.html, name: 'Land-und-Stand-Zahlungsschild.pdf' }}/ >}{!loading && screen?.kind === 'file' && <DocumentActions source={{ base64: screen.base64, mime: screen.mime }}/ >}{screen?.kind === 'external' && <View style={ui.panel}><Text style={ui.body}>Dieses Angebot öffnet sich im Browser.</Text><Button title="Im Browser öffnen" onPress={() => void externalBrowser(screen.url!)}/></View>}{screen?.kind === 'message' && <View style={ui.panel}><Text accessibilityLiveRegion="polite" style={ui.body}>{screen.message}</Text><Button title="Zurück zur Übersicht" secondary onPress={() => void load(path)}/></View>}</Page>;
+  return <Page title={screen?.title || 'Land & Stand'} showTitle={!(screen?.kind === 'screen' && isEditorialPage(screen.path))}><Stack.Screen options={{ title: screen?.title || 'Land & Stand' }}/><Status loading={loading} error={error} retry={() => void load(screen?.path || path)}/>{!loading && screen?.kind === 'screen' && <NativeNodes key={revision} nodes={nodes} context={{ complete, editorial: isEditorialPage(screen.path) }}/ >}{!loading && screen?.kind === 'print' && <DocumentActions source={{ html: screen.html, name: 'Land-und-Stand-Zahlungsschild.pdf' }}/ >}{!loading && screen?.kind === 'file' && <DocumentActions source={{ base64: screen.base64, mime: screen.mime }}/ >}{screen?.kind === 'external' && <View style={ui.panel}><Text style={ui.body}>Dieses Angebot öffnet sich im Browser.</Text><Button title="Im Browser öffnen" onPress={() => void externalBrowser(screen.url!)}/></View>}{screen?.kind === 'message' && <View style={ui.panel}><Text accessibilityLiveRegion="polite" style={ui.body}>{screen.message}</Text><Button title="Zurück zur Übersicht" secondary onPress={() => void load(path)}/></View>}</Page>;
 }

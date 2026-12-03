@@ -1,6 +1,16 @@
 import { StyleSheet } from 'react-native';
 export const colors = { primary: '#285743', dark: '#17382c', meadow: '#7CB342', cream: '#f7f3e8', surface: '#ffffff', background: '#fbfcfa', border: '#d4ddd7', ink: '#1f2b25', muted: '#5d6a63', rust: '#a94e2a', pale: '#e6f0e9' };
 export const ui = StyleSheet.create({
+  editorialTopic: { borderLeftWidth: 3, borderLeftColor: colors.primary, backgroundColor: '#f5f8f3' },
+  darkCard: { backgroundColor: colors.dark, borderColor: '#d8b84d' },
+  darkEyebrow: { color: '#f5cf4c', backgroundColor: colors.dark },
+  lightBody: { color: colors.surface },
+  bugfixCard: { backgroundColor: '#f7f3e9', borderColor: '#d7cda9' },
+  usabilityCard: { backgroundColor: '#f2f7ef', borderColor: '#bfd1b8' },
+  editorialHeading: { fontSize: 21, lineHeight: 27, fontWeight: '700', color: colors.primary, fontFamily: 'serif' },
+  editorialLabel: { alignSelf: 'flex-start', color: colors.dark, backgroundColor: colors.pale, fontWeight: '700', paddingHorizontal: 9, paddingVertical: 3, borderRadius: 6 },
+  editorialHighlight: { backgroundColor: colors.cream, borderLeftWidth: 3, borderLeftColor: colors.primary },
+  infoIcon: { color: colors.primary, borderColor: colors.primary, borderWidth: 2, borderRadius: 12, width: 24, height: 24, lineHeight: 20, textAlign: 'center', fontWeight: 'bold' },
   compactPanel: { padding: 12, gap: 8, borderWidth: 1, borderColor: colors.border, borderRadius: 12, backgroundColor: colors.surface },
   actionRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
   actionText: { fontSize: 14, lineHeight: 20, fontWeight: '700', color: colors.primary },

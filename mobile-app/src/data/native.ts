@@ -5,7 +5,7 @@ import { API_URL } from './client';
 export interface NativeNode {
   kind: 'text' | 'heading' | 'group' | 'section' | 'image' | 'link' | 'field' | 'form' | 'submit' | 'challenge' | 'position' | 'addStop' | 'removeStop';
   integrityPlatforms?: string[];
-  id?: string; text?: string; tag?: string; nodes?: NativeNode[]; url?: string; download?: boolean;
+  classes?: string; id?: string; text?: string; tag?: string; nodes?: NativeNode[]; url?: string; download?: boolean;
   name?: string; type?: string; label?: string; value?: string; required?: boolean; checked?: boolean;
   multiple?: boolean; maxLength?: number; minLength?: number; placeholder?: string; accept?: string;
   options?: { value: string; label: string; provider?: string; allowedProviders?: string; privateUnavailable?: boolean }[];
