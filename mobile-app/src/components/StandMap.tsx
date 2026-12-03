@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Camera, GeoJSONSource, Layer, Map, Marker, type CameraRef, type MapRef } from '@maplibre/maplibre-react-native';
+import { Camera, GeoJSONSource, Layer, Map, Marker, ViewAnnotation, type CameraRef, type MapRef } from '@maplibre/maplibre-react-native';
 import { deviceLocation } from '../data/deviceLocation';
 import { router } from 'expo-router';
 import { markers, type MarkerGroup } from '../data/markers';
@@ -60,6 +60,8 @@ export function StandMap() {
     lastSearchOrigin.current = searchKey;
     void camera.current?.setStop({ center: [originLongitude, originLatitude], zoom: 10, duration: 600 }).catch(() => setLocationNotice('Der Suchort konnte noch nicht zentriert werden.'));
   }, [ready, searchKey, originLatitude, originLongitude]);
+  // Android draws ViewAnnotation into the map renderer instead of moving a sibling view on each frame.
+  const StandPin = Platform.OS === 'android' ? ViewAnnotation : Marker;
   const groups = useMemo(() => markers.groups(stands.data?.data || []), [stands.data]);
   const activeStyle = mapStyle.data || overviewStyle;
   const topLayer = activeStyle.layers.at(-1)?.id;
@@ -99,13 +101,13 @@ export function StandMap() {
           <Layer id="brandenburg-area" afterId={topLayer} minzoom={0} maxzoom={24} type="fill" paint={{ 'fill-color': '#2E7D32', 'fill-opacity': 0.055 }}/>
           <Layer id="brandenburg-outline" afterId="brandenburg-area" minzoom={0} maxzoom={24} type="line" paint={{ 'line-color': '#D96F4A', 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 2, 10, 4], 'line-opacity': 0.95 }}/>
         </GeoJSONSource>}
-        {ready && groups.map(item => <Marker key={item.key} id={'stand-' + item.key} lngLat={[item.longitude, item.latitude]} onPress={() => {
+        {ready && groups.map(item => <StandPin key={item.key + ':' + item.operation + ':' + item.label} id={'stand-' + item.key} lngLat={[item.longitude, item.latitude]} onPress={() => {
           if (item.entries.length === 1) setSelected(item.entries[0]!.item); else setGroup(item);
         }}><View collapsable={false} accessibilityLabel={item.entries.length > 1 ? item.entries.length + ' Verkaufsstellen an diesem Ort' : item.entries[0]!.item.name} style={[styles.marker, { backgroundColor: item.operation === 'closed' ? markers.presentation.closed.color : markers.presentation.regular.color }]}>
           {item.operation === 'mixed' && <View style={[StyleSheet.absoluteFill, { flexDirection: 'row' }]}><View style={{ flex: 1 }}/><View style={{ flex: 1, backgroundColor: markers.presentation.closed.color }}/></View>}
           {item.label === '●' ? <View style={styles.markerDot}/> : <Text style={styles.markerCount}>{item.label}</Text>}
-        </View></Marker>)}
-        {ready && gpsPosition && <Marker id="my-location" lngLat={gpsPosition} pointerEvents="none"><View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 3, borderColor: '#ffffff', backgroundColor: '#2467a6' }}/></Marker>}
+        </View></StandPin>)}
+        {ready && gpsPosition && <GeoJSONSource id="my-location" data={{ type: 'Point', coordinates: gpsPosition }}><Layer id="gps-dot" type="circle" paint={{ 'circle-radius': 7, 'circle-color': '#2467a6', 'circle-stroke-width': 3, 'circle-stroke-color': '#ffffff' }}/></GeoJSONSource>}
       </Map>}
       {(stands.loading || config.loading || (config.data && mapStyle.loading)) && <View style={styles.spinner}><ActivityIndicator color={colors.primary} accessibilityLabel="Stände werden geladen"/></View>}
       {!mapStyle.data && !mapStyle.loading && <View style={styles.notice}><Status {...(config.error ? config : mapStyle)}/></View>}
@@ -119,4 +121,4 @@ export function StandMap() {
     <Modal visible={Boolean(selected)} transparent animationType="slide" onRequestClose={() => setSelected(null)}><View style={styles.backdrop}><Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel="Zurück zur Karte" onPress={() => setSelected(null)}/><SafeAreaView style={styles.sheet} edges={['bottom', 'left', 'right']}><ScrollView contentContainerStyle={ui.content}>{selected && <StandCard stand={selected} onOpen={() => setSelected(null)}/>}<Button title="Zurück zur Karte" secondary onPress={() => setSelected(null)}/></ScrollView></SafeAreaView></View></Modal>
   </SafeAreaView>;
 }
-const styles = StyleSheet.create({ marker: { width: 44, height: 44, borderRadius: 22, borderWidth: 3, borderColor: '#ffffff', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }, markerDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#ffffff' }, markerCount: { color: '#ffffff', fontSize: 14, fontWeight: '900', textAlign: 'center' }, map: { flex: 1, minHeight: 120, backgroundColor: colors.pale }, toolbar: { flexDirection: 'row', flexWrap: 'wrap', padding: 12, gap: 12 }, footer: { padding: 12, gap: 8, backgroundColor: colors.surface }, spinner: { position: 'absolute', top: 12, right: 12, backgroundColor: colors.surface, borderRadius: 24, padding: 12 }, notice: { position: 'absolute', top: 12, left: 12, right: 12 }, backdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: '#00000055' }, sheet: { backgroundColor: colors.background, maxHeight: '75%', borderTopLeftRadius: 20, borderTopRightRadius: 20 } });
+const styles = StyleSheet.create({ marker: { width: 44, height: 44, borderRadius: 22, borderWidth: 3, borderColor: '#ffffff', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }, markerDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#ffffff' }, markerCount: { color: '#ffffff', fontSize: 14, fontWeight: '900', textAlign: 'center' }, map: { flex: 1, overflow: 'hidden', minHeight: 120, backgroundColor: colors.pale }, toolbar: { flexDirection: 'row', flexWrap: 'wrap', padding: 12, gap: 12 }, footer: { padding: 12, gap: 8, backgroundColor: colors.surface }, spinner: { position: 'absolute', top: 12, right: 12, backgroundColor: colors.surface, borderRadius: 24, padding: 12 }, notice: { position: 'absolute', top: 12, left: 12, right: 12 }, backdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: '#00000055' }, sheet: { backgroundColor: colors.background, maxHeight: '75%', borderTopLeftRadius: 20, borderTopRightRadius: 20 } });

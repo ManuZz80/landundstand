@@ -39,7 +39,12 @@ export function editorialNodes(path: string, nodes: NativeNode[]): NativeNode[] 
   if (!morePaths.has(page)) return nodes;
   let foundTitle = false;
   function visit(node: NativeNode): NativeNode {
-    if (node.kind === 'form') return node;
+    if (node.kind === 'form' && page !== '/fehler-melden') return node;
+    if (page === '/fehler-melden' && node.classes?.split(' ').includes('bug-screenshot-upload')) {
+      const field = node.nodes?.find(n => n.kind === 'field' && n.type === 'file');
+      if (field) return { ...node, nodes: [{ ...field, label: 'Screenshot (optional)' },
+        ...(node.nodes || []).filter(n => n.id === 'bug-screenshot-help')] };
+    }
     if (node.text) {
       // Older web releases still deliver these editorial compounds.
       node = { ...node, text: node.text.replace(/Land-(?:&|und)-Stand-(Werbematerials?|Vorlagen|Anbieter|Material|Suchseite|Newsletter|Hinweis|Adresse|Affiliate-Link|Karte|Aufklebers)\b/g, '$1 von Land & Stand') };
@@ -50,6 +55,21 @@ export function editorialNodes(path: string, nodes: NativeNode[]): NativeNode[] 
     }
     if (!node.nodes) return node;
     let children = node.nodes.map(visit);
+    if (node.classes?.split(' ').includes('intro') && (page === '/newsletter' || page === '/fehler-melden')) {
+      children.push({ kind: 'text', text: page === '/newsletter'
+        ? 'Für die Anmeldung benötigen wir deine E-Mail-Adresse und deine Zustimmung zum Newsletter-Versand.'
+        : 'Betreff, Beschreibung und Zustimmung zum Datenschutz sind Pflichtfelder. Screenshot und E-Mail-Adresse sind freiwillig.' });
+    }
+    if (page === '/markenmaterial') {
+      const title = children.find(n => n.kind === 'heading' && n.tag === 'h2');
+      if (title && (node.tag === 'article' || node.tag === 'section') && !children.some(n => n.tag === 'h1')) {
+        return disclosure({ ...title, id: node.id || title.id }, children.filter(n => n !== title));
+      }
+      if (children.some(n => n.tag === 'h1')) {
+        // Keep the individual PDF headings accessible at the same level as the other topics.
+        children = topics(children.flatMap(n => n.classes?.split(' ').includes('material-grid') ? n.nodes || [] : [n]), false);
+      }
+    }
     if (node.tag === 'article' && page === '/funktionen') {
       const label = textOf(children[0] || node);
       if (['Usability-Fix', 'Bugfixing', 'Feature'].includes(label)) node = { ...node, classes: 'platform-news-item ' + label };

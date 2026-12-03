@@ -139,7 +139,7 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
   };
   return <View style={ui.panel}><NativeNodes nodes={nodes} context={{ complete, visible: isVisible, field: item => {
     if (item.kind === 'field' && item.type === 'hidden') return null;
-    if (item.kind === 'field') return anchor(item.name!, <NativeField submission={submission} icon={submission && item.categorySlug ? config.data?.data.categories.find(category => category.slug === item.categorySlug)?.icon : undefined} node={item} values={values} all={nodes} change={change}/>, item);
+    if (item.kind === 'field') return anchor(item.name!, <NativeField formAction={node.action} submission={submission} icon={submission && item.categorySlug ? config.data?.data.categories.find(category => category.slug === item.categorySlug)?.icon : undefined} node={item} values={values} all={nodes} change={change}/>, item);
     if (item.kind === 'submit') return anchor('submit', <Button title={busy ? 'Wird gesendet …' : item.text || 'Speichern'} disabled={busy} onPress={() => confirm(item)}/>);
     if (item.kind === 'challenge') return null;
     if (item.kind === 'position') return anchor(item.prefix || 'position', <View style={{ gap: 12 }}><PositionInput values={values} prefix={item.prefix} change={change}/>{!item.prefix && !!geoMessage && <><Text accessibilityLiveRegion="polite" style={ui.body}>{geoMessage}</Text>{geoMessage !== 'Adresse wird gesucht …' && <Button title="Adresse erneut suchen" secondary onPress={() => setGeoAttempt(n => n + 1)}/>}</>}</View>);

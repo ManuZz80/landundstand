@@ -88,3 +88,31 @@ test('editorial screens on previous and current servers retain only the requeste
     assert.equal(editorialNodes('/ueber-uns',[about])[0].nodes.length,2);
   }
 });
+
+test('print topics keep the individual PDFs and order form inside their own disclosures', () => {
+  const { editorialNodes } = load('data/editorialPresentation.ts', {});
+  const heading = (tag, text) => ({ kind: 'heading', tag, text });
+  const pdf = { kind: 'link', text: 'Herunterladen', url: '/druck/flyer.pdf' };
+  const form = { kind: 'form', action: '/markenmaterial/versenden', nodes: [{ kind: 'field', name: 'csrf_token', type: 'hidden' }] };
+  const page = { kind: 'group', tag: 'article', nodes: [
+    heading('h1', 'Markenmaterialien'), { kind: 'group', classes: 'material-grid', nodes: [
+      { kind: 'group', tag: 'article', nodes: [heading('h2', 'Flyer'), pdf] },
+    ] }, heading('h2', 'Druckdateien per E-Mail erhalten'), form,
+  ] };
+  const [title, flyer, mail] = editorialNodes('/markenmaterial', [page])[0].nodes;
+  assert.equal(title.tag, 'h1');
+  assert.deepEqual([flyer.kind, flyer.text, flyer.nodes], ['section', 'Flyer', [pdf]]);
+  assert.deepEqual([mail.kind, mail.nodes], ['section', [form]]);
+});
+
+test('the mobile bug report preserves file acceptance and replaces the desktop paste surface', () => {
+  const { editorialNodes } = load('data/editorialPresentation.ts', {});
+  const file = { kind: 'field', name: 'screenshot', type: 'file', accept: 'image/png' };
+  const help = { kind: 'text', id: 'bug-screenshot-help', text: 'Maximal 5 MB' };
+  const form = { kind: 'form', action: '/fehler-melden', nodes: [
+    { kind: 'group', classes: 'bug-screenshot-upload', nodes: [{ kind: 'text', text: 'Cmd+V' }, file, help] },
+  ] };
+  const [out] = editorialNodes('/fehler-melden', [form]);
+  assert.equal(out.action, form.action);
+  assert.deepEqual(out.nodes[0].nodes, [{ ...file, label: 'Screenshot (optional)' }, help]);
+});
