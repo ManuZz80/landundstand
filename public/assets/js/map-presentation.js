@@ -1,6 +1,6 @@
 (function(root){
   'use strict';
-  const presentation={regular:{color:'#285743',label:'Regulärer Betrieb'},closed:{color:'#a13232',label:'Zeitweise geschlossen'},mixed:{label:'Unterschiedlicher Status'},help:'Öffnungszeiten bitte separat prüfen.'};
+  const presentation={regular:{color:'#285743',label:'Ganzjährig geöffnet'},closed:{color:'#a13232',label:'Zeitweise geschlossen'},mixed:{label:'Unterschiedlicher Status'},help:'Öffnungszeiten bitte separat prüfen.'};
   function groups(items){
     const result=new Map();
     for(const item of items)for(const point of item.map_points?.length?item.map_points:[{label:item.name,latitude:item.latitude,longitude:item.longitude}]){

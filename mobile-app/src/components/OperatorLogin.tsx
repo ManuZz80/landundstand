@@ -18,5 +18,5 @@ export function OperatorLogin() {
     else setSubmitted(response);
   };
   const response = submitted || resource.data;
-  return <View style={{ gap: 16 }}><Text style={ui.heading}>Betreiberzugang</Text><Status {...resource}/>{!resource.loading && response?.data.kind === 'screen' && <NativeNodes nodes={response!.data.nodes || []} context={{ complete }}/ >}{!resource.loading && response?.data.kind === 'redirect' && <View style={ui.panel}><Text style={ui.heading}>Deine Betreiberverwaltung</Text><Text style={ui.body}>Du bist angemeldet. Hier kannst du deine freigegebenen Verkaufsstände verwalten.</Text><Button title="Meine Stände verwalten" onPress={() => screenLink(response!.data.url!)}/></View>}</View>;
+  return <View style={{ gap: 16 }}><Text style={ui.heading}>Betreiberzugang</Text><Status {...resource}/>{!resource.loading && response?.data.kind === 'screen' && <NativeNodes nodes={response!.data.nodes || []} context={{ complete }}/ >}{!resource.loading && response?.data.kind === 'redirect' && <View style={ui.panel}><Text style={ui.heading}>Deine Betreiberverwaltung</Text><Text style={ui.body}>Du bist angemeldet. Hier kannst du deine freigegebenen Verkaufsstände verwalten.</Text><Button title="Zur Standverwaltung" onPress={() => screenLink(response!.data.url!)}/></View>}</View>;
 }

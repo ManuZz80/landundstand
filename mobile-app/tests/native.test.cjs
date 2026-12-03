@@ -57,3 +57,14 @@ test('bike GPX exports track and escaped waypoint names',()=>{
   const xml=globalThis.LandStandBike.gpx({track:[[13,52],[14,53]],stops:[{name:'A & B',point:[13,52]}]});
   assert.match(xml,/A &amp; B/); assert.equal((xml.match(/<trkpt /g)||[]).length,2);
 });
+
+test('third-party stand reports require the complete operator contact from web release 1.2.125', () => {
+  const { submissionIssue } = load('data/submissionPresentation.ts', {});
+  for (const name of ['operator_name', 'operator_email', 'operator_email_confirmation', 'operator_phone', 'operator_address']) {
+    assert.ok(submissionIssue({ name }, { ownership: 'found', [name]: '   ' }), name);
+    assert.equal(submissionIssue({ name }, { ownership: 'own' }), undefined, name);
+  }
+  const phone = { name: 'operator_phone' };
+  assert.ok(submissionIssue(phone, { ownership: 'found', operator_phone: '123ab45' }));
+  assert.equal(submissionIssue(phone, { ownership: 'found', operator_phone: '+49 (30) 123456' }), undefined);
+});

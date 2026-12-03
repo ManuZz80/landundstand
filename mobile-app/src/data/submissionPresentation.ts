@@ -29,7 +29,11 @@ export function submissionRequired(field: NativeNode, values: FormValues): boole
     case 'house_number': return mobile || !values.no_official_address;
     case 'location_description': return !mobile && !!values.no_official_address;
     case 'phone': return values.ownership === 'own';
-    case 'operator_name': return values.ownership === 'found';
+    case 'operator_name':
+    case 'operator_email':
+    case 'operator_email_confirmation':
+    case 'operator_phone':
+    case 'operator_address': return values.ownership === 'found';
     case 'country': return mobile;
     default: return !!field.required;
   }
@@ -61,10 +65,14 @@ export function submissionErrorTarget(key: string) {
 
 export function submissionIssue(field: NativeNode, values: FormValues): string | undefined {
   const name = field.name!;
-  const value = values[name];
+  const raw = values[name];
+  const value = typeof raw === 'string' ? raw.trim() : raw;
   if (name === 'categories[]' && !value?.length) return 'Wähle mindestens ein Produkt.';
   if (submissionRequired(field, values) && !value?.length) return 'Bitte ergänze diese Angabe.';
   if (typeof value !== 'string' || !value) return;
+  if (name === 'operator_phone' && (value.length > 40 || !/^[0-9+()/.\s-]+$/.test(value) || value.replace(/\D/g, '').length < 6)) return 'Gib eine gültige Telefonnummer ein.';
+  if (name === 'operator_name' && Array.from(value).length > 190) return 'Der Betreibername darf höchstens 190 Zeichen lang sein.';
+  if (name === 'operator_address' && Array.from(value).length > 1000) return 'Die Postanschrift darf höchstens 1000 Zeichen lang sein.';
   if (numericPostalCode(name, values) && !/^\d{5}$/.test(value)) return 'Gib eine fünfstellige Postleitzahl ein.';
   if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Gib eine vollständige E-Mail-Adresse ein.';
   if (name.endsWith('email_confirmation') && value !== values[name.replace(/_confirmation$/, '')]) return 'Die beiden E-Mail-Adressen müssen übereinstimmen.';

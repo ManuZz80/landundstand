@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Button, Page, Status } from '../components/common';
 import { NativeNodes } from '../components/NativeNodes';
 import { DocumentActions } from '../components/DocumentActions';
@@ -25,6 +25,11 @@ export default function Screen({initialPath}:{initialPath?:string}={}) {
     let live = true;
     const fetchScreen = async () => {
       let response = await (/^\/betreiber\/anmelden\/[a-f0-9]{64}(?:[?#]|$)/.test(target.path) ? finishLogin(target.path) : nativeRequest(target.path));
+      if (target.path.startsWith('/betreiber/anmelden/') && response.meta.operator && response.data.kind === 'redirect'
+        && /^\/stand\/[^/]+\/verwalten$/.test(response.data.url || '') && live) {
+        router.replace('/profile');
+        return response.data;
+      }
       for (let redirects = 0; response.data.kind === 'redirect'; redirects++) {
         if (redirects >= 5) throw new Error('Die Ansicht konnte nicht geöffnet werden. Bitte melde dich erneut an.');
         response = await nativeRequest(response.data.url!);

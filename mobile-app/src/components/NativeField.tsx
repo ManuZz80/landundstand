@@ -19,10 +19,10 @@ export function NativeField({ node, values, all, change, submission, icon }: { s
   const title = required ? label + ' · Pflichtfeld' : label;
   const spokenLabel = title;
   if (node.type === 'checkbox' || node.type === 'radio') {
-    const productImage = submission && node.categorySlug ? productImages[node.categorySlug] : undefined;
+    const productImage = node.categorySlug ? productImages[node.categorySlug] : undefined;
     const multiple = name.endsWith('[]');
     const selected = multiple ? (value as string[] || []).includes(node.value!) : value === node.value;
-    return <Pressable accessibilityRole={node.type} accessibilityLabel={spokenLabel} accessibilityState={{ checked: selected }} onPress={() => change({ [name]: multiple ? selected ? (value as string[]).filter(item => item !== node.value) : [...(value as string[] || []), node.value!] : selected && node.type === 'checkbox' ? undefined : node.value })} style={[ui.panel, { flexDirection: 'row', alignItems: 'flex-start' }]}><Text style={ui.body}>{selected ? '☑' : '☐'}</Text>{productImage && <Image source={productImage} accessible={false} style={{ width: 24, height: 24 }} resizeMode="contain"/>}<Text style={[...labelStyle, { flex: 1 }]}>{!productImage && icon ? icon + ' ' : ''}{title}</Text></Pressable>;
+    return <Pressable accessibilityRole={node.type} accessibilityLabel={spokenLabel} accessibilityState={{ checked: selected }} onPress={() => change({ [name]: multiple ? selected ? (value as string[]).filter(item => item !== node.value) : [...(value as string[] || []), node.value!] : selected && node.type === 'checkbox' ? undefined : node.value })} style={[productImage ? ui.compactPanel : ui.panel, { minHeight: 44, flexDirection: 'row', alignItems: 'center' }]}><Text style={ui.body}>{selected ? '☑' : '☐'}</Text>{productImage && <Image source={productImage} accessible={false} style={{ width: 24, height: 24 }} resizeMode="contain"/>}<Text style={[...labelStyle, { flex: 1 }]}>{!productImage && icon ? icon + ' ' : ''}{title}</Text></Pressable>;
   }
   if (node.type === 'select') {
     const options = selectedOptions(node, values, all);

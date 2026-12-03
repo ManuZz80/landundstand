@@ -6,17 +6,17 @@ if (attestEnvironment && !['development', 'production'].includes(attestEnvironme
 if (personal && attestEnvironment) throw new Error('App Attest erfordert ein Profil mit App-Attest-Berechtigung.');
 
 const config: ExpoConfig = {
-  name: 'Land & Stand', owner: 'it-services-manuel-mertineit', slug: 'landandstand', version: '0.4.7',
+  name: 'Land & Stand', owner: 'it-services-manuel-mertineit', slug: 'landandstand', version: '0.4.8',
   scheme: 'landundstand', platforms: ['android', 'ios'], orientation: 'default',
   userInterfaceStyle: 'light', icon: './assets/icon.png',
   ios: {
     bundleIdentifier: personal ? 'de.landundstand.app.geraetetest' : 'de.landundstand.app',
-    buildNumber: '3', supportsTablet: true,
+    buildNumber: '4', supportsTablet: true,
     associatedDomains: personal ? undefined : hosts.map(host => 'applinks:' + host),
     entitlements: attestEnvironment ? { 'com.apple.developer.devicecheck.appattest-environment': attestEnvironment } : {},
     infoPlist: { CFBundleDevelopmentRegion: 'de', CFBundleLocalizations: ['de'] },
   },
-  android: { package: 'de.landundstand.app', versionCode: 12,
+  android: { package: 'de.landundstand.app', versionCode: 13,
     adaptiveIcon: { foregroundImage: './assets/icon.png', backgroundColor: '#F8F5EB' },
     blockedPermissions: ["android.permission.RECORD_AUDIO","android.permission.ACCESS_BACKGROUND_LOCATION","android.permission.READ_EXTERNAL_STORAGE","android.permission.WRITE_EXTERNAL_STORAGE","android.permission.SYSTEM_ALERT_WINDOW","android.permission.VIBRATE"],
     intentFilters: [{ action: 'VIEW', autoVerify: true, category: ['BROWSABLE', 'DEFAULT'], data: ['/stand/', '/betreiber/anmelden/', '/betreiber/einladung/', '/folgen/', '/newsletter/', '/stand-verifizieren/', '/bestaetigen/', '/doppelmeldung/', '/stand-aktualisierung/', '/routenplaner'].flatMap(pathPrefix => hosts.map(host => ({ scheme: 'https', host, pathPrefix }))) }],

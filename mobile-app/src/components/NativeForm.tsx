@@ -21,6 +21,7 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [issue, setIssue] = useState<{ key: string; message: string }>();
+  const [showSubmissionIssues, setShowSubmissionIssues] = useState(false);
   const challenge = fields.find(field => field.kind === 'challenge');
   const nativeProof = !!challenge && canUseNativeProof(challenge.integrityPlatforms || []);
   const [geoMessage, setGeoMessage] = useState('');
@@ -75,15 +76,18 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
   for (const item of active) if (item.name && !firstControls.has(item.name)) firstControls.set(item.name, item);
   const anchor = (key: string, content: ReactNode, field?: NativeNode) => {
     if (field && firstControls.get(key) !== field) return content;
-    const invalid = issue?.key === key;
+    const message = issue?.key === key ? issue.message
+      : showSubmissionIssues && field ? submissionIssue(field, values) : undefined;
+    const invalid = !!message;
     return <View collapsable={false} ref={ref => { if (ref) controls.current.set(key, ref); else controls.current.delete(key); }}
       style={invalid ? { borderWidth: 2, borderColor: '#a13232', borderRadius: 8, padding: 8, gap: 6 } : undefined}>
-      {content}{invalid && <Text accessibilityRole="alert" style={{ color: '#972d2d', fontWeight: '600' }}>{issue.message}</Text>}
+      {content}{invalid && <Text accessibilityRole="alert" style={{ color: '#972d2d', fontWeight: '600' }}>{message}</Text>}
     </View>;
   };
   const submit = async (button?: NativeNode) => {
     if (busy) return;
     if (submission) {
+      setShowSubmissionIssues(true);
       for (const field of active) {
         if (field.type === 'hidden') {
           if (field.name === 'location_confirmed' && !['mobile', 'market'].includes(String(values.sale_type)) && values.location_confirmed !== '1') {

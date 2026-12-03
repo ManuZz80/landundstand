@@ -22,7 +22,15 @@ function Node({ node, context }: { node: NativeNode; context: NativeContext }) {
   if (node.kind === 'section' && /^(?:[iⓘ]\s*)?So funktioniert (PayPal|Wero)$/i.test(node.text || '')) {
     return <View style={ui.compactPanel}><Pressable accessibilityRole="button" accessibilityState={{ expanded }} style={ui.textAction} onPress={() => setExpanded(current => !current)}><Text style={ui.actionText}>{node.text?.replace(/^[iⓘ]\s*/i, '')}</Text></Pressable>{expanded && <NativeNodes nodes={node.nodes || []} context={context}/>}</View>;
   }
-  if (node.kind === 'section') return <View style={ui.panel}><Button title={(expanded ? '− ' : '+ ') + node.text} secondary onPress={() => setExpanded(value => !value)}/>{expanded && <NativeNodes nodes={node.nodes || []} context={context}/>}</View>;
+  if (node.kind === 'section') return <View style={ui.compactPanel}>
+    <Pressable accessibilityRole="button" accessibilityLabel={node.text} accessibilityState={{ expanded }}
+      onPress={() => setExpanded(value => !value)} style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <Text style={[ui.actionText, { flex: 1 }]}>{node.text}</Text><Text accessible={false} style={ui.actionText}>{expanded ? '⌃' : '⌄'}</Text>
+    </Pressable>
+    {expanded && <NativeNodes nodes={node.nodes || []} context={context}/>}
+  </View>;
+  if (node.tag === 'dl') return <View style={{ gap: 4 }}><NativeNodes nodes={node.nodes || []} context={context}/></View>;
+  if (node.tag === 'dt') return <Text style={[ui.actionText, { marginTop: 8 }]}><Inline nodes={node.nodes || []}/></Text>;
   if (['field', 'submit', 'challenge', 'position', 'addStop', 'removeStop'].includes(node.kind)) return context.field?.(node) || null;
   const content = node.nodes || [];
   if (node.id === 'category-selection' && context.field) return <View style={[ui.compactPanel, { backgroundColor: '#e5efe9' }]}><Text style={ui.actionText}>Produkte · Pflichtfeld</Text><Text style={ui.body}>Mindestens ein Produkt auswählen</Text><NativeNodes nodes={content} context={context}/></View>;

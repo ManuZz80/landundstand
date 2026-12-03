@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 import { Button } from './common';
+import { RatingStars } from './RatingStars';
 import { MenuRow } from './MenuRow';
 import { useFavorites } from '../data/FavoritesProvider';
 import { screenLink } from '../data/links';
@@ -10,10 +11,10 @@ export function StandFavorite({ stand }: { stand: Stand }) {
   const favorites = useFavorites(); const saved = favorites.ids.includes(stand.public_id);
   return <Pressable accessibilityRole="button" accessibilityLabel={saved ? 'Als Lieblingsstand gespeichert' : 'Als Lieblingsstand speichern'} accessibilityState={{ disabled: !favorites.ready, selected: saved }} disabled={!favorites.ready} onPress={() => favorites.toggle(stand.public_id)} style={({ pressed }) => [ui.textAction, { minWidth: 48, alignItems: 'center', opacity: pressed ? 0.65 : 1 }]}><Text style={{ fontSize: 27, color: saved ? colors.rust : colors.primary }}>{saved ? '♥' : '♡'}</Text></Pressable>;
 }
-export function StandActions({ stand }: { stand: StandDetail }) {
+export function StandActions({ stand, showReviews }: { stand: StandDetail; showReviews: () => void }) {
   const path = '/stand/' + stand.slug;
   return <View style={ui.actionRow}>
-    <Pressable accessibilityRole="link" onPress={() => screenLink(path + (stand.review_summary.count ? '#stand-published-reviews' : '#erfahrungen'))} style={ui.textAction}><Text style={ui.actionText}>{stand.review_summary.count ? '★ ' + stand.review_summary.average + ' (' + stand.review_summary.count + ')' : '☆ Stand bewerten'}</Text></Pressable>
+    <Pressable accessibilityRole="link" onPress={() => stand.review_summary.count ? showReviews() : screenLink(path + '#erfahrungen')} accessibilityLabel={stand.review_summary.count ? 'Bewertung: ' + stand.review_summary.average + ' von 5 Sternen, ' + stand.review_summary.count + ' Bewertungen lesen' : 'Stand bewerten'} style={ui.textAction}>{stand.review_summary.count ? <RatingStars value={stand.review_summary.display_rating ?? stand.review_summary.average ?? 0} count={stand.review_summary.count}/> : <Text style={ui.actionText}>☆ Stand bewerten</Text>}</Pressable>
     <Pressable accessibilityRole="link" onPress={() => screenLink(path + '#folgen')} style={ui.textAction}><Text style={ui.actionText}>♡ Stand folgen</Text></Pressable>
   </View>;
 }
