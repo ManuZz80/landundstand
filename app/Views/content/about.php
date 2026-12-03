@@ -27,17 +27,14 @@
         <h2 id="about-facts-heading">Technik, Regionalität und eine einfache Idee</h2>
         <div class="about-facts-grid">
             <article class="about-fact-card">
-                <span aria-hidden="true">01</span>
                 <h3>Projektstart</h3>
                 <p>Das erste vollständig archivierte Produktivrelease stammt vom <time datetime="2026-10-25">25. Oktober 2026</time>.</p>
             </article>
             <article class="about-fact-card">
-                <span aria-hidden="true">02</span>
                 <h3>Wer dahintersteht</h3>
                 <p>Land &amp; Stand wird von <a href="/rechtliches/impressum">Manuel Mertineit IT-Services</a> entwickelt und betrieben.</p>
             </article>
             <article class="about-fact-card">
-                <span aria-hidden="true">03</span>
                 <h3>Die Grundidee</h3>
                 <p>Regionale Verkaufsstellen kostenlos auffindbar machen und kleinen Anbietern eine unkomplizierte Bühne geben.</p>
             </article>
