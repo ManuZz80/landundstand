@@ -13,6 +13,23 @@ import { Brand, Button, showLocationError, Status } from './common';
 import { SearchControls } from './SearchControls';
 import { StandCard } from './StandCard';
 
+// The installed overview needs no network. The live map takes over as its style becomes available.
+const overviewStyle: import('@maplibre/maplibre-react-native').StyleSpecification = {
+  version: 8,
+  sources: {
+    overview: {
+      type: 'geojson',
+      data: require('../../assets/brandenburg-overview.json') as GeoJSON.FeatureCollection,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · OpenFreeMap',
+    },
+  },
+  layers: [
+    { id: 'regional-background', type: 'background', paint: { 'background-color': '#f5f2e8' } },
+    { id: 'regional-lakes', type: 'fill', source: 'overview', filter: ['==', ['get', 'kind'], 'water'], paint: { 'fill-color': '#a7ccdf' } },
+    { id: 'regional-rivers', type: 'line', source: 'overview', filter: ['==', ['get', 'kind'], 'waterway'], paint: { 'line-color': '#96bfd3', 'line-width': 1.5 } },
+    { id: 'regional-roads', type: 'line', source: 'overview', filter: ['==', ['get', 'kind'], 'transportation'], paint: { 'line-color': '#cdad88', 'line-width': 1.2 } },
+  ],
+};
 export function StandMap() {
   const { config, mapStyle, stands, search } = useSearch();
   const camera = useRef<CameraRef>(null);
@@ -44,7 +61,8 @@ export function StandMap() {
     void camera.current?.setStop({ center: [originLongitude, originLatitude], zoom: 10, duration: 600 }).catch(() => setLocationNotice('Der Suchort konnte noch nicht zentriert werden.'));
   }, [ready, searchKey, originLatitude, originLongitude]);
   const groups = useMemo(() => markers.groups(stands.data?.data || []), [stands.data]);
-  const topLayer = mapStyle.data?.layers.at(-1)?.id;
+  const activeStyle = mapStyle.data || overviewStyle;
+  const topLayer = activeStyle.layers.at(-1)?.id;
   const locate = async () => {
     if (locating) return;
     setLocating(true); setLocationNotice('');
@@ -70,7 +88,7 @@ export function StandMap() {
   return <SafeAreaView edges={['top', 'left', 'right']} style={ui.screen}><Brand/>
     <View style={styles.toolbar}><Button title="Ort & Filter" onPress={() => setSearchOpen(true)}/><Button title={locating ? 'GPS …' : 'Mein Standort'} secondary disabled={locating} onPress={() => void locate()}/></View>
     <View style={styles.map} onLayout={event => setMapSize({ width: event.nativeEvent.layout.width, height: event.nativeEvent.layout.height })}>
-      {mapStyle.data && mapSize.width > 0 && mapSize.height > 0 && <Map key={mapRevision} ref={map} mapStyle={mapStyle.data} style={styles.map} attribution compass dragPan={!atOverview} onRegionDidChange={event => {
+      {mapSize.width > 0 && mapSize.height > 0 && <Map key={mapRevision} ref={map} mapStyle={activeStyle} style={styles.map} attribution compass dragPan={!atOverview} onRegionDidChange={event => {
         viewport.current = { center: event.nativeEvent.center, zoom: event.nativeEvent.zoom };
         const isOverview = event.nativeEvent.zoom <= overview.zoom + 0.02;
         setAtOverview(isOverview);
@@ -94,9 +112,9 @@ export function StandMap() {
       {mapError && !ready && <View style={styles.notice}><Text style={ui.body}>Der Kartenstil ist nicht verfügbar. Deine Standliste bleibt erhalten.</Text><Button title="Karte erneut laden" onPress={() => { setMapError(false); setInitialView(viewport.current); mapStyle.retry(); setMapRevision(value => value + 1); }}/></View>}
 
     </View>
-    <View style={styles.footer}>{(stands.error || mapStyle.error || tileWarning) && <Text accessibilityLiveRegion="polite" style={ui.muted}>{stands.data ? 'Gespeicherte Stände verfügbar. Aktualisierung derzeit nicht möglich.' : stands.error || 'Einzelne Kartenbereiche konnten nicht geladen werden.'}</Text>}{locationNotice !== '' && <Text style={ui.muted}>{locationNotice}</Text>}{!stands.loading && !stands.error && stands.data?.data.length === 0 && <Text style={ui.body}>{search.lat || search.q || search.place_id ? 'Keine passenden Stände im Umkreis von ' + (search.radius || '20') + ' km. Vergrößere den Umkreis oder prüfe die Filter.' : 'Keine passenden veröffentlichten Stände. Prüfe die Filter.'}</Text>}<Text style={ui.muted}>{stands.data ? stands.data.data.length + ' Stände' + (search.lat ? ' · ' + (search.radius || '20') + ' km um deinen Standort' : '') : 'Stände in Brandenburg'}</Text><View style={ui.row}><Button title="Aktualisieren" compact secondary disabled={stands.loading} onPress={stands.retry}/><Button title="Legende" secondary onPress={() => setLegendOpen(true)}/><Button title="Als Liste" secondary onPress={() => router.navigate('/discover')}/></View></View>
+    <View style={styles.footer}>{(stands.error || mapStyle.error || tileWarning) && <Text accessibilityLiveRegion="polite" style={ui.muted}>{stands.data ? 'Gespeicherte Stände verfügbar. Aktualisierung derzeit nicht möglich.' : stands.error || 'Einzelne Kartenbereiche konnten nicht geladen werden.'}</Text>}{locationNotice !== '' && <Text style={ui.muted}>{locationNotice}</Text>}{!stands.loading && !stands.error && stands.data?.data.length === 0 && <Text style={ui.body}>{search.lat || search.q || search.place_id ? 'Keine passenden Stände im Umkreis von ' + (search.radius || '20') + ' km. Vergrößere den Umkreis oder prüfe die Filter.' : 'Keine passenden veröffentlichten Stände. Prüfe die Filter.'}</Text>}<Text style={ui.muted}>{stands.data ? stands.data.data.length + ' Stände' + (search.lat ? ' · ' + (search.radius || '20') + ' km um deinen Standort' : '') : 'Stände in Brandenburg'}</Text><View style={ui.row}>{stands.error && <Button title="Stände erneut laden" compact secondary disabled={stands.loading} onPress={stands.retry}/>}<Button title="Legende" secondary onPress={() => setLegendOpen(true)}/><Button title="Als Liste" secondary onPress={() => router.navigate('/discover')}/></View></View>
     <Modal visible={searchOpen} animationType="slide" onRequestClose={() => setSearchOpen(false)}><SafeAreaView style={ui.screen}><ScrollView contentContainerStyle={ui.content}><Text style={ui.title}>Stände suchen</Text><Status {...config}/><SearchControls onShowMap={() => setSearchOpen(false)} onSearchComplete={() => setSearchOpen(false)}/></ScrollView></SafeAreaView></Modal>
-    <Modal visible={legendOpen} animationType="slide" onRequestClose={() => setLegendOpen(false)}><SafeAreaView style={ui.screen}><ScrollView contentContainerStyle={ui.content}><Text style={ui.title}>Kartenlegende</Text>{(['regular','closed','mixed'] as const).map(operation=><View key={operation} style={ui.row}><View style={{width:20,height:20,borderRadius:10,borderWidth:2,borderColor:'#fff',overflow:'hidden',flexDirection:'row'}}><View style={{flex:1,backgroundColor:operation==='closed'?markers.presentation.closed.color:markers.presentation.regular.color}}/><View style={{flex:1,backgroundColor:operation==='regular'?markers.presentation.regular.color:markers.presentation.closed.color}}/>{operation!=='mixed'&&<Text style={{position:'absolute',width:16,height:16,textAlign:'center',color:'#fff',fontSize:9,lineHeight:16}}>●</Text>}</View><Text style={ui.body}>{markers.presentation[operation].label}</Text></View>)}<Text style={ui.muted}>{markers.presentation.help}</Text><Text style={ui.muted}>Landesgrenze: © BKG 2025 · Datenlizenz Deutschland – Namensnennung 2.0 (dl-de/by-2-0).</Text><Button title="Legende schließen" cancel onPress={() => setLegendOpen(false)}/></ScrollView></SafeAreaView></Modal>
+    <Modal visible={legendOpen} animationType="slide" onRequestClose={() => setLegendOpen(false)}><SafeAreaView style={ui.screen}><ScrollView contentContainerStyle={ui.content}><Text style={ui.title}>Kartenlegende</Text>{(['regular','closed','mixed'] as const).map(operation=><View key={operation} style={ui.row}><View style={{width:20,height:20,borderRadius:10,borderWidth:2,borderColor:'#fff',overflow:'hidden',flexDirection:'row'}}><View style={{flex:1,backgroundColor:operation==='closed'?markers.presentation.closed.color:markers.presentation.regular.color}}/><View style={{flex:1,backgroundColor:operation==='regular'?markers.presentation.regular.color:markers.presentation.closed.color}}/>{operation!=='mixed'&&<Text style={{position:'absolute',width:16,height:16,textAlign:'center',color:'#fff',fontSize:9,lineHeight:16}}>●</Text>}</View><Text style={ui.body}>{markers.presentation[operation].label}</Text></View>)}<Text style={ui.muted}>{markers.presentation.help}</Text><Text style={ui.muted}>Grundkarte: © OpenStreetMap-Mitwirkende (ODbL), OpenFreeMap. Landesgrenze: © BKG 2025 · Datenlizenz Deutschland – Namensnennung 2.0 (dl-de/by-2-0).</Text><Button title="Legende schließen" cancel onPress={() => setLegendOpen(false)}/></ScrollView></SafeAreaView></Modal>
     <Modal visible={Boolean(group)} transparent animationType="slide" onRequestClose={()=>setGroup(null)}><View style={styles.backdrop}><Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel="Zurück zur Karte" onPress={() => setGroup(null)}/><SafeAreaView style={styles.sheet} edges={['bottom','left','right']}><ScrollView contentContainerStyle={ui.content}><Text style={ui.heading}>Verkaufsstellen an diesem Ort</Text>{group?.entries.map(({item,point},i)=><Button key={item.public_id+'-'+i} title={item.name+' · '+(point.label || item.locality)} secondary onPress={()=>{setGroup(null);setSelected(item);}}/>)}<Button title="Schließen" cancel secondary onPress={()=>setGroup(null)}/></ScrollView></SafeAreaView></View></Modal>
     <Modal visible={Boolean(selected)} transparent animationType="slide" onRequestClose={() => setSelected(null)}><View style={styles.backdrop}><Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel="Zurück zur Karte" onPress={() => setSelected(null)}/><SafeAreaView style={styles.sheet} edges={['bottom', 'left', 'right']}><ScrollView contentContainerStyle={ui.content}>{selected && <StandCard stand={selected} onOpen={() => setSelected(null)}/>}<Button title="Zurück zur Karte" secondary onPress={() => setSelected(null)}/></ScrollView></SafeAreaView></View></Modal>
   </SafeAreaView>;

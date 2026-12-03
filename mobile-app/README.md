@@ -66,3 +66,5 @@ Karte, Entdecken, Neuigkeiten und Details sind implementiert. Favoriten und Prof
 Der lokale Backend-Kandidat liegt unter ../releases/1.2.101/. update/ enthält 12 Dateien gegenüber dem letzten freigegebenen Stand 1.2.98, full/ enthält 599 Dateien. Der Nutzer übernimmt den Upload in gleicher Ordnerstruktur. Keine neue Datenbankmigration. Erst danach steht der App die Live-Anbindung zur Verfügung. Der interne Testkandidat ist noch nicht öffentlich freigegeben.
 
 Die Korrektur 0.2.1 benötigt das Backend-Update 1.2.101 für die Kartensuche. Die APK allein beseitigt den Serverfehler nicht.
+
+Die im App-Paket enthaltene Brandenburg-Übersicht in `assets/brandenburg-overview.json` verwendet Straßen und Gewässer aus OpenFreeMap (Zoomstufe 6, Datenstand 22. November 2026). Kartendaten © OpenStreetMap-Mitwirkende, [Open Database License 1.0](https://www.openstreetmap.org/copyright). Die Landesgrenze stammt wie bei der Webkarte vom BKG. Die App lädt den konfigurierten detaillierten Kartenstil und die aktuellen Standdaten beim Öffnen.

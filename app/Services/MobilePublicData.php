@@ -27,6 +27,7 @@ final class MobilePublicData
     {
         $keys = ['public_id', 'slug', 'name', 'latitude', 'longitude', 'locality', 'postal_code', 'description', 'categories', 'sale_type', 'provider_type', 'availability_text', 'closed', 'operation_label', 'verified', 'freshly_restocked', 'distance_km', 'map_points', 'review_count', 'average_rating'];
         $result = array_intersect_key($row, array_flip($keys));
+        $result['award_label'] = (string) ($row['award_label'] ?? '');
         $result['organic_declared'] = !empty($row['organic_declared']);
         $result['sale_type_label'] = sale_type_label($row['sale_type'] ?? null);
         $result['photo_url'] = empty($row['primary_photo_id']) ? null : '/media/stand-photo/' . (int) $row['primary_photo_id'] . '.webp';

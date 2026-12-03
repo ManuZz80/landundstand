@@ -4,15 +4,16 @@ import { markers } from '../data/markers';
 import { colors, ui } from '../theme';
 
 // Colors and labels mirror the website's chips and map legend.
-export function StandBadges({ stand }: { stand: Stand }) {
+export function StandBadges({ stand, detail = false, award = stand.award_label }: { stand: Stand; detail?: boolean; award?: string }) {
   const operation = stand.closed ? markers.presentation.closed : markers.presentation.regular;
   const operationLabel = stand.operation_label || operation.label;
   return <View style={styles.stack}>
-    <View accessible accessibilityLabel={operationLabel} style={styles.operation}>
+    {(!detail || stand.closed) && <View accessible accessibilityLabel={operationLabel} style={[styles.operation, stand.closed ? styles.closedChip : styles.regularChip]}>
       <View accessible={false} style={[styles.statusIcon, { backgroundColor: operation.color }]}><View style={styles.statusDot}/></View>
       <Text style={[ui.muted, styles.operationText, stand.closed && styles.closed]}>{operationLabel}</Text>
-    </View>
-    {(stand.verified || stand.freshly_restocked || stand.organic_declared) && <View style={styles.badges}>
+    </View>}
+    {(award || stand.verified || stand.freshly_restocked || stand.organic_declared) && <View style={styles.badges}>
+      {Boolean(award) && <View style={[styles.badge, styles.award]}><Text style={styles.label}>★ Stand des Monats · {award}</Text></View>}
       {stand.verified && <View accessible accessibilityLabel="Land & Stand – verifiziert" style={[styles.badge, styles.verified]}><Text accessible={false} style={styles.check}>✓</Text><Text style={styles.label}>Land &amp; Stand – verifiziert</Text></View>}
       {stand.freshly_restocked && <View style={[styles.badge, styles.restock]}><Text style={[styles.label, styles.restockText]}>Frisch aufgefüllt</Text></View>}
       {stand.organic_declared && <View style={[styles.badge, styles.organic]}><Text style={styles.label}>Bio-Zertifizierung angegeben</Text></View>}
@@ -21,7 +22,10 @@ export function StandBadges({ stand }: { stand: Stand }) {
 }
 const styles = StyleSheet.create({
   stack: { gap: 6 },
-  operation: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  award: { backgroundColor: '#f3d36b', borderColor: '#c99a22', borderWidth: 1 },
+  regularChip: { backgroundColor: '#e5efe9' },
+  closedChip: { backgroundColor: '#fae6e3' },
+  operation: { alignSelf: 'flex-start', borderRadius: 16, paddingHorizontal: 8, paddingVertical: 4, flexDirection: 'row', alignItems: 'center', gap: 6 },
   operationText: { flexShrink: 1 },
   statusIcon: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
   statusDot: { width: 4, height: 4, borderRadius: 2, backgroundColor: colors.surface },

@@ -37,14 +37,14 @@ function form(available) {
   const component = mod.exports.NativeForm({ node: { nodes, action: '/stand-melden', method: 'POST' }, complete: () => calls.push('done') });
   const render = component.props.children.find(child => child?.type === 'Nodes').props.context.field;
   assert.equal(render(challenge), null);
-  return { calls, messages, submit: () => render(button).props.onPress() };
+  return { calls, messages, submit: () => render(button).props.children.find(child => child?.type === 'Button').props.onPress() };
 }
 test('protected forms use only the native proof on submission', async () => {
   const f = form(true); f.submit(); await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(f.calls, ['native', 'done']);
 });
-test('unavailable proof leaves the form unsent and shows retry guidance', async () => {
+test('unavailable proof leaves the form unsent and anchors the explanation next to the submit button', async () => {
   const f = form(false); f.submit(); await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(f.calls, []);
-  assert.ok(f.messages.some(value => typeof value === 'string' && value.includes('erneut')));
+  assert.ok(f.messages.some(value => value?.key === 'submit' && value.message.includes('nicht gesendet')));
 });

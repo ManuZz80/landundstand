@@ -8,7 +8,7 @@ export function submissionNodes(nodes: NativeNode[], title: string): NativeNode[
       return [{ ...node, label: node.label?.replace(/\*/g, '').replace(/\s+/g, ' ').trim() }];
     }
     if (node.id === 'required-fields-note') {
-      return [{ ...node, nodes: [{ kind: 'text', text: 'Pflichtfelder sind grün und fett beschriftet.' }, ...(node.nodes || []).filter(child => child.kind === 'link')] }];
+      return [{ ...node, nodes: [{ kind: 'text', text: 'Erforderliche Angaben sind mit „Pflichtfeld“ gekennzeichnet.' }, ...(node.nodes || []).filter(child => child.kind === 'link')] }];
     }
     if (node.kind === 'text' && /^\s*\*+\s*$/.test(node.text || '')) return [];
     // The API also supplies the associated label on the provider select itself.

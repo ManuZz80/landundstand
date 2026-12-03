@@ -7,7 +7,8 @@
       "namespace": "android_app",
       "package_name": "de.landundstand.app",
       "sha256_cert_fingerprints": [
-        "8D:F7:E1:40:10:E2:09:27:52:47:50:2D:53:A4:D4:A5:2E:89:85:BF:95:F7:1F:DC:C6:2E:E6:30:3D:DD:5D:0B"
+        "8D:F7:E1:40:10:E2:09:27:52:47:50:2D:53:A4:D4:A5:2E:89:85:BF:95:F7:1F:DC:C6:2E:E6:30:3D:DD:5D:0B",
+        "D2:F4:8B:5F:4B:1C:98:FD:9C:8A:6D:AF:B3:7A:2A:05:44:C4:15:B0:67:4B:5F:45:86:23:C4:6C:4A:94:61:97"
       ]
     }
   }

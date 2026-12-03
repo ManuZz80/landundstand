@@ -25,6 +25,7 @@ function Node({ node, context }: { node: NativeNode; context: NativeContext }) {
   if (node.kind === 'section') return <View style={ui.panel}><Button title={(expanded ? '− ' : '+ ') + node.text} secondary onPress={() => setExpanded(value => !value)}/>{expanded && <NativeNodes nodes={node.nodes || []} context={context}/>}</View>;
   if (['field', 'submit', 'challenge', 'position', 'addStop', 'removeStop'].includes(node.kind)) return context.field?.(node) || null;
   const content = node.nodes || [];
+  if (node.id === 'category-selection' && context.field) return <View style={[ui.compactPanel, { backgroundColor: '#e5efe9' }]}><Text style={ui.actionText}>Produkte · Pflichtfeld</Text><Text style={ui.body}>Mindestens ein Produkt auswählen</Text><NativeNodes nodes={content} context={context}/></View>;
   const inline = ['p', 'span', 'strong', 'small', 'li', 'time', 'dt', 'dd'].includes(node.tag || '') && !content.some(item => ['form', 'field', 'submit', 'image', 'section'].includes(item.kind));
   if (inline) return <Text style={ui.body}><Inline nodes={content}/></Text>;
   return <View style={{ gap: 16 }}><NativeNodes nodes={content} context={context}/></View>;

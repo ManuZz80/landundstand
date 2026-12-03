@@ -2,7 +2,7 @@ export interface Stand {
   public_id: string; slug: string; name: string; latitude: number; longitude: number;
   locality: string; postal_code: string; description: string | null; categories: string[];
   sale_type: string; sale_type_label: string; provider_type: string | null;
-  availability_text: string | null; closed: boolean; operation_label: string; verified: boolean;
+  availability_text: string | null; closed: boolean; operation_label: string; award_label?: string; verified: boolean;
   review_count?: number; average_rating?: number | null; freshly_restocked?: boolean; organic_declared?: boolean; distance_km: number | null; photo_url: string | null;
   map_points?: { label: string; latitude: number; longitude: number }[];
 }

@@ -13,7 +13,7 @@ export function StandFavorite({ stand }: { stand: Stand }) {
 export function StandActions({ stand }: { stand: StandDetail }) {
   const path = '/stand/' + stand.slug;
   return <View style={ui.actionRow}>
-    <Pressable accessibilityRole="link" onPress={() => screenLink(path + (stand.review_summary.count ? '#stand-published-reviews' : '#erfahrungen'))} style={ui.textAction}><Text style={ui.actionText}>{stand.review_summary.count ? '★ ' + stand.review_summary.average + ' (' + stand.review_summary.count + ')' : 'Stand bewerten'}</Text></Pressable>
+    <Pressable accessibilityRole="link" onPress={() => screenLink(path + (stand.review_summary.count ? '#stand-published-reviews' : '#erfahrungen'))} style={ui.textAction}><Text style={ui.actionText}>{stand.review_summary.count ? '★ ' + stand.review_summary.average + ' (' + stand.review_summary.count + ')' : '☆ Stand bewerten'}</Text></Pressable>
     <Pressable accessibilityRole="link" onPress={() => screenLink(path + '#folgen')} style={ui.textAction}><Text style={ui.actionText}>♡ Stand folgen</Text></Pressable>
   </View>;
 }

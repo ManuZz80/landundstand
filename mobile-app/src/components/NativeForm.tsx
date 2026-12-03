@@ -20,7 +20,6 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
   const [count, setCount] = useState(() => Math.max(1, ...fields.filter(field => /^route_stops\[\d+\]\[stop_name\]$/.test(field.name || '') && field.value).map(field => Number(field.name!.match(/\d+/)![0]) + 1)));
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [error, setError] = useState('');
   const [issue, setIssue] = useState<{ key: string; message: string }>();
   const challenge = fields.find(field => field.kind === 'challenge');
   const nativeProof = !!challenge && canUseNativeProof(challenge.integrityPlatforms || []);
@@ -46,7 +45,7 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
       if (patch.provider_type_id !== undefined) next.sale_type = 'stand';
       return next as FormValues;
     });
-  }, [submission, setValues]);
+  }, [submission, setIssue, setValues]);
   const street = String(values.street || '').trim(), house = String(values.house_number || '').trim();
   const postal = String(values.postal_code || '').trim(), town = String(values.locality || '').trim();
   const lookup = submission && !['mobile', 'market'].includes(String(values.sale_type)) && !values.no_official_address && !values.coordinates_source;
@@ -68,15 +67,14 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
   }, [lookup, street, house, postal, town, change, geoAttempt]);
 
   const invalidAt = (key: string, message: string) => {
-    if (submission) { setIssue({ key, message }); setError(''); }
-    else setError(message);
+    setIssue({ key, message });
   };
   const isVisible = createVisibility(values, fields, count);
   const active = formFields(nodes, values, count, nodes, isVisible);
   const firstControls = new Map<string, NativeNode>();
   for (const item of active) if (item.name && !firstControls.has(item.name)) firstControls.set(item.name, item);
   const anchor = (key: string, content: ReactNode, field?: NativeNode) => {
-    if (!submission || (field && firstControls.get(key) !== field)) return content;
+    if (field && firstControls.get(key) !== field) return content;
     const invalid = issue?.key === key;
     return <View collapsable={false} ref={ref => { if (ref) controls.current.set(key, ref); else controls.current.delete(key); }}
       style={invalid ? { borderWidth: 2, borderColor: '#a13232', borderRadius: 8, padding: 8, gap: 6 } : undefined}>
@@ -98,7 +96,7 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
       }
     } else {
       const invalid = active.find(field => field.required && field.type !== 'hidden' && !values[field.name!]?.length && !(field.name === 'phone' && values.ownership !== 'own') && !(['street', 'house_number'].includes(field.name!) && values.no_official_address));
-      if (invalid) { setError('Bitte ergänze: ' + invalid.label); return; }
+      if (invalid) { invalidAt(invalid.name!, 'Bitte ergänze: ' + invalid.label); return; }
     }
     for (const field of active) {
       const value = values[field.name!];
@@ -112,11 +110,11 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
     for (const field of active) { const name = field.name!; if (!name.startsWith('_native_') && values[name] !== undefined) data[name] = values[name]; }
     if (button?.name) data[button.name] = button.value || '';
     const path = button?.action || node.action!;
-    setError(''); setBusy(true); setProgress(0);
+    setIssue(undefined); setBusy(true); setProgress(0);
     try {
       let result: NativeResponse;
       if (challenge) {
-        if (!nativeProof || !challenge.action || node.method === 'GET') throw new Error('Die Sicherheitsprüfung ist derzeit nicht verfügbar. Bitte versuche es erneut.');
+        if (!nativeProof || !challenge.action || node.method === 'GET') throw new Error('Die Sicherheitsprüfung für diese App ist auf dem Server noch nicht verfügbar. Deine Eingaben wurden nicht gesendet.');
         result = await protectedRequest(path, challenge.action, data, setProgress);
       } else if (node.method === 'GET') {
         const query = new URLSearchParams(); Object.entries(data).forEach(([key, value]) => { if (typeof value === 'string') query.append(key, value); });
@@ -126,7 +124,7 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
         const first = Object.entries(result.data.fieldErrors || {})[0];
         if (submission && first && controls.current.has(submissionErrorTarget(first[0]))) { invalidAt(submissionErrorTarget(first[0]), first[1]); return; }
         if (submission) { invalidAt('submit', result.data.errors?.join('\n') || result.data.message || result.data.error || 'Bitte überprüfe deine Angaben.'); return; }
-        setError(result.data.message || result.data.error || result.data.errors?.join('\n') || 'Bitte überprüfe deine Angaben. Die Änderung wurde nicht bestätigt.');
+        invalidAt('submit', result.data.message || result.data.error || result.data.errors?.join('\n') || 'Bitte überprüfe deine Angaben. Die Änderung wurde nicht bestätigt.');
       } else complete(result);
     } catch (e) { invalidAt('submit', (e as Error).message); }
     finally { setBusy(false); }
@@ -135,7 +133,7 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
     if (/löschen|entfernen|beenden/i.test(button?.text || '')) Alert.alert('Aktion bestätigen', button?.text, [{ text: 'Abbrechen', style: 'cancel' }, { text: 'Bestätigen', style: 'destructive', onPress: () => void submit(button) }]);
     else void submit(button);
   };
-  return <View style={ui.panel}>{error && <Text accessibilityRole="alert" style={ui.body}>{error}</Text>}<NativeNodes nodes={nodes} context={{ complete, visible: isVisible, field: item => {
+  return <View style={ui.panel}><NativeNodes nodes={nodes} context={{ complete, visible: isVisible, field: item => {
     if (item.kind === 'field' && item.type === 'hidden') return null;
     if (item.kind === 'field') return anchor(item.name!, <NativeField submission={submission} icon={submission && item.categorySlug ? config.data?.data.categories.find(category => category.slug === item.categorySlug)?.icon : undefined} node={item} values={values} all={nodes} change={change}/>, item);
     if (item.kind === 'submit') return anchor('submit', <Button title={busy ? 'Wird gesendet …' : item.text || 'Speichern'} disabled={busy} onPress={() => confirm(item)}/>);
@@ -144,5 +142,5 @@ export function NativeForm({ node, complete }: { node: NativeNode; complete: (re
     if (item.kind === 'addStop') return <Button title="Weiteren Verkaufsort hinzufügen" secondary disabled={count >= Math.max(...fields.map(field => field.routeIndex ?? -1)) + 1} onPress={() => setCount(value => value + 1)}/>;
     if (item.kind === 'removeStop') return <Button title="Verkaufsort entfernen" secondary onPress={() => { const index = item.routeIndex!; setValues(current => { const next = { ...current }; for (const key of Object.keys(next)) { const match = key.match(/^route_stops\[(\d+)\](.*)$/); if (match && Number(match[1]) >= index) { const replacement = current['route_stops[' + (Number(match[1]) + 1) + ']' + match[2]]; next[key] = replacement || ''; } } return next; }); setCount(value => Math.max(1, value - 1)); }}/ >;
     return null;
-  } }}/>{!fields.some(field => field.kind === 'submit') && <Button title="Speichern" disabled={busy} onPress={() => confirm()}/ >}{busy && <Text accessibilityLiveRegion="polite" style={ui.muted}>{progress < 100 ? 'Übertragung: ' + progress + ' %' : 'Wird verarbeitet …'}</Text>}</View>;
+  } }}/>{!fields.some(field => field.kind === 'submit') && anchor('submit', <Button title="Speichern" disabled={busy} onPress={() => confirm()}/>)}{busy && <Text accessibilityLiveRegion="polite" style={ui.muted}>{progress < 100 ? 'Übertragung: ' + progress + ' %' : 'Wird verarbeitet …'}</Text>}</View>;
 }

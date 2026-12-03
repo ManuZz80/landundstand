@@ -1,6 +1,6 @@
 # Land & Stand – Feature-Katalog nach Release-Version
 
-Katalogstand: Release 1.2.118 · 2. Dezember 2026
+Katalogstand: Release 1.2.119 · 3. Dezember 2026
 
 Diese Datei ordnet den Funktions- und Weiterentwicklungsstand ausschließlich chronologisch nach Release-Version. Unter jeder Versionsnummer steht, was in genau diesem Release hinzugekommen oder geändert worden ist. Damit lässt sich für Newsletter direkt ab der zuletzt erwähnten Version weiterlesen, ohne Themenlisten gegeneinander abgleichen zu müssen.
 
@@ -2358,3 +2358,7 @@ Usability-Fix der bestehenden Bewertungsanzeige: Veröffentlichte Bewertungen ze
 ## Release 1.2.118 — 2026-12-02
 
 - Fehlerkorrektur bei der geräteeigenen Prüfung von App-Formularen und bei der Zuordnung externer Links. Getrennte Staging-Konfiguration für Gerätetests. Newsletter-Status: kein eigenes Feature-Thema.
+
+## Release 1.2.119 — 2026-12-03
+
+- Usability-Fixes der mobilen Karte, der Standliste, der Detailansicht und der Standmeldung. Sichtbare Rückmeldungen zu Formularaktionen. Keine neue Feature-ID. Newsletter-Status: kein eigenes Thema.

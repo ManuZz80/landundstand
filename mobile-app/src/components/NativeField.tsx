@@ -13,10 +13,11 @@ export function NativeField({ node, values, all, change, submission, icon }: { s
   const name = node.name!;
   const value = values[name];
   if (node.type === 'hidden') return null;
-  const title = submission ? node.label || name : node.label + (node.required ? ' *' : '');
+  const label = submission ? node.label || name : node.label + (node.required ? ' *' : '');
   const required = submission && submissionRequired(node, values);
   const labelStyle = [ui.body, required && { color: colors.primary, fontWeight: '700' as const }];
-  const spokenLabel = required ? title + ', Pflichtfeld' : title;
+  const title = required ? label + ' · Pflichtfeld' : label;
+  const spokenLabel = title;
   if (node.type === 'checkbox' || node.type === 'radio') {
     const productImage = submission && node.categorySlug ? productImages[node.categorySlug] : undefined;
     const multiple = name.endsWith('[]');
@@ -45,5 +46,5 @@ export function NativeField({ node, values, all, change, submission, icon }: { s
     change({ [name]: text });
   };
   const keyboardType = numericPostcode ? 'number-pad' : node.type === 'email' ? 'email-address' : node.type === 'tel' ? 'phone-pad' : node.type === 'number' ? 'decimal-pad' : node.type === 'url' ? 'url' : 'default';
-  return <View style={{ gap: 8 }}><Text style={labelStyle}>{title}</Text>{['date', 'time', 'datetime-local'].includes(node.type || '') && <Text style={ui.muted}>{node.type === 'date' ? 'Format: JJJJ-MM-TT' : node.type === 'time' ? 'Format: HH:MM' : 'Format: JJJJ-MM-TTTHH:MM'}</Text>}<TextInput accessibilityLabel={spokenLabel} style={[ui.input, node.type === 'textarea' && { minHeight: 120, textAlignVertical: 'top' }]} value={typeof value === 'string' ? value : ''} onChangeText={onTextChange} textContentType={Platform.OS === 'ios' ? textContentType : undefined} autoComplete={androidAutofill} keyboardType={keyboardType} autoCapitalize={['email', 'url', 'password'].includes(node.type || '') ? 'none' : 'sentences'} autoCorrect={!['email', 'url', 'password'].includes(node.type || '')} secureTextEntry={node.type === 'password'} multiline={node.type === 'textarea'} maxLength={numericPostcode ? 5 : submission && name === 'postal_code' ? 20 : node.maxLength || undefined} placeholder={node.placeholder}/></View>;
+  return <View style={{ gap: 8 }}><Text style={labelStyle}>{title}</Text>{['date', 'time', 'datetime-local'].includes(node.type || '') && <Text style={ui.muted}>{node.type === 'date' ? 'Format: JJJJ-MM-TT' : node.type === 'time' ? 'Format: HH:MM' : 'Format: JJJJ-MM-TTTHH:MM'}</Text>}<TextInput accessibilityLabel={spokenLabel} style={[ui.input, required && { backgroundColor: colors.pale, borderColor: colors.primary }, node.type === 'textarea' && { minHeight: 120, textAlignVertical: 'top' }]} value={typeof value === 'string' ? value : ''} onChangeText={onTextChange} textContentType={Platform.OS === 'ios' ? textContentType : undefined} autoComplete={androidAutofill} keyboardType={keyboardType} autoCapitalize={['email', 'url', 'password'].includes(node.type || '') ? 'none' : 'sentences'} autoCorrect={!['email', 'url', 'password'].includes(node.type || '')} secureTextEntry={node.type === 'password'} multiline={node.type === 'textarea'} maxLength={numericPostcode ? 5 : submission && name === 'postal_code' ? 20 : node.maxLength || undefined} placeholder={node.placeholder}/></View>;
 }

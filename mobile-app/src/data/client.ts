@@ -26,6 +26,14 @@ export function mediaUrl(path: string | null): string | undefined {
   if (!path || !path.startsWith('/media/')) return undefined;
   return API_URL + path;
 }
+// Older mobile APIs omit the award. Their public website API already exposes the official label.
+export async function loadWebsiteAwards(signal: AbortSignal): Promise<Record<string, string>> {
+  const response = await fetch(API_URL + '/api/stands', { signal, credentials: 'omit', headers: { Accept: 'application/json' } });
+  if (!response.ok) throw new Error('Die Monatsauszeichnung ist derzeit nicht erreichbar.');
+  const result: { data: Stand[] } = await response.json();
+  return Object.fromEntries(result.data.filter(stand => stand.award_label).map(stand => [stand.public_id, stand.award_label!]));
+}
+
 export async function loadStands(search: Search, signal?: AbortSignal): Promise<Envelope<Stand[]>> {
   const params = new URLSearchParams();
   Object.entries(search).forEach(([key, value]) => { if (value) params.set(key, value); });

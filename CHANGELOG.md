@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.119 – 2026-12-03
+
+- Android und iOS zeigen beim ersten Start eine mitinstallierte Brandenburg-Karte mit Straßen und Gewässern. Die App lädt die detaillierte Karte und aktualisiert die Standliste automatisch. Nach einem Verbindungsfehler bleibt ein erneuter Versuch möglich.
+- „Entdecken“ zeigt die Monatsauszeichnung zuerst, bietet das Favoritenherz direkt in der Liste und hält die drei Schnellzugriffe in einer Zeile. Der Detailkopf fasst Bewertung, Folgen und Favorit zusammen. Die farbigen Statusmarkierungen folgen der Website.
+- Die Standmeldung kennzeichnet erforderliche Angaben mit Text und separater Produktgruppe. Validierungs- und Übertragungsfehler erscheinen beim zugehörigen Feld oder Sendeknopf. Die App weist auf eine fehlende serverseitige Geräteprüfung hin. Neuigkeiten zeigen angeheftete Beiträge ohne den Zusatz „Fester Hinweis“.
+- Die mobile API liefert die bestehende öffentliche Monatsauszeichnung in Standübersichten und Details. Die Website und das Prüfen von Sicherheitsnachweisen behalten ihre Regeln.
+
+- Die Domainzuordnung für Android enthält zusätzlich das in der Play Console bestätigte App-Signierzertifikat für Installationen aus Google Play.
+
 ## 1.2.118 – 2026-12-02
 
 - Geschützte native Formulare verwenden die Geräteprüfung auch bei separat konfiguriertem Website-Schutz. Bei einer fehlgeschlagenen Prüfung kann der Nutzer erneut senden.
