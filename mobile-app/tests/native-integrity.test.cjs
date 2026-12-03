@@ -5,7 +5,7 @@ const path = require('node:path');
 const Module = require('node:module');
 const ts = require('typescript');
 
-function load(platform, SDK, request) {
+function load(platform, SDK, request, secureStore = { getItemAsync: async key => key.endsWith('.attested') ? null : 'test-key' }) {
   const filename = path.resolve(__dirname, '../src/security/nativeIntegrity.ts');
   const mod = new Module(filename, module);
   const imports = {
@@ -13,7 +13,7 @@ function load(platform, SDK, request) {
     'expo-constants': { __esModule: true, default: { expoConfig: { extra: { iosAppAttest: true } } } },
     '@expo/app-integrity': SDK,
     'expo-crypto': { CryptoDigestAlgorithm: { SHA256: 'SHA-256' }, digestStringAsync: async () => 'request-hash' },
-    'expo-secure-store': { getItemAsync: async () => 'test-key' },
+    'expo-secure-store': secureStore,
     '../data/native': { nativeRequest: request },
     '../data/environment': require('../src/data/environment'),
   };
@@ -53,4 +53,23 @@ test('an Android rejection offers a retry and reuses the prepared provider', asy
   await assert.rejects(send(), /erneut auf Senden/);
   await send();
   assert.equal(preparations, 1);
+});
+
+test('iOS recovers a lost registration before submitting the operator login exactly once', async () => {
+  const slot = 'landstand.app-attest.key.v1';
+  const stored = new Map([[slot, 'old'], [slot + '.attested', 'old']]);
+  const calls = [];
+  const client = load('ios', {
+    isSupported: true, generateKeyAsync: async () => 'fresh',
+    attestKeyAsync: async key => { assert.equal(key, 'fresh'); return 'attestation'; },
+    generateAssertionAsync: async key => { assert.equal(key, 'fresh'); return 'assertion'; },
+  }, async (path, body) => {
+    calls.push(path);
+    if (path.endsWith('/challenge')) return { meta: { status: 200 }, data: { id: body._ls_key, register: true, message: 'challenge' } };
+    assert.deepEqual(JSON.parse(body._ls_proof), { id: 'fresh', attestation: 'attestation', assertion: 'assertion' });
+    return { meta: { status: 200 }, data: {} };
+  }, { getItemAsync: async k => stored.get(k), setItemAsync: async (k, v) => stored.set(k, v), deleteItemAsync: async k => stored.delete(k) });
+  await client.protectedRequest('/betreiber-login', 'operator_global_access', {}, () => {});
+  assert.deepEqual(calls, ['/native-integrity/challenge', '/native-integrity/challenge', '/betreiber-login']);
+  assert.equal(stored.get(slot + '.attested'), 'fresh');
 });

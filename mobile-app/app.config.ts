@@ -11,7 +11,7 @@ const config: ExpoConfig = {
   userInterfaceStyle: 'light', icon: './assets/icon.png',
   ios: {
     bundleIdentifier: personal ? 'de.landundstand.app.geraetetest' : 'de.landundstand.app',
-    buildNumber: '4', supportsTablet: true,
+    buildNumber: '5', supportsTablet: true,
     associatedDomains: personal ? undefined : hosts.map(host => 'applinks:' + host),
     entitlements: attestEnvironment ? { 'com.apple.developer.devicecheck.appattest-environment': attestEnvironment } : {},
     infoPlist: { CFBundleDevelopmentRegion: 'de', CFBundleLocalizations: ['de'] },
@@ -22,7 +22,7 @@ const config: ExpoConfig = {
     intentFilters: [{ action: 'VIEW', autoVerify: true, category: ['BROWSABLE', 'DEFAULT'], data: ['/stand/', '/betreiber/anmelden/', '/betreiber/einladung/', '/folgen/', '/newsletter/', '/stand-verifizieren/', '/bestaetigen/', '/doppelmeldung/', '/stand-aktualisierung/', '/routenplaner'].flatMap(pathPrefix => hosts.map(host => ({ scheme: 'https', host, pathPrefix }))) }],
   },
   plugins: ['./tools/with-ios-expo-jsi-compat.js', 'expo-router', '@maplibre/maplibre-react-native', ['expo-location', { locationWhenInUsePermission: 'Dein Standort wird nur zum Finden und Melden von Ständen verwendet.' }], 'expo-secure-store', ['expo-image-picker', { photosPermission: 'Wähle Fotos für deinen Stand oder deine Meldung aus.', cameraPermission: 'Nimm ein Foto für deinen Stand oder deine Meldung auf.', microphonePermission: false }]],
-  extra: { iosAppAttest: Boolean(attestEnvironment), eas: { projectId: '54ed0aec-e4b7-4ce7-9790-5cc7ed8549e1' } },
+  extra: { iosAppAttest: Boolean(attestEnvironment), iosAppAttestKeyScope: process.env.IOS_APP_ATTEST_KEY_SCOPE, eas: { projectId: '54ed0aec-e4b7-4ce7-9790-5cc7ed8549e1' } },
   experiments: { typedRoutes: true },
 };
 export default config;

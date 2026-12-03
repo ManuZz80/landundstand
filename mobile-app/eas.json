@@ -42,7 +42,8 @@
       "credentialsSource": "remote",
       "ios": {
         "env": {
-          "IOS_APP_ATTEST_ENVIRONMENT": "production"
+          "IOS_APP_ATTEST_ENVIRONMENT": "production",
+          "IOS_APP_ATTEST_KEY_SCOPE": "store"
         }
       },
       "env": {
